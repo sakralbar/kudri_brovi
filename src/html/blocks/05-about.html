@@ -1,0 +1,74 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 5. «Что за процедура HydraFacial» — desktop 360:205 / mobile 360:1648
+     H2 увеличенный (.h2--lead: 62/67), сетка включается с 1280:
+     фото 676 × 640 заходит в ЛЕВЫЙ жёлоб (скруглены только правые углы 36),
+     текстовая колонка 556 прижата к правому краю контейнера (зазор 88 → 0).
+     Мобайл: одна колонка, фото между вводным абзацем и основным текстом
+     (как в 360:1648) — порядок держат grid-зоны, DOM читается по макету.
+     Список — 3 пункта с иконками, разделители 1 px surface-mist.
+     Фото — плейсхолдер: в макете на его месте «Заглушка / Фото процедуры»
+     (360:210), поэтому взят кадр процедуры того же кадра-соотношения.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="py-18 xl:py-section" aria-labelledby="about-title">
+  <div class="container-page">
+    <h2 class="h2 h2--lead" id="about-title">Что за процедура HydraFacial</h2>
+
+    <div class="mt-4 grid gap-4 xl:mt-14 xl:-ml-gutter xl:grid-cols-[676px_minmax(0,556px)] xl:justify-between xl:gap-y-5">
+      <p class="font-body text-[18px]/[1.55] text-ink xl:col-start-2 xl:row-start-1 xl:text-[24px]/[34.8px]">
+        Многоэтапная аппаратная процедура для глубокого очищения, увлажнения и обновления кожи.
+        HydraFacial сочетает очищение пор, мягкое отшелушивание и насыщение кожи активными компонентами.
+      </p>
+
+      <!-- placeholder: в макете здесь «Заглушка / Фото процедуры» 676 × 640 -->
+      <figure class="xl:col-start-1 xl:row-span-3 xl:row-start-1">
+        <img class="h-[320px] w-full rounded-xl object-cover xl:h-[640px] xl:rounded-l-none xl:rounded-r-3xl"
+             src="assets/hydrafacial-procedure.jpg" width="934" height="1400" loading="lazy"
+             alt="Косметолог проводит процедуру HydraFacial в кабинете студии Kudri Brovi">
+      </figure>
+
+      <p class="p xl:col-start-2 xl:row-start-2 xl:leading-[28.9px]">
+        Программа подбирается косметологом в зависимости от состояния кожи и вашего запроса. Процедура
+        одновременно работает с очищением, качеством и увлажнённостью кожи, поэтому после неё лицо
+        выглядит более свежим, гладким и ухоженным.
+      </p>
+
+      <ul class="divide-y divide-surface-mist border-y border-surface-mist xl:col-start-2 xl:row-start-3 xl:pt-[17px]">
+        <li class="flex items-start gap-4 py-[18px] xl:gap-5 xl:py-5">
+          <svg class="size-[30px] shrink-0 text-accent" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <circle cx="8.8" cy="10" r="1.9" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="18.8" cy="7.5" r="1.5" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="15" cy="16.3" r="2.2" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="22.5" cy="18.8" r="1.6" stroke="currentColor" stroke-width="1.1"/>
+            <circle cx="8.8" cy="21.3" r="1.5" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-body text-[18px]/[1.35] font-bold text-ink xl:text-[19px]/[25.65px]">Чистые поры</h3>
+            <p class="text-[16px]/[26.4px] text-ink-soft xl:leading-[27.2px]">Вакуум бережно вытягивает загрязнения и излишки себума</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-4 py-[18px] xl:gap-5 xl:py-5">
+          <svg class="size-[30px] shrink-0 text-accent" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M5 12.5C8 9 11.5 7.6 15 7.6c3.5 0 7 1.4 10 4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M5 18.8c3-3.5 6.5-4.9 10-4.9 3.5 0 7 1.4 10 4.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-body text-[18px]/[1.35] font-bold text-ink xl:text-[19px]/[25.65px]">Гладкая кожа</h3>
+            <p class="text-[16px]/[26.4px] text-ink-soft xl:leading-[27.2px]">Насадка снимает ороговевшие клетки без агрессивных кислот</p>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-4 py-[18px] xl:gap-5 xl:py-5">
+          <svg class="size-[30px] shrink-0 text-accent" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+            <path d="M15 4c4.6 7.2 7.5 11 7.5 14.2a7.5 7.5 0 0 1-15 0C7.5 15 10.4 11.2 15 4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M11.6 17.2c.3 1.5 1.4 2.6 2.8 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-body text-[18px]/[1.35] font-bold text-ink xl:text-[19px]/[25.65px]">Увлажнение</h3>
+            <p class="text-[16px]/[26.4px] text-ink-soft xl:leading-[27.2px]">Активные компоненты попадают в кожу сразу после очищения</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

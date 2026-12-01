@@ -1,0 +1,82 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 7. «Что входит в процедуру HydraFacial» — desktop 360:342 / mobile 360:1784
+     Состояния из макета: 2 карточки (363:355/363:356) и 8 карточек (363:491/363:492) —
+     сетка держит любое число: на десктопе 2 колонки, на мобайле одна, ряды
+     выравниваются по высоте сами (grid stretch), дыр при 2/5/8 карточках нет.
+     Блок — якорь #what-included для липкой навигации (блок 4).
+     Состав: шапка (H2 + мета) → сетка этапов → CTA «Записаться онлайн»
+     (458 × 60 на десктопе, во всю ширину на мобайле) → полоса-приглашение
+     на бесплатную консультацию (градиент --gradient-bar, r28, shadow-float).
+     Блик карточки — абсолютный круг radial-gradient 260 × 260 (62:397),
+     на мобайле он уходит за правый край и скрыт (как в макете).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="pb-18 xl:pb-section" id="what-included" aria-labelledby="what-included-title">
+  <div class="container-page">
+    <div class="flex flex-col gap-3 xl:gap-4">
+      <h2 class="h2" id="what-included-title">Что входит в процедуру HydraFacial</h2>
+      <p class="lede">Глубокое очищение и обновление · 60 минут · 7 200 ₽</p>
+    </div>
+
+    <ol class="mt-6 grid gap-3 xl:mt-14 xl:grid-cols-2 xl:gap-6">
+      <li class="relative overflow-hidden rounded-2xl border border-line bg-surface px-8 pb-8 pt-7 transition-shadow hover:shadow-hover">
+        <span class="pointer-events-none absolute -right-8 -top-[90px] hidden size-[260px] rounded-pill bg-[image:var(--gradient-glow-card)] xl:block" aria-hidden="true"></span>
+        <div class="relative flex flex-col gap-4">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center self-start rounded-pill bg-surface-soft font-display text-[16px]/[20px] font-medium text-accent-deep">01</span>
+          <h3 class="h3 text-pretty text-[28px]/[34px]">Очищение</h3>
+          <p class="text-[16px]/[26px] text-ink-soft">Вакуумная насадка снимает загрязнения и излишки себума с поверхности кожи. Этап готовит лицо к работе с порами — без выдавливания и жёсткого трения.</p>
+        </div>
+      </li>
+
+      <li class="relative overflow-hidden rounded-2xl border border-line bg-surface px-8 pb-8 pt-7 transition-shadow hover:shadow-hover">
+        <span class="pointer-events-none absolute -right-8 -top-[90px] hidden size-[260px] rounded-pill bg-[image:var(--gradient-glow-card)] xl:block" aria-hidden="true"></span>
+        <div class="relative flex flex-col gap-4">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center self-start rounded-pill bg-surface-soft font-display text-[16px]/[20px] font-medium text-accent-deep">02</span>
+          <h3 class="h3 text-pretty text-[28px]/[34px]">Лёгкий кислотный пилинг</h3>
+          <p class="text-[16px]/[26px] text-ink-soft">Мягкие кислоты HydraFacial растворяют ороговевший слой. Кожа обновляется равномерно, без жжения и сильного шелушения, как после домашних пилингов.</p>
+        </div>
+      </li>
+
+      <li class="relative overflow-hidden rounded-2xl border border-line bg-surface px-8 pb-8 pt-7 transition-shadow hover:shadow-hover">
+        <span class="pointer-events-none absolute -right-8 -top-[90px] hidden size-[260px] rounded-pill bg-[image:var(--gradient-glow-card)] xl:block" aria-hidden="true"></span>
+        <div class="relative flex flex-col gap-4">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center self-start rounded-pill bg-surface-soft font-display text-[16px]/[20px] font-medium text-accent-deep">03</span>
+          <h3 class="h3 text-pretty text-[28px]/[34px]">Глубокое очищение пор</h3>
+          <p class="text-[16px]/[26px] text-ink-soft">Вакуум на оригинальной насадке вытягивает пробки из пор. Лицо очищается глубже, поры выглядят уже, кожа становится более гладкой сразу после этапа.</p>
+        </div>
+      </li>
+
+      <li class="relative overflow-hidden rounded-2xl border border-line bg-surface px-8 pb-8 pt-7 transition-shadow hover:shadow-hover">
+        <span class="pointer-events-none absolute -right-8 -top-[90px] hidden size-[260px] rounded-pill bg-[image:var(--gradient-glow-card)] xl:block" aria-hidden="true"></span>
+        <div class="relative flex flex-col gap-4">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center self-start rounded-pill bg-surface-soft font-display text-[16px]/[20px] font-medium text-accent-deep">04</span>
+          <h3 class="h3 text-pretty text-[28px]/[34px]">Сыворотка с гиалуроновой кислотой</h3>
+          <p class="text-[16px]/[26px] text-ink-soft">После очищения кожа принимает сыворотку с гиалуроновой кислотой. Влага удерживается в тканях — появляются плотность и спокойное сияние без плёнки.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="mt-6 flex xl:mt-10 xl:justify-center">
+      <a class="btn btn--primary btn--cta w-full gap-3 pr-2 [--btn-icon:40px] xl:w-[458px] xl:gap-4 xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
+        Записаться онлайн
+        <span class="btn__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2.5" y="4.4" width="13" height="11.1" rx="2.4" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M2.7 8h12.6M6 2.6v3M12 2.6v3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="m6.6 11.9 1.8 1.8 3.1-3.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- Полоса-приглашение на бесплатную консультацию (360:360) -->
+    <div class="mt-4 xl:mt-6">
+      <div class="rounded-2xl bg-[image:var(--gradient-bar)] px-[22px] py-[22px] shadow-float xl:flex xl:items-center xl:justify-between xl:gap-6 xl:py-8 xl:pl-11 xl:pr-8">
+        <div class="flex flex-col gap-3 xl:gap-2">
+          <p class="font-display text-[26px]/[30px] text-surface xl:text-[28px]/[34px] xl:tracking-[-0.5px]">Не уверены, подойдёт ли вам процедура?</p>
+          <p class="text-[16px]/[26px] text-surface/86">Косметолог посмотрит кожу на бесплатной консультации</p>
+        </div>
+        <a class="btn btn--secondary mt-3 w-full xl:mt-0 xl:w-[280px] xl:[--btn-h:60px]" href="#">Бесплатная консультация</a>
+      </div>
+    </div>
+  </div>
+</section>

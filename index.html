@@ -14,73 +14,78 @@
   <link rel="stylesheet" href="dist/css/main.css">
 </head>
 <body>
-  <a class="skip-link" href="#content">К содержанию</a>
+  <a class="absolute left-3 top-3 z-[100] -translate-y-[200%] rounded-pill bg-ink px-5 py-3 text-small font-semibold text-surface transition-transform focus-visible:translate-y-0 focus-visible:outline-surface" href="#content">К содержанию</a>
 
   <!-- Блок 1. Header — 360:51 / 360:1514 (+ дропдауны 361:372, 379:318; меню 361:541, 379:496) -->
   <!-- ═══════════════════════════════════════════════════════════════════════
        Блок 1. Header — desktop 360:51, mobile 360:1514
        Второй уровень: «Услуги» 361:372, «О студии» 379:318
        Мобильное меню: 361:541, раскрытый пункт «О студии» 379:496
+       Вёрстка — утилитами Tailwind. В CSS (src/css/main.css) остались только
+       «неудобные» эффекты: полоса второго уровня (::after + :has), появление
+       панели с allow-discrete, морфинг бургера, выезд мобильного меню.
        Кнопки записи — заглушки href="#" (YClients подключается позже).
        ═══════════════════════════════════════════════════════════════════════ -->
-  <header class="site-header" data-site-header>
-    <div class="site-header__inner">
-      <a class="site-logo" href="index.html" aria-label="Kudri Brovi — на главную">
-        <img class="site-logo__img" src="assets/logo.svg" width="104" height="38" alt="">
+  <header class="sticky top-0 z-50 h-header bg-surface-header backdrop-blur-glass xl:h-header-lg" data-site-header>
+    <div class="relative mx-auto flex h-full w-full max-w-[calc(var(--container-page)+2*var(--spacing-gutter))] items-center gap-0.5 pl-5 pr-2 xl:gap-8 xl:pl-gutter xl:pr-gutter">
+      <a class="flex min-w-0 flex-1 items-center xl:flex-none" href="index.html" aria-label="Kudri Brovi — на главную">
+        <img class="h-auto w-[82px] md:w-[104px]" src="assets/logo.svg" width="104" height="38" alt="">
       </a>
 
       <!-- ── Навигация для десктопа (с 1280 px) ───────────────────────── -->
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item site-nav__item--panel" data-nav-item>
-            <a class="site-nav__link" href="#" data-nav-trigger aria-expanded="false" aria-controls="nav-uslugi">
+      <nav class="hidden xl:flex xl:self-stretch" aria-label="Основная навигация">
+        <ul class="flex items-stretch gap-6">
+          <li class="relative flex items-center" data-nav-panel data-nav-item>
+            <a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink"
+               href="#" data-nav-link data-nav-trigger aria-expanded="false" aria-controls="nav-uslugi">
               Услуги
-              <svg class="site-nav__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg class="size-4 shrink-0 transition-transform" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-nav-chevron>
                 <path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <div class="site-nav__panel" id="nav-uslugi">
-              <ul class="site-nav__menu">
+            <div id="nav-uslugi" data-nav-menu>
+              <ul class="flex gap-1">
                 <!-- состояние макета: текущий раздел — «Косметология» -->
-                <li><a class="nav-pill nav-pill--active" href="#" aria-current="true">Косметология</a></li>
-                <li><a class="nav-pill" href="#">Перманентный макияж</a></li>
-                <li><a class="nav-pill" href="#">Волосы</a></li>
-                <li><a class="nav-pill" href="#">Брови</a></li>
-                <li><a class="nav-pill" href="#">Ресницы</a></li>
-                <li><a class="nav-pill" href="#">Макияж</a></li>
-                <li><a class="nav-pill" href="#">Ногтевой сервис</a></li>
-                <li><a class="nav-pill" href="#">Массаж и SPA</a></li>
+                <li><a class="pill h-9 min-h-9 bg-surface-soft px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#" aria-current="true">Косметология</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Перманентный макияж</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Волосы</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Брови</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Ресницы</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Макияж</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Ногтевой сервис</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Массаж и SPA</a></li>
               </ul>
             </div>
           </li>
 
-          <li class="site-nav__item"><a class="site-nav__link" href="#">Прайс</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="#">Мастера</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="#">Сертификаты</a></li>
+          <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Прайс</a></li>
+          <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Мастера</a></li>
+          <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Сертификаты</a></li>
 
-          <li class="site-nav__item site-nav__item--panel" data-nav-item>
-            <a class="site-nav__link" href="#" data-nav-trigger aria-expanded="false" aria-controls="nav-o-studii">
+          <li class="relative flex items-center" data-nav-panel data-nav-item>
+            <a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink"
+               href="#" data-nav-link data-nav-trigger aria-expanded="false" aria-controls="nav-o-studii">
               О студии
-              <svg class="site-nav__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg class="size-4 shrink-0 transition-transform" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-nav-chevron>
                 <path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <div class="site-nav__panel" id="nav-o-studii">
-              <ul class="site-nav__menu">
-                <li><a class="nav-pill" href="#">Портфолио</a></li>
-                <li><a class="nav-pill" href="#">Отзывы</a></li>
+            <div id="nav-o-studii" data-nav-menu>
+              <ul class="flex gap-1">
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Портфолио</a></li>
+                <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Отзывы</a></li>
               </ul>
             </div>
           </li>
 
-          <li class="site-nav__item"><a class="site-nav__link" href="#">Контакты</a></li>
+          <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Контакты</a></li>
         </ul>
       </nav>
 
       <!-- телефон — ссылка tel: (требование заказчика) -->
-      <a class="site-header__phone" href="tel:+73433022151">+7 (343) 302-21-51</a>
+      <a class="hidden whitespace-nowrap text-body-s font-semibold leading-[22px] text-ink transition-colors hover:text-accent-deep min-[1400px]:ms-auto min-[1400px]:inline-flex" href="tel:+73433022151">+7 (343) 302-21-51</a>
 
-      <a class="btn btn--primary btn--sm btn--cta site-header__cta" href="#">
+      <a class="btn btn--primary btn--sm btn--cta hidden xl:ms-auto xl:inline-flex min-[1400px]:ms-0" href="#">
         Записаться онлайн
         <span class="btn__icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -92,105 +97,106 @@
       </a>
 
       <!-- ── Кнопки мобильной шапки (до 1280 px) ──────────────────────── -->
-      <div class="site-header__actions">
-        <a class="site-header__icon" href="tel:+73433022151" aria-label="Позвонить в студию">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <div class="ms-auto flex items-center gap-0.5 xl:hidden">
+        <a class="inline-flex size-11 shrink-0 items-center justify-center rounded-pill bg-transparent text-ink transition-colors hover:bg-surface-soft" href="tel:+73433022151" aria-label="Позвонить в студию">
+          <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
             <path d="M5.8 2.5H3.3a1.4 1.4 0 0 0-1.4 1.5c.3 4.3 2.2 8.2 5.2 11.2s6.9 4.9 11.2 5.2a1.4 1.4 0 0 0 1.5-1.4v-2.5a1.4 1.4 0 0 0-1.1-1.4l-2.6-.5a1.4 1.4 0 0 0-1.4.6l-.9 1.3a12.6 12.6 0 0 1-5.2-5.2l1.3-.9a1.4 1.4 0 0 0 .6-1.4l-.5-2.6a1.4 1.4 0 0 0-1.4-1.1Z"
                   stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
 
-        <button class="site-header__icon site-header__burger" type="button"
+        <button class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-transparent text-ink transition-colors hover:bg-surface-soft" type="button"
                 data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
           <!-- три линии по макету (19 × 11, средняя короче); при открытии превращаются в крестик -->
-          <svg class="site-header__burger-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path class="burger-line burger-line--top" d="M6.66 10.17h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
-            <path class="burger-line burger-line--mid" d="M14.67 15.5h10.66" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
-            <path class="burger-line burger-line--bot" d="M6.66 20.83h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
+          <svg class="size-8 overflow-visible" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path data-burger-line="top" d="M6.66 10.17h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
+            <path data-burger-line="mid" d="M14.67 15.5h10.66" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
+            <path data-burger-line="bot" d="M6.66 20.83h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
     </div>
 
     <!-- ── Мобильное меню: выезжает из-под шапки, список скроллится ──── -->
-    <div class="mobile-menu" id="mobile-menu" data-mobile-menu>
-      <div class="mobile-menu__body">
+    <div class="absolute inset-x-0 top-full isolate flex h-[calc(100dvh-var(--spacing-header))] flex-col bg-surface-shell xl:hidden" id="mobile-menu" data-mobile-menu>
+      <div class="flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-2">
         <nav aria-label="Мобильное меню">
-          <ul class="mobile-menu__list">
-            <li class="mobile-menu__item" data-mm-item>
-              <button class="mobile-menu__row mobile-menu__row--toggle" type="button"
+          <ul class="flex flex-col">
+            <li class="group border-b border-surface-mist" data-mm-item>
+              <button class="flex min-h-13 w-full cursor-pointer items-center justify-between gap-4 bg-none py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors group-data-open:py-4 group-data-open:text-accent" type="button"
                       data-mm-trigger aria-expanded="false" aria-controls="mm-uslugi">
-                <span class="mobile-menu__label">Услуги</span>
-                <svg class="mobile-menu__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <span class="min-w-0">Услуги</span>
+                <svg class="size-5 shrink-0 text-accent transition-transform group-data-open:rotate-180" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </button>
-              <div class="mobile-menu__panel" id="mm-uslugi">
-                <div class="mobile-menu__panel-inner">
-                  <ul class="mobile-menu__sublist">
+              <div class="grid grid-rows-[0fr] transition-[grid-template-rows] group-data-open:grid-rows-[1fr]" id="mm-uslugi">
+                <div class="overflow-hidden">
+                  <ul class="grid grid-cols-2 gap-2 pb-4 opacity-0 -translate-y-1 transition-[opacity,translate] group-data-open:translate-y-0 group-data-open:opacity-100 [&>li:nth-child(-n+2):nth-last-child(n+3)]:col-span-2">
                     <!-- состояние макета: текущий раздел — «Косметология» -->
-                    <li><a class="mobile-menu__sublink mobile-menu__sublink--active" href="#" aria-current="true">Косметология</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Перманентный макияж</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Волосы</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Брови</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Ресницы</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Макияж</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Ногтевой сервис</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Массаж и SPA</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#" aria-current="true">Косметология</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Перманентный макияж</a></li>
+
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Волосы</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Брови</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Ресницы</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Макияж</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Ногтевой сервис</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Массаж и SPA</a></li>
                   </ul>
                 </div>
               </div>
             </li>
 
-            <li class="mobile-menu__item">
-              <a class="mobile-menu__row" href="#">
-                <span class="mobile-menu__label">Прайс</span>
-                <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <li class="border-b border-surface-mist">
+              <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+                <span class="min-w-0">Прайс</span>
+                <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </li>
 
-            <li class="mobile-menu__item">
-              <a class="mobile-menu__row" href="#">
-                <span class="mobile-menu__label">Мастера</span>
-                <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <li class="border-b border-surface-mist">
+              <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+                <span class="min-w-0">Мастера</span>
+                <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </li>
 
-            <li class="mobile-menu__item">
-              <a class="mobile-menu__row" href="#">
-                <span class="mobile-menu__label">Сертификаты</span>
-                <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <li class="border-b border-surface-mist">
+              <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+                <span class="min-w-0">Сертификаты</span>
+                <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </li>
 
-            <li class="mobile-menu__item" data-mm-item>
-              <button class="mobile-menu__row mobile-menu__row--toggle" type="button"
+            <li class="group border-b border-surface-mist" data-mm-item>
+              <button class="flex min-h-13 w-full cursor-pointer items-center justify-between gap-4 bg-none py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors group-data-open:py-4 group-data-open:text-accent" type="button"
                       data-mm-trigger aria-expanded="false" aria-controls="mm-o-studii">
-                <span class="mobile-menu__label">О студии</span>
-                <svg class="mobile-menu__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <span class="min-w-0">О студии</span>
+                <svg class="size-5 shrink-0 text-accent transition-transform group-data-open:rotate-180" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </button>
-              <div class="mobile-menu__panel" id="mm-o-studii">
-                <div class="mobile-menu__panel-inner">
-                  <ul class="mobile-menu__sublist">
-                    <li><a class="mobile-menu__sublink" href="#">Портфолио</a></li>
-                    <li><a class="mobile-menu__sublink" href="#">Отзывы</a></li>
+              <div class="grid grid-rows-[0fr] transition-[grid-template-rows] group-data-open:grid-rows-[1fr]" id="mm-o-studii">
+                <div class="overflow-hidden">
+                  <ul class="grid grid-cols-2 gap-2 pb-4 opacity-0 -translate-y-1 transition-[opacity,translate] group-data-open:translate-y-0 group-data-open:opacity-100 [&>li:nth-child(-n+2):nth-last-child(n+3)]:col-span-2">
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Портфолио</a></li>
+                    <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Отзывы</a></li>
                   </ul>
                 </div>
               </div>
             </li>
 
-            <li class="mobile-menu__item">
-              <a class="mobile-menu__row" href="#">
-                <span class="mobile-menu__label">Контакты</span>
-                <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <li class="border-b border-surface-mist">
+              <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+                <span class="min-w-0">Контакты</span>
+                <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
@@ -199,9 +205,9 @@
         </nav>
       </div>
 
-      <div class="mobile-menu__cta">
-        <div class="mobile-menu__cta-inner">
-          <a class="btn btn--primary btn--cta" href="#">
+      <div class="shrink-0 pt-8">
+        <div class="border-t border-surface-mist bg-surface-shell px-5 pb-4 pt-3.5">
+          <a class="btn btn--primary btn--cta w-full" href="#">
             Записаться онлайн
             <span class="btn__icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -222,37 +228,37 @@
     <!-- Блок 2. Breadcrumbs — 360:93 -->
     <!-- ═══════════════════════════════════════════════════════════════════════
          Блок 2. Breadcrumbs — desktop 360:93
-         Полоса 60 px в контейнере 1200, текст Manrope 400 15/20.
-         В мобильном макете крошек нет → блок скрыт до 1024 px, но остаётся
-         отдельным фрагментом в DOM.
+         Полоса 60 px в контейнере 1200, текст Manrope 400 15/20 (text-small).
+         В мобильном макете крошек нет → hidden lg:block, но блок остаётся
+         отдельным фрагментом в DOM. Вся геометрия — утилиты Tailwind.
          Текущая страница — не ссылка, «aria-current="page"»; разделитель —
          svg-шеврон (декоративный, aria-hidden). Микроразметка BreadcrumbList.
          ═══════════════════════════════════════════════════════════════════════ -->
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <nav class="hidden lg:block" aria-label="Хлебные крошки">
       <div class="container-page">
-        <ol class="breadcrumbs__list" itemscope itemtype="https://schema.org/BreadcrumbList">
-          <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a class="breadcrumbs__link" href="index.html" itemprop="item">
+        <ol class="flex min-h-15 flex-wrap items-center gap-2.5" itemscope itemtype="https://schema.org/BreadcrumbList">
+          <li class="flex min-w-0 items-center gap-2.5" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a class="text-small font-normal text-muted transition-colors hover:text-accent-deep" href="index.html" itemprop="item">
               <span itemprop="name">Главная</span>
             </a>
             <meta itemprop="position" content="1">
           </li>
 
-          <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <svg class="breadcrumbs__sep" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <li class="flex min-w-0 items-center gap-2.5" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <svg class="size-3.5 shrink-0 text-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="m5.25 3.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <a class="breadcrumbs__link" href="#" itemprop="item">
+            <a class="text-small font-normal text-muted transition-colors hover:text-accent-deep" href="#" itemprop="item">
               <span itemprop="name">Аппаратная косметология</span>
             </a>
             <meta itemprop="position" content="2">
           </li>
 
-          <li class="breadcrumbs__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <svg class="breadcrumbs__sep" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <li class="flex min-w-0 items-center gap-2.5" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <svg class="size-3.5 shrink-0 text-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="m5.25 3.5 3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="breadcrumbs__current" itemprop="name" aria-current="page">HydraFacial</span>
+            <span class="text-small font-normal text-ink" itemprop="name" aria-current="page">HydraFacial</span>
             <meta itemprop="position" content="3">
           </li>
         </ol>
@@ -263,46 +269,48 @@
     <!-- Блок 3. Hero — 360:105 / 360:1544 (+ состояния 363:279/280, 365:4116/4117) -->
     <!-- ═══════════════════════════════════════════════════════════════════════
          Блок 3. Hero «HydraFacial в Екатеринбурге» — desktop 360:105 / mobile 360:1544
+         Вёрстка — утилитами Tailwind; единственное, что осталось в CSS, —
+         блик за фото ([data-hero-media]::before, точное позиционирование из макета).
          Состояния из макета:
-           • без подарка (363:279 / 363:280) — у ссылки .hero__gift ставим hidden;
-           • без второй кнопки (365:4116 / 365:4117) — скрываем .hero__cta-secondary,
-             колонка центрируется сама, primary остаётся на месте.
+           • без подарка (363:279 / 363:280) — у ссылки-подарка ставим hidden;
+           • без второй кнопки (365:4116 / 365:4117) — скрываем вторую кнопку,
+             primary остаётся на месте (flex-строка не смещается).
          Кнопки записи — заглушки href="#" (YClients подключается позже).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container-page hero__grid">
-        <div class="hero__content">
-          <h1 class="h1 hero__title" id="hero-title">HydraFacial<br>в&nbsp;Екатеринбурге</h1>
+    <section class="pb-16 pt-3.5 xl:pb-section xl:pt-10" aria-labelledby="hero-title">
+      <div class="container-page grid xl:grid-cols-[587px_minmax(0,1fr)] xl:items-center">
+        <div>
+          <h1 class="h1" id="hero-title">HydraFacial<br>в&nbsp;Екатеринбурге</h1>
 
-          <p class="lead hero__lead">
+          <p class="lead mt-3 max-w-[480px] xl:mt-6">
             Вакуумный гидропилинг: очищение, обновление и увлажнение кожи за один визит
           </p>
 
           <!-- Статы: 7 200 ₽ │ 60 минут │ Безболезненно -->
-          <div class="hero__stats">
-            <div class="hero__stat hero__stat--price">
-              <span class="hero__stat-value hero__stat-value--price">7&nbsp;200&nbsp;₽</span>
+          <div class="mt-[22px] grid grid-cols-[1fr_1px_1fr] rounded-xl border border-white/60 bg-surface-glass shadow-glass backdrop-blur-panel xl:mt-11 xl:flex xl:items-center xl:justify-between xl:gap-4 xl:rounded-2xl xl:px-7 xl:py-[22px]">
+            <div class="col-span-full flex min-h-[87px] flex-col items-center justify-center gap-[7px] xl:block xl:min-h-0">
+              <span class="font-display text-[40px]/[40px] tracking-[-0.025em] text-ink xl:text-[38px]/[38px]">7&nbsp;200&nbsp;₽</span>
             </div>
-            <span class="hero__stat-divider" aria-hidden="true"></span>
-            <div class="hero__stat hero__stat--duration">
-              <svg class="hero__stat-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <span class="col-span-full mx-6 h-px self-center bg-surface-sand xl:mx-0 xl:h-12 xl:w-px" aria-hidden="true"></span>
+            <div class="flex min-h-[78px] flex-col items-center justify-center gap-[7px] xl:block xl:min-h-0">
+              <svg class="size-[22px] shrink-0 text-accent xl:hidden" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
                 <circle cx="11" cy="11" r="8.2" stroke="currentColor" stroke-width="1.38"/>
                 <path d="M11 6.3v5l3.1 1.8" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span class="hero__stat-value hero__stat-value--duration">60&nbsp;минут</span>
+              <span class="font-display text-[17px]/[20px] text-ink-soft xl:text-[38px]/[38px] xl:tracking-[-0.025em] xl:text-ink">60&nbsp;минут</span>
             </div>
-            <span class="hero__stat-divider" aria-hidden="true"></span>
-            <div class="hero__stat hero__stat--painless">
-              <svg class="hero__stat-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <span class="h-10 self-center bg-surface-sand xl:h-12 xl:w-px" aria-hidden="true"></span>
+            <div class="flex min-h-[78px] flex-col items-center justify-center gap-[7px] xl:block xl:min-h-0">
+              <svg class="size-[22px] shrink-0 text-accent xl:hidden" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
                 <path d="M17.5 4.5c-4.5-.2-8.2 1.3-10.4 3.5-1.6 1.6-2.3 3.7-2.1 5.9l3.4-3.4c.9-.9 2.1-1.4 3.4-1.4h2.6" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M5 17l3.4-3.4" stroke="currentColor" stroke-width="1.38" stroke-linecap="round"/>
               </svg>
-              <span class="hero__stat-value hero__stat-value--painless">Безболезненно</span>
+              <span class="font-display text-[17px]/[20px] text-ink-soft xl:text-[28px]/[32px] xl:tracking-[-0.025em] xl:text-ink">Безболезненно</span>
             </div>
           </div>
 
-          <div class="hero__cta">
-            <a class="btn btn--primary btn--cta" href="#">
+          <div class="mt-[22px] flex flex-col gap-2.5 xl:mt-10 xl:flex-row xl:items-center xl:gap-3">
+            <a class="btn btn--primary btn--cta w-full xl:w-auto xl:pl-[30px] xl:pr-2 xl:[--btn-h:60px]" href="#">
               Записаться онлайн
               <span class="btn__icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -312,27 +320,27 @@
                 </svg>
               </span>
             </a>
-            <a class="btn btn--secondary hero__cta-secondary" href="#">Бесплатная консультация</a>
+            <a class="btn btn--secondary w-full xl:w-auto xl:px-[30px] xl:[--btn-h:60px]" href="#">Бесплатная консультация</a>
           </div>
 
           <!-- Ссылка-подарок: скрываемое состояние 363:279/363:280 -->
-          <a class="hero__gift" href="#">
+          <a class="mt-0 flex items-center justify-between gap-1.5 py-2.5 text-body-s font-semibold leading-[1.37] text-accent transition-colors hover:text-accent-deep xl:mt-3.5 xl:justify-start xl:py-0" href="#">
             Первая процедура — альгинатная маска в подарок
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <svg class="shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M3.4 9h10.3M10.2 5.4 13.8 9l-3.6 3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
 
-          <div class="hero__ask">
-            <span class="hero__ask-label">Задать вопрос:</span>
-            <div class="hero__chips">
-              <a class="chip chip--accent" href="#">
+          <div class="pt-[18px] leading-[1.37] xl:flex xl:items-center xl:gap-3 xl:pt-5">
+            <span class="text-body-s leading-[1.37] text-ink-soft">Задать вопрос:</span>
+            <div class="mt-2.5 flex gap-2.5 xl:mt-0 xl:gap-3">
+              <a class="chip min-h-12 flex-1 text-accent-deep xl:min-h-11 xl:flex-none" href="#">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M10 3.1a6.6 6.6 0 0 0-5.7 9.9l-.8 3.1 3.2-.8A6.6 6.6 0 1 0 10 3.1Z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
                 </svg>
                 WhatsApp
               </a>
-              <a class="chip chip--accent" href="#">
+              <a class="chip min-h-12 flex-1 text-accent-deep xl:min-h-11 xl:flex-none" href="#">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M17 3.6 2.9 9.2l4.3 1.7 1.4 4.3 2.4-2.9 3.2 1.4-.9-3.6L17 3.6Z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
                   <path d="m7.2 10.9 9.8-7.3" stroke="currentColor" stroke-width="1.42" stroke-linecap="round"/>
@@ -342,35 +350,35 @@
             </div>
           </div>
 
+
           <!-- Нижняя строка: аппарат │ рейтинг Яндекса -->
-          <div class="hero__meta">
-            <div class="hero__meta-item">
-              <span class="hero__meta-icon hero__meta-icon--device" aria-hidden="true">
+          <div class="mt-6 flex flex-col gap-4 border-t border-surface-mist pt-[22px] xl:mt-7 xl:flex-row xl:items-center xl:gap-7 xl:pt-[23px]">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                   <path d="M11 3.3 4.9 5.1v5.4c0 3.2 2.4 5.6 6.1 7.1 3.7-1.5 6.1-3.9 6.1-7.1V5.1L11 3.3Z" stroke="currentColor" stroke-width="1.56" stroke-linejoin="round"/>
                   <path d="m8.4 10.9 1.9 1.9 3.4-3.4" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </span>
-              <span class="hero__meta-text">
-                <span class="hero__meta-title">Оригинальный аппарат</span>
-                <span class="hero__meta-sub">HydraFacial, США</span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-body-s font-bold leading-[1.3] text-ink">Оригинальный аппарат</span>
+                <span class="text-small leading-[1.3] text-muted">HydraFacial, США</span>
               </span>
             </div>
 
-            <span class="hero__meta-divider" aria-hidden="true"></span>
+            <span class="hidden w-px self-stretch bg-surface-mist xl:block" aria-hidden="true"></span>
 
-            <a class="hero__meta-item hero__meta-item--rating" href="#"
-               aria-label="Рейтинг 4,9 из 5 на Яндекс Картах, 464 оценки">
-              <span class="hero__meta-icon hero__meta-icon--yandex" aria-hidden="true">
+            <a class="flex items-center gap-3" href="#" aria-label="Рейтинг 4,9 из 5 на Яндекс Картах, 464 оценки">
+              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-yandex-line bg-warn text-yandex" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                   <path d="M11 2.9c-3.6 0-6.5 2.9-6.5 6.5 0 4.9 6.5 10.2 6.5 10.2s6.5-5.3 6.5-10.2c0-3.6-2.9-6.5-6.5-6.5Z" fill="currentColor"/>
-                  <circle class="hero__pin-hole" cx="11" cy="9.4" r="2.4"/>
+                  <circle class="fill-warn" cx="11" cy="9.4" r="2.4"/>
                 </svg>
               </span>
-              <span class="hero__meta-text">
-                <span class="hero__meta-rating">
-                  <b class="hero__meta-value">4,9</b>
-                  <span class="hero__stars" aria-hidden="true">
+              <span class="flex flex-col gap-0.5">
+                <span class="flex items-center gap-2">
+                  <b class="text-body-s font-bold leading-[1.3] text-ink">4,9</b>
+                  <span class="flex gap-0.5 text-gold" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="m8.5 1.7 2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L1.7 6.7l4.7-.7L8.5 1.7Z" fill="currentColor"/></svg>
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="m8.5 1.7 2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L1.7 6.7l4.7-.7L8.5 1.7Z" fill="currentColor"/></svg>
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="m8.5 1.7 2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L1.7 6.7l4.7-.7L8.5 1.7Z" fill="currentColor"/></svg>
@@ -378,15 +386,15 @@
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="m8.5 1.7 2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L1.7 6.7l4.7-.7L8.5 1.7Z" fill="currentColor"/></svg>
                   </span>
                 </span>
-                <span class="hero__meta-sub">на Яндекс Картах · 464 оценки</span>
+                <span class="text-small leading-[1.3] text-muted">на Яндекс Картах · 464 оценки</span>
               </span>
             </a>
           </div>
         </div>
 
         <!-- Фото выходит в правый жёлоб: 653 × 720 на десктопе, 335 × 440 на мобиле -->
-        <figure class="hero__media">
-          <img class="hero__img"
+        <figure class="relative mt-6 xl:mt-0 xl:ml-20 xl:-mr-gutter" data-hero-media>
+          <img class="relative h-[440px] w-full rounded-2xl object-cover xl:h-[720px] xl:rounded-l-3xl xl:rounded-r-none"
                src="assets/hero-hydrafacial.jpg" width="1400" height="1283"
                alt="Процедура HydraFacial в кабинете студии Kudri Brovi">
         </figure>
@@ -394,22 +402,25 @@
     </section>
 
 
+
     <!-- Блок 4. Page nav — 360:193 / 360:1637 -->
     <!-- ═══════════════════════════════════════════════════════════════════════
          Блок 4. Page nav — desktop 360:193 / mobile 360:1637
-         Липкая навигация по секциям страницы. Активный пункт помечается
-         классом модификатора «active»; подсветку ведёт src/js/page-nav.js
-         (IntersectionObserver), без JS якоря продолжают работать.
+         Липкая навигация по секциям: sticky top-header (60) → xl:top-header-lg (84),
+         белый 62 % + blur 36, обводка 1 px. На мобиле — горизонтальный скролл
+         без полосы (scrollbar-width + ::-webkit-scrollbar — утилитами).
+         Активный пункт подсвечивается по aria-current: его выставляет
+         src/js/page-nav.js (IntersectionObserver); без JS якоря работают.
          Идентификаторы секций появятся с блоками 7 / 10 / 11 / 12 / 16.
          ═══════════════════════════════════════════════════════════════════════ -->
-    <nav class="page-nav" aria-label="Навигация по странице" data-page-nav>
-      <div class="container-page page-nav__inner">
-        <ul class="page-nav__list">
-          <li><a class="pill pill--active" href="#what-included" aria-current="true" data-page-nav-link>Что входит</a></li>
-          <li><a class="pill" href="#how-it-goes" data-page-nav-link>Как проходит</a></li>
-          <li><a class="pill" href="#result" data-page-nav-link>Результат</a></li>
-          <li><a class="pill" href="#price" data-page-nav-link>Цена</a></li>
-          <li><a class="pill" href="#faq" data-page-nav-link>Вопросы</a></li>
+    <nav class="sticky top-header z-40 border-y border-line-nav bg-surface-nav backdrop-blur-sheet xl:top-header-lg" aria-label="Навигация по странице" data-page-nav>
+      <div class="container-page flex items-center px-3.5 xl:px-gutter">
+        <ul class="flex min-h-15.5 w-full items-center gap-2 overflow-x-auto pr-3.5 -mr-3.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:mr-0 xl:min-h-18 xl:gap-1.5 xl:overflow-visible xl:pr-0">
+          <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#what-included" aria-current="true" data-page-nav-link>Что входит</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#how-it-goes" data-page-nav-link>Как проходит</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#result" data-page-nav-link>Результат</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#price" data-page-nav-link>Цена</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#faq" data-page-nav-link>Вопросы</a></li>
         </ul>
       </div>
     </nav>
@@ -433,17 +444,19 @@
   <!-- Блок 18. Footer + Legal — 360:1411 / 360:2762, 360:1498 -->
   <!-- ═══════════════════════════════════════════════════════════════════════
        Блок 18. Footer — desktop 360:1411 / mobile 360:2762 + Legal 360:1498
+       Вёрстка — утилитами Tailwind: сетка 320/160/160/160/240 с 1280,
+       на мобиле 2 колонки, контакты и Legal — на всю ширину.
        Кнопки записи — заглушки href="#"; юридические тексты — заглушки макета.
        ═══════════════════════════════════════════════════════════════════════ -->
-  <footer class="site-footer">
-    <div class="container-page site-footer__inner">
-      <div class="site-footer__top">
-        <div class="site-footer__brand">
-          <a class="site-logo site-footer__logo" href="index.html" aria-label="Kudri Brovi — на главную">
-            <img class="site-logo__img" src="assets/logo.svg" width="104" height="38" alt="">
+  <footer class="border-t border-surface-mist pb-8 pt-12 xl:pb-section-bleed xl:pt-20">
+    <div class="container-page flex flex-col gap-2.5 xl:gap-16">
+      <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 xl:grid-cols-[320px_160px_160px_160px_240px] xl:gap-x-10 xl:gap-y-0">
+        <div class="col-span-full flex flex-col items-start xl:col-span-1">
+          <a class="inline-flex items-center" href="index.html" aria-label="Kudri Brovi — на главную">
+            <img class="h-auto w-[82px] md:w-[104px]" src="assets/logo.svg" width="104" height="38" alt="">
           </a>
-          <p class="site-footer__slogan">Место, где ты почувствуешь себя неотразимой</p>
-          <a class="btn btn--primary btn--sm btn--cta" href="#">
+          <p class="mt-2.5 max-w-[335px] text-body-s leading-[1.65] text-ink-soft xl:mt-[15px] xl:max-w-[260px] xl:leading-[1.7]">Место, где ты почувствуешь себя неотразимой</p>
+          <a class="btn btn--primary btn--sm btn--cta mt-4 hidden xl:inline-flex" href="#">
             Записаться онлайн
             <span class="btn__icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -455,51 +468,51 @@
           </a>
         </div>
 
-        <nav class="site-footer__nav" aria-labelledby="footer-services">
-          <h2 class="site-footer__title" id="footer-services">Услуги</h2>
-          <ul class="site-footer__links">
-            <li><a class="site-footer__link" href="#">Косметология</a></li>
-            <li><a class="site-footer__link" href="#">Перманентный макияж</a></li>
-            <li><a class="site-footer__link" href="#">Волосы</a></li>
-            <li><a class="site-footer__link" href="#">Брови</a></li>
-            <li><a class="site-footer__link" href="#">Ресницы</a></li>
-            <li><a class="site-footer__link" href="#">Макияж</a></li>
-            <li><a class="site-footer__link" href="#">Ногтевой сервис</a></li>
-            <li><a class="site-footer__link" href="#">Массаж и SPA</a></li>
+        <nav class="pt-[22px] xl:pt-0" aria-labelledby="footer-services">
+          <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink" id="footer-services">Услуги</h2>
+          <ul class="flex flex-col gap-1 xl:mt-1">
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Косметология</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Перманентный макияж</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Волосы</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Брови</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Ресницы</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Макияж</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Ногтевой сервис</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Массаж и SPA</a></li>
           </ul>
         </nav>
 
-        <nav class="site-footer__nav" aria-labelledby="footer-studio">
-          <h2 class="site-footer__title" id="footer-studio">Студия</h2>
-          <ul class="site-footer__links">
-            <li><a class="site-footer__link" href="#">О студии</a></li>
-            <li><a class="site-footer__link" href="#">Мастера</a></li>
-            <li><a class="site-footer__link" href="#">Портфолио</a></li>
-            <li><a class="site-footer__link" href="#">Отзывы</a></li>
+        <nav class="pt-[22px] xl:pt-0" aria-labelledby="footer-studio">
+          <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink" id="footer-studio">Студия</h2>
+          <ul class="flex flex-col gap-1 xl:mt-1">
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">О студии</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Мастера</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Портфолио</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Отзывы</a></li>
           </ul>
         </nav>
 
-        <nav class="site-footer__nav site-footer__nav--client" aria-labelledby="footer-clients">
-          <h2 class="site-footer__title" id="footer-clients">Клиенткам</h2>
-          <ul class="site-footer__links">
-            <li><a class="site-footer__link" href="#">Прайс</a></li>
-            <li><a class="site-footer__link" href="#">Сертификаты и абонементы</a></li>
-            <li><a class="site-footer__link" href="#">Обучение</a></li>
+        <nav class="col-span-full pt-[22px] xl:col-span-1 xl:pt-0" aria-labelledby="footer-clients">
+          <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink" id="footer-clients">Клиенткам</h2>
+          <ul class="flex flex-col gap-1 xl:mt-1">
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Прайс</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Сертификаты и абонементы</a></li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Обучение</a></li>
           </ul>
         </nav>
 
-        <div class="site-footer__contacts">
-          <h2 class="site-footer__title">Контакты</h2>
-          <ul class="site-footer__links">
-            <li><a class="site-footer__link site-footer__phone" href="tel:+73433022151">+7 (343) 302-21-51</a></li>
-            <li class="site-footer__text">Радищева, 31, вход с ул.&nbsp;Хохрякова</li>
-            <li class="site-footer__text">Ежедневно, 09:00–21:00</li>
-            <li><a class="site-footer__link" href="mailto:kb@kudri-brovi.ru">kb@kudri-brovi.ru</a></li>
+        <div class="col-span-full pt-[18px] xl:col-span-1 xl:pt-0">
+          <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink">Контакты</h2>
+          <ul class="mt-1 flex flex-col gap-1 xl:mt-1.5 xl:gap-1.5">
+            <li><a class="block py-0.5 pb-[3px] text-body-l font-bold text-ink-strong transition-colors hover:text-accent-deep xl:py-1 xl:text-body-s" href="tel:+73433022151">+7 (343) 302-21-51</a></li>
+            <li class="block text-body-s text-ink-strong">Радищева, 31, вход с ул.&nbsp;Хохрякова</li>
+            <li class="block text-body-s text-ink-strong">Ежедневно, 09:00–21:00</li>
+            <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="mailto:kb@kudri-brovi.ru">kb@kudri-brovi.ru</a></li>
           </ul>
-          <ul class="site-footer__socials">
-            <li><a class="site-footer__social" href="#" aria-label="ВКонтакте">VK</a></li>
+          <ul class="mt-2.5 flex gap-2 py-1.5 pb-[18px] xl:mt-1.5 xl:pb-0 xl:pt-2">
+            <li><a class="inline-flex size-11 items-center justify-center rounded-pill border border-line-strong font-body text-[16px] font-bold leading-[1.36] text-ink transition-colors hover:border-accent hover:bg-surface-soft hover:text-accent-deep xl:text-[14px]" href="#" aria-label="ВКонтакте">VK</a></li>
             <li>
-              <a class="site-footer__social" href="#" aria-label="Telegram">
+              <a class="inline-flex size-11 items-center justify-center rounded-pill border border-line-strong text-ink transition-colors hover:border-accent hover:bg-surface-soft hover:text-accent-deep" href="#" aria-label="Telegram">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M17 3.6 2.9 9.2l4.3 1.7 1.4 4.3 2.4-2.9 3.2 1.4-.9-3.6L17 3.6Z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
                   <path d="m7.2 10.9 9.8-7.3" stroke="currentColor" stroke-width="1.42" stroke-linecap="round"/>
@@ -507,7 +520,7 @@
               </a>
             </li>
             <li>
-              <a class="site-footer__social" href="#" aria-label="WhatsApp">
+              <a class="inline-flex size-11 items-center justify-center rounded-pill border border-line-strong text-ink transition-colors hover:border-accent hover:bg-surface-soft hover:text-accent-deep" href="#" aria-label="WhatsApp">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M10 3.1a6.6 6.6 0 0 0-5.7 9.9l-.8 3.1 3.2-.8A6.6 6.6 0 1 0 10 3.1Z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
                 </svg>
@@ -517,19 +530,20 @@
         </div>
       </div>
 
-      <div class="site-footer__legal">
-        <div class="site-footer__legal-row">
-          <p class="small site-footer__legal-text">© 2026 Kudri Brovi. Все права защищены</p>
-          <a class="small site-footer__legal-link" href="#">Политика конфиденциальности</a>
-          <a class="small site-footer__legal-link" href="#">Использование cookies</a>
+      <div class="flex flex-col gap-0.5 border-t border-surface-mist pt-5 xl:gap-4 xl:border-t-0 xl:pt-0">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:gap-8 xl:border-t xl:border-surface-mist xl:pt-6">
+          <p class="order-2 pb-0 pt-1.5 text-body-s leading-[1.37] text-muted xl:order-none xl:p-0 xl:text-small xl:leading-5">© 2026 Kudri Brovi. Все права защищены</p>
+          <a class="py-1.5 text-body-s leading-[1.37] text-muted transition-colors hover:text-accent-deep xl:py-0 xl:text-small xl:leading-5" href="#">Политика конфиденциальности</a>
+          <a class="py-1.5 text-body-s leading-[1.37] text-muted transition-colors hover:text-accent-deep xl:py-0 xl:text-small xl:leading-5" href="#">Использование cookies</a>
         </div>
-        <div class="site-footer__requisites">
+        <div class="flex flex-col gap-0.5 pt-3 text-caption text-muted xl:pt-0">
           <p>Реквизиты: наименование, ИНН, ОГРН</p>
           <p>Лицензия № …</p>
         </div>
       </div>
     </div>
   </footer>
+
 
 
   <script src="dist/js/site-header.js" defer></script>

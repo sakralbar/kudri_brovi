@@ -1,16 +1,18 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      Блок 18. Footer — desktop 360:1411 / mobile 360:2762 + Legal 360:1498
+     Вёрстка — утилитами Tailwind: сетка 320/160/160/160/240 с 1280,
+     на мобиле 2 колонки, контакты и Legal — на всю ширину.
      Кнопки записи — заглушки href="#"; юридические тексты — заглушки макета.
      ═══════════════════════════════════════════════════════════════════════ -->
-<footer class="site-footer">
-  <div class="container-page site-footer__inner">
-    <div class="site-footer__top">
-      <div class="site-footer__brand">
-        <a class="site-logo site-footer__logo" href="index.html" aria-label="Kudri Brovi — на главную">
-          <img class="site-logo__img" src="assets/logo.svg" width="104" height="38" alt="">
+<footer class="border-t border-surface-mist pb-8 pt-12 xl:pb-section-bleed xl:pt-20">
+  <div class="container-page flex flex-col gap-2.5 xl:gap-16">
+    <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 xl:grid-cols-[320px_160px_160px_160px_240px] xl:gap-x-10 xl:gap-y-0">
+      <div class="col-span-full flex flex-col items-start xl:col-span-1">
+        <a class="inline-flex items-center" href="index.html" aria-label="Kudri Brovi — на главную">
+          <img class="h-auto w-[82px] md:w-[104px]" src="assets/logo.svg" width="104" height="38" alt="">
         </a>
-        <p class="site-footer__slogan">Место, где ты почувствуешь себя неотразимой</p>
-        <a class="btn btn--primary btn--sm btn--cta" href="#">
+        <p class="mt-2.5 max-w-[335px] text-body-s leading-[1.65] text-ink-soft xl:mt-[15px] xl:max-w-[260px] xl:leading-[1.7]">Место, где ты почувствуешь себя неотразимой</p>
+        <a class="btn btn--primary btn--sm btn--cta mt-4 hidden xl:inline-flex" href="#">
           Записаться онлайн
           <span class="btn__icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -22,51 +24,51 @@
         </a>
       </div>
 
-      <nav class="site-footer__nav" aria-labelledby="footer-services">
-        <h2 class="site-footer__title" id="footer-services">Услуги</h2>
-        <ul class="site-footer__links">
-          <li><a class="site-footer__link" href="#">Косметология</a></li>
-          <li><a class="site-footer__link" href="#">Перманентный макияж</a></li>
-          <li><a class="site-footer__link" href="#">Волосы</a></li>
-          <li><a class="site-footer__link" href="#">Брови</a></li>
-          <li><a class="site-footer__link" href="#">Ресницы</a></li>
-          <li><a class="site-footer__link" href="#">Макияж</a></li>
-          <li><a class="site-footer__link" href="#">Ногтевой сервис</a></li>
-          <li><a class="site-footer__link" href="#">Массаж и SPA</a></li>
+      <nav class="pt-[22px] xl:pt-0" aria-labelledby="footer-services">
+        <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink" id="footer-services">Услуги</h2>
+        <ul class="flex flex-col gap-1 xl:mt-1">
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Косметология</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Перманентный макияж</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Волосы</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Брови</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Ресницы</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Макияж</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Ногтевой сервис</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Массаж и SPA</a></li>
         </ul>
       </nav>
 
-      <nav class="site-footer__nav" aria-labelledby="footer-studio">
-        <h2 class="site-footer__title" id="footer-studio">Студия</h2>
-        <ul class="site-footer__links">
-          <li><a class="site-footer__link" href="#">О студии</a></li>
-          <li><a class="site-footer__link" href="#">Мастера</a></li>
-          <li><a class="site-footer__link" href="#">Портфолио</a></li>
-          <li><a class="site-footer__link" href="#">Отзывы</a></li>
+      <nav class="pt-[22px] xl:pt-0" aria-labelledby="footer-studio">
+        <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink" id="footer-studio">Студия</h2>
+        <ul class="flex flex-col gap-1 xl:mt-1">
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">О студии</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Мастера</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Портфолио</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Отзывы</a></li>
         </ul>
       </nav>
 
-      <nav class="site-footer__nav site-footer__nav--client" aria-labelledby="footer-clients">
-        <h2 class="site-footer__title" id="footer-clients">Клиенткам</h2>
-        <ul class="site-footer__links">
-          <li><a class="site-footer__link" href="#">Прайс</a></li>
-          <li><a class="site-footer__link" href="#">Сертификаты и абонементы</a></li>
-          <li><a class="site-footer__link" href="#">Обучение</a></li>
+      <nav class="col-span-full pt-[22px] xl:col-span-1 xl:pt-0" aria-labelledby="footer-clients">
+        <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink" id="footer-clients">Клиенткам</h2>
+        <ul class="flex flex-col gap-1 xl:mt-1">
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Прайс</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Сертификаты и абонементы</a></li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="#">Обучение</a></li>
         </ul>
       </nav>
 
-      <div class="site-footer__contacts">
-        <h2 class="site-footer__title">Контакты</h2>
-        <ul class="site-footer__links">
-          <li><a class="site-footer__link site-footer__phone" href="tel:+73433022151">+7 (343) 302-21-51</a></li>
-          <li class="site-footer__text">Радищева, 31, вход с ул.&nbsp;Хохрякова</li>
-          <li class="site-footer__text">Ежедневно, 09:00–21:00</li>
-          <li><a class="site-footer__link" href="mailto:kb@kudri-brovi.ru">kb@kudri-brovi.ru</a></li>
+      <div class="col-span-full pt-[18px] xl:col-span-1 xl:pt-0">
+        <h2 class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink">Контакты</h2>
+        <ul class="mt-1 flex flex-col gap-1 xl:mt-1.5 xl:gap-1.5">
+          <li><a class="block py-0.5 pb-[3px] text-body-l font-bold text-ink-strong transition-colors hover:text-accent-deep xl:py-1 xl:text-body-s" href="tel:+73433022151">+7 (343) 302-21-51</a></li>
+          <li class="block text-body-s text-ink-strong">Радищева, 31, вход с ул.&nbsp;Хохрякова</li>
+          <li class="block text-body-s text-ink-strong">Ежедневно, 09:00–21:00</li>
+          <li><a class="block py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep" href="mailto:kb@kudri-brovi.ru">kb@kudri-brovi.ru</a></li>
         </ul>
-        <ul class="site-footer__socials">
-          <li><a class="site-footer__social" href="#" aria-label="ВКонтакте">VK</a></li>
+        <ul class="mt-2.5 flex gap-2 py-1.5 pb-[18px] xl:mt-1.5 xl:pb-0 xl:pt-2">
+          <li><a class="inline-flex size-11 items-center justify-center rounded-pill border border-line-strong font-body text-[16px] font-bold leading-[1.36] text-ink transition-colors hover:border-accent hover:bg-surface-soft hover:text-accent-deep xl:text-[14px]" href="#" aria-label="ВКонтакте">VK</a></li>
           <li>
-            <a class="site-footer__social" href="#" aria-label="Telegram">
+            <a class="inline-flex size-11 items-center justify-center rounded-pill border border-line-strong text-ink transition-colors hover:border-accent hover:bg-surface-soft hover:text-accent-deep" href="#" aria-label="Telegram">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M17 3.6 2.9 9.2l4.3 1.7 1.4 4.3 2.4-2.9 3.2 1.4-.9-3.6L17 3.6Z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
                 <path d="m7.2 10.9 9.8-7.3" stroke="currentColor" stroke-width="1.42" stroke-linecap="round"/>
@@ -74,7 +76,7 @@
             </a>
           </li>
           <li>
-            <a class="site-footer__social" href="#" aria-label="WhatsApp">
+            <a class="inline-flex size-11 items-center justify-center rounded-pill border border-line-strong text-ink transition-colors hover:border-accent hover:bg-surface-soft hover:text-accent-deep" href="#" aria-label="WhatsApp">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.1a6.6 6.6 0 0 0-5.7 9.9l-.8 3.1 3.2-.8A6.6 6.6 0 1 0 10 3.1Z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
               </svg>
@@ -84,16 +86,17 @@
       </div>
     </div>
 
-    <div class="site-footer__legal">
-      <div class="site-footer__legal-row">
-        <p class="small site-footer__legal-text">© 2026 Kudri Brovi. Все права защищены</p>
-        <a class="small site-footer__legal-link" href="#">Политика конфиденциальности</a>
-        <a class="small site-footer__legal-link" href="#">Использование cookies</a>
+    <div class="flex flex-col gap-0.5 border-t border-surface-mist pt-5 xl:gap-4 xl:border-t-0 xl:pt-0">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:gap-8 xl:border-t xl:border-surface-mist xl:pt-6">
+        <p class="order-2 pb-0 pt-1.5 text-body-s leading-[1.37] text-muted xl:order-none xl:p-0 xl:text-small xl:leading-5">© 2026 Kudri Brovi. Все права защищены</p>
+        <a class="py-1.5 text-body-s leading-[1.37] text-muted transition-colors hover:text-accent-deep xl:py-0 xl:text-small xl:leading-5" href="#">Политика конфиденциальности</a>
+        <a class="py-1.5 text-body-s leading-[1.37] text-muted transition-colors hover:text-accent-deep xl:py-0 xl:text-small xl:leading-5" href="#">Использование cookies</a>
       </div>
-      <div class="site-footer__requisites">
+      <div class="flex flex-col gap-0.5 pt-3 text-caption text-muted xl:pt-0">
         <p>Реквизиты: наименование, ИНН, ОГРН</p>
         <p>Лицензия № …</p>
       </div>
     </div>
   </div>
 </footer>
+

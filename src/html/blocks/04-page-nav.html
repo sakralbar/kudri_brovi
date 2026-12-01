@@ -1,18 +1,20 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      Блок 4. Page nav — desktop 360:193 / mobile 360:1637
-     Липкая навигация по секциям страницы. Активный пункт помечается
-     классом модификатора «active»; подсветку ведёт src/js/page-nav.js
-     (IntersectionObserver), без JS якоря продолжают работать.
+     Липкая навигация по секциям: sticky top-header (60) → xl:top-header-lg (84),
+     белый 62 % + blur 36, обводка 1 px. На мобиле — горизонтальный скролл
+     без полосы (scrollbar-width + ::-webkit-scrollbar — утилитами).
+     Активный пункт подсвечивается по aria-current: его выставляет
+     src/js/page-nav.js (IntersectionObserver); без JS якоря работают.
      Идентификаторы секций появятся с блоками 7 / 10 / 11 / 12 / 16.
      ═══════════════════════════════════════════════════════════════════════ -->
-<nav class="page-nav" aria-label="Навигация по странице" data-page-nav>
-  <div class="container-page page-nav__inner">
-    <ul class="page-nav__list">
-      <li><a class="pill pill--active" href="#what-included" aria-current="true" data-page-nav-link>Что входит</a></li>
-      <li><a class="pill" href="#how-it-goes" data-page-nav-link>Как проходит</a></li>
-      <li><a class="pill" href="#result" data-page-nav-link>Результат</a></li>
-      <li><a class="pill" href="#price" data-page-nav-link>Цена</a></li>
-      <li><a class="pill" href="#faq" data-page-nav-link>Вопросы</a></li>
+<nav class="sticky top-header z-40 border-y border-line-nav bg-surface-nav backdrop-blur-sheet xl:top-header-lg" aria-label="Навигация по странице" data-page-nav>
+  <div class="container-page flex items-center px-3.5 xl:px-gutter">
+    <ul class="flex min-h-15.5 w-full items-center gap-2 overflow-x-auto pr-3.5 -mr-3.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:mr-0 xl:min-h-18 xl:gap-1.5 xl:overflow-visible xl:pr-0">
+      <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#what-included" aria-current="true" data-page-nav-link>Что входит</a></li>
+      <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#how-it-goes" data-page-nav-link>Как проходит</a></li>
+      <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#result" data-page-nav-link>Результат</a></li>
+      <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#price" data-page-nav-link>Цена</a></li>
+      <li><a class="pill px-4 font-medium text-ink aria-[current=true]:bg-ink aria-[current=true]:font-semibold aria-[current=true]:text-surface xl:px-5" href="#faq" data-page-nav-link>Вопросы</a></li>
     </ul>
   </div>
 </nav>

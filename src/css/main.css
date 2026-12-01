@@ -1,13 +1,38 @@
 /* ═══════════════════════════════════════════════════════════════
-   Kudri Brovi — базовая таблица стилей (Tailwind CSS v4, CSS-first)
+   Kudri Brovi — Tailwind CSS v4 (CSS-first)
    Токены собраны из макета figlens: макеты/figlens/{desktop,mobile}
-   См. PLAN-hydrafacial.md, п. 3 (токены) и п. 7 (компоненты).
+
+   ГЛАВНОЕ ПРАВИЛО (см. PLAN-hydrafacial.md, п. 3 и п. 7):
+   разметка собирается УТИЛИТАМИ Tailwind. В этом файле остаётся только то,
+   что утилитами не выразить или что переиспользуется на всех 25 страницах:
+
+     1) @theme  — дизайн-токены (цвета, шрифты, размеры, радиусы, тени);
+     2) @layer base — глобальные правила (шрифты, фокус, скролл, reduced-motion);
+     3) @layer components — ЕДИНЫЙ слой: примитивы дизайн-системы
+        (.container-page, типографика .h1… .price, .btn, .chip, .pill)
+        и поведение блоков на CSS-хуках data-* — полоса второго уровня
+        шапки (::after + :has), появление панели с allow-discrete,
+        морфинг бургера, блик за фото первого экрана.
+
+   Вложенность — ТОЛЬКО нативная (CSS Nesting): `&`, вложенные `@media` и
+   `@starting-style`, модификаторы через `&.class`. Sass-синтаксиса
+   (`&--mod`, `&__el`, `$var`, `@include`) нет — препроцессоры не используем.
+
+   НЕ добавляем сюда стили, которые дублируют утилиты (отступы, цвета,
+   размеры, сетки, скругления, тени) — они пишутся прямо в HTML.
    ═══════════════════════════════════════════════════════════════ */
 
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./fonts.css";
 
-@theme {
+/* Сканируем только исходники: собранный dist/*.css и документы плана
+   не должны «подкармливать» Tailwind устаревшими именами классов. */
+@source "../../src/html";
+@source "../../src/js";
+
+/* static — все токены попадают в CSS-переменные :root, поэтому их можно
+   использовать в arbitrary-значениях и в CSS ниже (var(--spacing-gutter)…). */
+@theme static {
   /* ── Цвета (Figma FILL-styles, имена сохранены) ──────────── */
   --color-ink:            #2A2627; /* Thunder      — основной текст */
   --color-ink-strong:     #3A3435; /* Mine Shaft   — заголовки, тёмные плашки */
@@ -48,8 +73,8 @@
   --color-glow-violet:    #D8CCEA; /* color/violet/86 */
 
   /* ── Градиенты (из макета) ───────────────────────────────── */
-  --gradient-btn: linear-gradient(90deg, #86676D 0%, #6F5359 100%);
-  --gradient-bar: linear-gradient(90deg, #4A383D 0%, #6F5359 60%, #86676D 100%);
+  --gradient-btn: linear-gradient(90deg, var(--color-accent-light) 0%, var(--color-shadow-tint) 100%);
+  --gradient-bar: linear-gradient(90deg, var(--color-accent-dark) 0%, var(--color-shadow-tint) 60%, var(--color-accent-light) 100%);
   /* фон мобильного меню: те же блики, что за страницей в макете (361:542) */
   --gradient-menu: radial-gradient(140% 62% at 100% 0%, #F7E7E9 0%, transparent 62%),
                    radial-gradient(140% 70% at 0% 100%, #DDEBF2 0%, transparent 64%);
@@ -63,23 +88,30 @@
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */
   --font-body:    "Manrope", system-ui, sans-serif; /* Manrope */
 
-  /* ── Типографика (desktop-значения; mobile — в .h1… .price) ─ */
-  --text-h1:    72px;  --text-h1--line-height:     73.4px; --text-h1--letter-spacing: -0.035em;
-  --text-h2:    62px;  --text-h2--line-height:     67px;   --text-h2--letter-spacing: -0.028em;
-  --text-h3:    48px;  --text-h3--line-height:     51.8px; --text-h3--letter-spacing: -0.028em;
-  --text-h4:    28px;  --text-h4--line-height:     34px;   --text-h4--letter-spacing: -0.025em;
-  --text-lead:  20px;  --text-lead--line-height:   31px;
-  --text-price: 32px;  --text-price--line-height:  32px;   --text-price--letter-spacing: -0.025em;
-  --text-body:  17px;  --text-body--line-height:   26.4px;
-  --text-body-s:16px;  --text-body-s--line-height: 24px;
-  --text-small: 15px;  --text-small--line-height:  20px;
-  --text-btn:   17px;  --text-btn--line-height:    17px;   --text-btn--letter-spacing: -0.005em;
+  /* ── Типографика ─────────────────────────────────────────── */
+  /* Крупные роли (h1…h4, lead, lede, p, price) переключают размер на 1024 px,
+     поэтому живут в @layer components (.h1 … .price). Остальные роли — токены,
+     которыми пользуемся утилитами text-* прямо в разметке. */
+  --text-h1:      72px; --text-h1--line-height:      73.4px; --text-h1--letter-spacing: -0.035em;
+  --text-h2:      62px; --text-h2--line-height:      67px;   --text-h2--letter-spacing: -0.028em;
+  --text-h3:      48px; --text-h3--line-height:      51.8px; --text-h3--letter-spacing: -0.028em;
+  --text-h4:      28px; --text-h4--line-height:      34px;   --text-h4--letter-spacing: -0.025em;
+  --text-lead:    20px; --text-lead--line-height:    31px;
+  --text-price:   32px; --text-price--line-height:   32px;   --text-price--letter-spacing: -0.025em;
+  --text-body:    17px; --text-body--line-height:    26.4px;
+  --text-body-l:  18px; --text-body-l--line-height:  27px;
+  --text-body-s:  16px; --text-body-s--line-height:  24px;
+  --text-small:   15px; --text-small--line-height:   20px;
+  --text-caption: 13px; --text-caption--line-height: 18px;
+  --text-btn:     17px; --text-btn--line-height:     17px;   --text-btn--letter-spacing: -0.005em;
 
-  /* ── Отступы / размеры ───────────────────────────────────── */
-  --spacing-section:       120px; /* ритм обычной секции (desktop) → p-section */
+  /* ── Отступы / размеры (→ p-section, px-gutter, h-header…) ── */
+  --spacing-section:       120px; /* ритм обычной секции (desktop) */
   --spacing-section-bleed: 112px; /* полноширинные цветные секции */
-  --spacing-gutter:        120px; /* жёлоб desktop (mobile 20px) → px-gutter */
-  --container-page:        1200px; /* ширина контента → max-w-page */
+  --spacing-gutter:        120px; /* жёлоб desktop (mobile 20px) */
+  --spacing-header:         60px; /* высота шапки на мобиле */
+  --spacing-header-lg:      84px; /* высота шапки на десктопе */
+  --container-page:       1200px; /* ширина контента → max-w-page */
 
   /* ── Радиусы ─────────────────────────────────────────────── */
   --radius-xs:   6px;
@@ -119,7 +151,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   BASE
+   BASE — глобальные правила
    ═══════════════════════════════════════════════════════════════ */
 
 @layer base {
@@ -131,12 +163,15 @@
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     /* липкий хедер + page nav: якоря не уезжают под них */
-    scroll-padding-top: 92px;
-  }
+    scroll-padding-top: calc(var(--spacing-header) + 32px);
 
-  @media (min-width: 1024px) {
-    html {
-      scroll-padding-top: 168px;
+    @media (min-width: 1024px) {
+      scroll-padding-top: calc(var(--spacing-header-lg) + 84px);
+    }
+
+    /* блокировка прокрутки под открытым мобильным меню (ставит site-header.js) */
+    &.is-scroll-locked {
+      overflow: hidden;
     }
   }
 
@@ -150,11 +185,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-  }
-
-  /* блокировка прокрутки под открытым мобильным меню (ставит site-header.js) */
-  html.is-scroll-locked {
-    overflow: hidden;
   }
 
   h1, h2, h3, h4 {
@@ -203,53 +233,30 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — основание (контейнер, секции, типографика)
-   Правило: >12 утилит у узла → БЭМ-класс здесь (см. п. 7 плана)
+   COMPONENTS — единый слой: примитивы дизайн-системы + поведение
+   Всё, что не выразить утилитами Tailwind, живёт здесь одним блоком:
+     1) контейнер и крупная типографика (переключение на 1024);
+     2) .btn, .chip, .pill;
+     3) поведение блоков на CSS-хуках data-* (полоса второго уровня,
+        появление панели с allow-discrete, бургер, блик за фото hero).
+   Дублировать утилиты (отступы, цвета, сетки, скругления) здесь нельзя.
    ═══════════════════════════════════════════════════════════════ */
 
 @layer components {
-  /* ── Контейнер страницы: 335 px на мобиле, 1200 px на десктопе ── */
+  /* ── Контейнер: 335 px на мобиле, 1200 px на десктопе ─────── */
   .container-page {
     width: 100%;
     max-width: calc(var(--container-page) + 2 * 20px);
     margin-inline: auto;
     padding-inline: 20px;
-  }
 
-  @media (min-width: 1024px) {
-    .container-page {
+    @media (min-width: 1024px) {
       max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
       padding-inline: var(--spacing-gutter);
     }
   }
 
-  /* ── Секции: только внутренние отступы (никаких margin) ──── */
-  /* 72 px на мобиле → 120 px (обычная) / 112 px (полноширинная) */
-  .section {
-    padding-block: 72px;
-  }
-
-  .section--bleed {
-    padding-block: 72px;
-  }
-
-  @media (min-width: 1024px) {
-    .section {
-      padding-block: var(--spacing-section);
-    }
-
-    .section--bleed {
-      padding-block: var(--spacing-section-bleed);
-    }
-  }
-
-  /* Шапка секции: H2 + подзаголовок */
-  .section__head {
-    display: grid;
-    gap: 16px;
-  }
-
-  /* ── Типографика: mobile-first, desktop — с 1024 ──────────── */
+  /* ── Крупная типографика: mobile-first, desktop — с 1024 ──── */
   .h1 {
     font-family: var(--font-display);
     font-weight: 400;
@@ -257,6 +264,11 @@
     line-height: 1.04;
     letter-spacing: -0.035em;
     color: var(--color-ink);
+
+    @media (min-width: 1024px) {
+      font-size: 72px;
+      line-height: 73.4px;
+    }
   }
 
   .h2 {
@@ -266,6 +278,17 @@
     line-height: 1.12;
     letter-spacing: -0.028em;
     color: var(--color-ink);
+
+    @media (min-width: 1024px) {
+      font-size: 48px;
+      line-height: 51.8px;
+
+      /* увеличенный H2 ведущей секции («Что за процедура HydraFacial») */
+      &.h2--lead {
+        font-size: 62px;
+        line-height: 67px;
+      }
+    }
   }
 
   .h3 {
@@ -275,6 +298,11 @@
     line-height: 1.15;
     letter-spacing: -0.025em;
     color: var(--color-ink);
+
+    @media (min-width: 1024px) {
+      font-size: 28px;
+      line-height: 34px;
+    }
   }
 
   /* H3 вопроса в аккордеоне — Manrope 600 (не Jost) */
@@ -285,6 +313,11 @@
     line-height: 1.4;
     letter-spacing: 0;
     color: var(--color-ink);
+
+    @media (min-width: 1024px) {
+      font-size: 19px;
+      line-height: 26.6px;
+    }
   }
 
   .lead {
@@ -292,6 +325,11 @@
     font-size: 17px;
     line-height: 1.5;
     color: var(--color-ink-soft);
+
+    @media (min-width: 1024px) {
+      font-size: 20px;
+      line-height: 31px;
+    }
   }
 
   .lede {
@@ -299,6 +337,11 @@
     font-size: 17px;
     line-height: 1.647;
     color: var(--color-ink-soft);
+
+    @media (min-width: 1024px) {
+      font-size: 18px;
+      line-height: 30px;
+    }
   }
 
   .p {
@@ -306,6 +349,11 @@
     font-size: 16px;
     line-height: 1.65;
     color: var(--color-ink-soft);
+
+    @media (min-width: 1024px) {
+      font-size: 17px;
+      line-height: 26.4px;
+    }
   }
 
   .p--s {
@@ -320,6 +368,10 @@
     font-size: 15px;
     line-height: 1.3;
     color: var(--color-muted);
+
+    @media (min-width: 1024px) {
+      line-height: 20px;
+    }
   }
 
   /* Цена: Jost, 28/28 на мобиле, 32/32 medium на десктопе */
@@ -330,69 +382,17 @@
     line-height: 1;
     letter-spacing: -0.025em;
     color: var(--color-ink);
-  }
 
-  @media (min-width: 1024px) {
-    .h1 {
-      font-size: 72px;
-      line-height: 73.4px;
-    }
-
-    .h2 {
-      font-size: 48px;
-      line-height: 51.8px;
-    }
-
-    /* увеличенный H2 ведущей секции («Что за процедура HydraFacial») */
-    .h2--lead {
-      font-size: 62px;
-      line-height: 67px;
-    }
-
-    .h3 {
-      font-size: 28px;
-      line-height: 34px;
-    }
-
-    .h4 {
-      font-size: 19px;
-      line-height: 26.6px;
-    }
-
-    .lead {
-      font-size: 20px;
-      line-height: 31px;
-    }
-
-    .lede {
-      font-size: 18px;
-      line-height: 30px;
-    }
-
-    .p {
-      font-size: 17px;
-      line-height: 26.4px;
-    }
-
-    .small {
-      line-height: 20px;
-    }
-
-    .price {
+    @media (min-width: 1024px) {
       font-weight: 500;
       font-size: 32px;
       line-height: 32px;
     }
   }
-}
 
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — кнопки
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
   /* ── Кнопка ───────────────────────────────────────────────── */
-  /* базовая высота 56; модификаторы размера: --sm 48, --lg 60     */
+  /* базовая 56; размеры: --sm 48, --lg 60 (в hero высота 60 — утилитой
+     xl:[--btn-h:60px], чтобы не плодить лишние модификаторы)          */
   .btn {
     --btn-h: 56px;
     --btn-px: 28px;
@@ -420,120 +420,114 @@
       box-shadow var(--duration-base) var(--ease-base),
       filter var(--duration-base) var(--ease-base),
       transform var(--duration-base) var(--ease-base);
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &.btn--sm {
+      --btn-h: 48px;
+      --btn-px: 24px;
+      /* по макету кнопка 48 px набирается 16/16 (шапка, футер) */
+      font-size: var(--text-body-s);
+    }
+
+    &.btn--lg {
+      --btn-h: 60px;
+      --btn-px: 32px;
+    }
+
+    /* кнопка с иконкой в белом круге справа (хедер, CTA-строки) */
+    /* по макету: 56 px — отступы 24/6 и gap 16; 48 px (--sm) — 22/5 и gap 10 */
+    &.btn--cta {
+      padding-inline: 24px 6px;
+      gap: 16px;
+
+      &.btn--sm {
+        padding-inline: 22px 5px;
+        gap: 10px;
+      }
+    }
+
+    /* основная кнопка «Записаться онлайн»: градиент + 3-слойная тень */
+    &.btn--primary {
+      color: var(--color-surface);
+      background-image: var(--gradient-btn);
+      box-shadow: var(--shadow-btn);
+
+      &:hover {
+        filter: brightness(1.08);
+        box-shadow: var(--shadow-hover);
+      }
+
+      &:active {
+        filter: brightness(0.97);
+      }
+    }
+
+    /* вторичная кнопка «Бесплатная консультация» */
+    &.btn--secondary {
+      color: var(--color-accent-deep);
+      background-color: var(--color-surface-soft);
+
+      &:hover {
+        background-color: var(--color-surface-peach);
+        color: var(--color-ink);
+      }
+    }
+
+    /* призрачная кнопка (например, «Все отзывы на Яндекс Картах») */
+    &.btn--ghost {
+      color: var(--color-ink);
+      background-color: transparent;
+      border-color: var(--color-line);
+
+      &:hover {
+        background-color: var(--color-surface-soft);
+        border-color: var(--color-chip-line);
+      }
+    }
+
+    /* квадратная кнопка-иконка (стрелки слайдеров, закрытие меню) */
+    &.btn--icon {
+      --btn-px: 0;
+      width: var(--btn-h);
+      min-width: var(--btn-h);
+      padding-inline: 0;
+      color: var(--color-ink);
+      background-color: var(--color-surface);
+      border-color: var(--color-line);
+
+      &:hover {
+        background-color: var(--color-surface-soft);
+      }
+    }
+
+    /* круглая иконка внутри кнопки (календарь в «Записаться онлайн») */
+    /* по макету: белый круг 44×44, иконка-обводка #6F5359 */
+    & .btn__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-surface);
+      color: var(--color-shadow-tint);
+
+      & svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    &.btn--sm .btn__icon {
+      width: 38px;
+      height: 38px;
+    }
   }
 
-  .btn:active {
-    transform: translateY(1px);
-  }
-
-  .btn--sm {
-    --btn-h: 48px;
-    --btn-px: 24px;
-    /* по макету кнопка 48 px набирается 16/16 (шапка, футер) */
-    font-size: var(--text-body-s);
-  }
-
-  .btn--lg {
-    --btn-h: 60px;
-    --btn-px: 32px;
-  }
-
-  /* кнопка с иконкой в белом круге справа (хедер, CTA-строки) */
-  /* по макету: 56 px — отступы 24/6 и gap 16; 48 px (--sm) — 22/5 и gap 10 */
-  .btn--cta {
-    padding-inline: 24px 6px;
-    gap: 16px;
-  }
-
-  .btn--cta.btn--sm {
-    padding-inline: 22px 5px;
-    gap: 10px;
-  }
-
-  /* основная кнопка «Записаться онлайн»: градиент + 3-слойная тень */
-  .btn--primary {
-    color: var(--color-surface);
-    background-image: var(--gradient-btn);
-    box-shadow: var(--shadow-btn);
-  }
-
-  .btn--primary:hover {
-    filter: brightness(1.08);
-    box-shadow: var(--shadow-hover);
-  }
-
-  .btn--primary:active {
-    filter: brightness(0.97);
-  }
-
-  /* вторичная кнопка «Бесплатная консультация» */
-  .btn--secondary {
-    color: var(--color-accent-deep);
-    background-color: var(--color-surface-soft);
-  }
-
-  .btn--secondary:hover {
-    background-color: var(--color-surface-peach);
-    color: var(--color-ink);
-  }
-
-  /* призрачная кнопка (например, «Все отзывы на Яндекс Картах») */
-  .btn--ghost {
-    color: var(--color-ink);
-    background-color: transparent;
-    border-color: var(--color-line);
-  }
-
-  .btn--ghost:hover {
-    background-color: var(--color-surface-soft);
-    border-color: var(--color-chip-line);
-  }
-
-  /* квадратная кнопка-иконка (стрелки слайдеров, закрытие меню) */
-  .btn--icon {
-    --btn-px: 0;
-    width: var(--btn-h);
-    min-width: var(--btn-h);
-    padding-inline: 0;
-    color: var(--color-ink);
-    background-color: var(--color-surface);
-    border-color: var(--color-line);
-  }
-
-  .btn--icon:hover {
-    background-color: var(--color-surface-soft);
-  }
-
-  /* круглая иконка внутри кнопки (календарь в «Записаться онлайн») */
-  /* по макету: белый круг 44×44, иконка-обводка #6F5359 */
-  .btn__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    color: var(--color-shadow-tint);
-  }
-
-  .btn--sm .btn__icon {
-    width: 38px;
-    height: 38px;
-  }
-
-  .btn__icon svg {
-    width: 18px;
-    height: 18px;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — чипы, пилюли, карточки, ссылки
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
   /* ── Чип-ссылка (WhatsApp / Telegram) ─────────────────────── */
   .chip {
     display: inline-flex;
@@ -554,21 +548,23 @@
       background-color var(--duration-base) var(--ease-base),
       border-color var(--duration-base) var(--ease-base),
       color var(--duration-base) var(--ease-base);
+
+    &:hover {
+      background-color: var(--color-surface-soft);
+      border-color: var(--color-accent);
+      color: var(--color-accent-deep);
+    }
+
+    & svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
   }
 
-  .chip:hover {
-    background-color: var(--color-surface-soft);
-    border-color: var(--color-accent);
-    color: var(--color-accent-deep);
-  }
-
-  .chip svg {
-    width: 18px;
-    height: 18px;
-    flex: none;
-  }
-
-  /* ── Пилюля навигации по секциям ──────────────────────────── */
+  /* ── Пилюля навигации ─────────────────────────────────────── */
+  /* базовая 44 px — page nav; в дропдауне шапки высота 36 px
+     задаётся утилитами (min-h-9 px-3.5 text-small font-medium)   */
   .pill {
     display: inline-flex;
     align-items: center;
@@ -586,260 +582,89 @@
     transition:
       background-color var(--duration-base) var(--ease-base),
       color var(--duration-base) var(--ease-base);
+
+    &:hover {
+      background-color: var(--color-surface-soft);
+      color: var(--color-ink);
+    }
   }
 
-  .pill:hover {
-    background-color: var(--color-surface-soft);
-    color: var(--color-ink);
-  }
+  /* ── Поведение блоков на CSS-хуках data-* ────────────────────
+     Только эффекты, которые не выразить утилитами: псевдоэлементы
+     с :has, allow-discrete, @starting-style, морфинг SVG.       */
 
-  .pill--active {
-    background-color: var(--color-ink);
-    color: var(--color-surface);
-  }
-
-  .pill--active:hover {
-    background-color: var(--color-ink-strong);
-    color: var(--color-surface);
-  }
-
-  /* ── Карточка ─────────────────────────────────────────────── */
-  /* .card        — «стеклянная» карточка на фоне (r28, blur 20)  */
-  /* .card--glass — стат-панель hero (blur 32, белый 72 %)        */
-  /* .card--flat  — плотная белая (таблицы, сертификат)           */
-  .card {
-    background-color: var(--color-surface-veil);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-2xl);
-    box-shadow: var(--shadow-card);
-    backdrop-filter: blur(var(--blur-glass));
-  }
-
-  .card--glass {
-    background-color: var(--color-surface-glass);
-    border-color: rgb(255 255 255 / 0.6);
-    backdrop-filter: blur(var(--blur-panel));
-  }
-
-  .card--flat {
-    background-color: var(--color-surface);
-    backdrop-filter: none;
-    box-shadow: none;
-  }
-
-  /* ── Текстовая ссылка ─────────────────────────────────────── */
-  .link {
-    color: var(--color-accent-deep);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .link:hover {
-    color: var(--color-ink);
-  }
-
-  /* ── Скип-ссылка (доступность, первый Tab) ────────────────── */
-  .skip-link {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 100;
-    padding: 12px 20px;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-ink);
-    color: var(--color-surface);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 600;
-    transform: translateY(-200%);
-    transition: transform var(--duration-base) var(--ease-base);
-  }
-
-  .skip-link:focus-visible {
-    transform: translateY(0);
-    outline-color: var(--color-surface);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — блок 1. Header (360:51 / 360:1514)
-   Десктоп: лого, навигация с дропдаунами, телефон, кнопка записи.
-   Мобайл: лого, звонок, бургер и выезжающая панель меню.
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
-  /* ── Шапка ────────────────────────────────────────────────── */
-  .site-header {
-    --header-h: 60px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background-color: var(--color-surface-header);
-    backdrop-filter: blur(var(--blur-glass));
+  /* ── Блок 1. Header: полоса второго уровня (361:372 / 379:318) ── */
+  /* ::after + :has — единственный способ раскрыть полосу из-под шапки
+     вместе с панелью, не добавляя лишний элемент в разметку.          */
+  [data-site-header] {
     border-bottom: 1px solid var(--color-line);
     transition: border-color var(--duration-base) var(--ease-base);
-  }
 
-  /* полоса второго уровня: белая, раскрывается из-под шапки на 60 px */
-  /* (+1 px: ::after считается от padding-box шапки, без её границы) */
-  .site-header::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: calc(100% + 1px);
-    z-index: 0;
-    height: 0;
-    border-bottom: 1px solid transparent;
-    background-color: var(--color-surface);
-    pointer-events: none;
-    transition:
-      height var(--duration-base) var(--ease-base),
-      border-color var(--duration-base) var(--ease-base);
-  }
-
-  /* открыт второй уровень: линия под шапкой уезжает вниз, к полосе */
-  .site-header[data-nav-open],
-  .site-header:has(.site-nav__item--panel:hover:not([data-dismissed])),
-  .site-header:has(.site-nav__item--panel:focus-within:not([data-dismissed])) {
-    border-bottom-color: transparent;
-  }
-
-  .site-header[data-nav-open]::after,
-  .site-header:has(.site-nav__item--panel:hover:not([data-dismissed]))::after,
-  .site-header:has(.site-nav__item--panel:focus-within:not([data-dismissed]))::after {
-    height: 60px;
-    border-bottom-color: var(--color-line);
-  }
-
-  /* ── Строка шапки: 375 — лого + звонок + бургер, 1280 — полный набор ── */
-  .site-header__inner {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    width: 100%;
-    max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
-    /* -1px: нижняя граница входит в --header-h (84 / 60 — как в макете) */
-    min-height: calc(var(--header-h) - 1px);
-    margin-inline: auto;
-    /* по макету: слева 20, справа 8 (иконки уже имеют свой отступ) */
-    padding-inline: 20px 8px;
-  }
-
-  @media (min-width: 1280px) {
-    .site-header {
-      --header-h: 84px;
+    /* +1 px: ::after считается от padding-box шапки, без её границы */
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: calc(100% + 1px);
+      z-index: 0;
+      height: 0;
+      border-bottom: 1px solid transparent;
+      background-color: var(--color-surface);
+      pointer-events: none;
+      transition:
+        height var(--duration-base) var(--ease-base),
+        border-color var(--duration-base) var(--ease-base);
     }
 
-    .site-header__inner {
-      gap: 32px;
-      padding-inline: var(--spacing-gutter);
+    /* открыт второй уровень: линия шапки уезжает вниз, к полосе */
+    &[data-nav-open],
+    &:has([data-nav-panel]:hover:not([data-dismissed])),
+    &:has([data-nav-panel]:focus-within:not([data-dismissed])) {
+      border-bottom-color: transparent;
+
+      &::after {
+        height: 60px;
+        border-bottom-color: var(--color-line);
+      }
     }
-  }
 
-  /* ── Логотип ──────────────────────────────────────────────── */
-  .site-logo {
-    display: inline-flex;
-    align-items: center;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
+    /* открыто мобильное меню: бургер → крестик и выезд панели */
+    &[data-menu-open] {
+      & [data-burger-line] {
+        stroke-width: 1.7;
+      }
 
-  .site-logo__img {
-    width: 82px;
-    height: auto;
-  }
+      & [data-burger-line="top"] {
+        transform: translateY(5.83px) rotate(45deg) scaleX(0.91);
+      }
 
-  @media (min-width: 768px) {
-    .site-logo__img {
-      width: 104px;
+      & [data-burger-line="mid"] {
+        opacity: 0;
+        transform: scaleX(0.2);
+      }
+
+      & [data-burger-line="bot"] {
+        transform: translateY(-4.83px) rotate(-45deg) scaleX(0.91);
+      }
+
+      & [data-mobile-menu] {
+        visibility: visible;
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      /* первая отрисовка — сразу из «закрытого» состояния */
+      @starting-style {
+        & [data-mobile-menu] {
+          opacity: 0;
+          translate: 0 -12px;
+        }
+      }
     }
   }
 
-  @media (min-width: 1280px) {
-    .site-logo {
-      flex: 0 0 auto;
-    }
-  }
-
-  /* ── Навигация десктопа ───────────────────────────────────── */
-  .site-nav {
-    display: none;
-  }
-
-  .site-nav__list {
-    display: flex;
-    align-items: stretch;
-    gap: 24px;
-  }
-
-  /* пункт тянется на всю высоту шапки: наведение и подчёркивание — по кромке */
-  .site-nav__item {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .site-nav__link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 22px;
-    color: var(--color-ink);
-    white-space: nowrap;
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .site-nav__item:not(.site-nav__item--panel) > .site-nav__link:hover {
-    color: var(--color-accent-deep);
-  }
-
-  .site-nav__chevron {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    transition: rotate var(--duration-base) var(--ease-base);
-  }
-
-  /* открытый пункт: шеврон разворачивается, под ним — 2 px акцента */
-  .site-nav__item[data-open] .site-nav__chevron,
-  .site-nav__item--panel:hover:not([data-dismissed]) .site-nav__chevron,
-  .site-nav__item--panel:focus-within:not([data-dismissed]) .site-nav__chevron {
-    rotate: 180deg;
-  }
-
-  /* подчёркивание активного пункта — по нижней кромке пункта (y 63…65 в 361:372) */
-  .site-nav__link::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: -1.5px;
-    height: 2px;
-    border-radius: 1px;
-    background-color: var(--color-accent);
-    opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-base);
-  }
-
-  .site-nav__item[data-open] > .site-nav__link::after,
-  .site-nav__item--panel:hover:not([data-dismissed]) > .site-nav__link::after,
-  .site-nav__item--panel:focus-within:not([data-dismissed]) > .site-nav__link::after {
-    opacity: 1;
-  }
-}
-
-
-@layer components {
-  /* ── Второй уровень: полоса под шапкой ────────────────────── */
-  /* пункт занимает всю высоту шапки, поэтому панель встаёт сразу под её кромку */
-  /* (83 px содержимого + 1 px границы); +12 px паддинга = пилюли 36 px в полосе 60 px */
-  .site-nav__panel {
+  /* ── Второй уровень: появление панели, allow-discrete ─────── */
+  [data-nav-menu] {
     position: absolute;
     top: calc(100% + 1px);
     left: 0;
@@ -854,138 +679,72 @@
       opacity var(--duration-base) var(--ease-base),
       translate var(--duration-base) var(--ease-base),
       visibility var(--duration-base) allow-discrete;
+
+    /* пилюли появляются по очереди (--stagger) */
+    & > ul > li {
+      display: flex;
+      opacity: 0;
+      translate: 0 6px;
+      transition:
+        opacity var(--duration-base) var(--ease-base),
+        translate var(--duration-base) var(--ease-base);
+
+      &:nth-child(2) { --stagger: 30ms; }
+      &:nth-child(3) { --stagger: 60ms; }
+      &:nth-child(4) { --stagger: 90ms; }
+      &:nth-child(5) { --stagger: 120ms; }
+      &:nth-child(6) { --stagger: 150ms; }
+      &:nth-child(7) { --stagger: 180ms; }
+      &:nth-child(8) { --stagger: 210ms; }
+    }
   }
 
-  .site-nav__item[data-open] > .site-nav__panel,
-  .site-nav__item--panel:hover:not([data-dismissed]) > .site-nav__panel,
-  .site-nav__item--panel:focus-within:not([data-dismissed]) > .site-nav__panel {
-    visibility: visible;
-    opacity: 1;
-    translate: 0 0;
-    pointer-events: auto;
+  /* ── Пункт с панелью: состояния открытия ──────────────────── */
+  [data-nav-panel] {
+    /* подчёркивание пункта — появляется вместе с панелью */
+    & > [data-nav-link]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -1.5px;
+      height: 2px;
+      border-radius: 1px;
+      background-color: var(--color-accent);
+      opacity: 0;
+      transition: opacity var(--duration-base) var(--ease-base);
+    }
+
+    /* открыто: JS ставит data-open, без JS работают :hover и :focus-within */
+    &[data-open],
+    &:hover:not([data-dismissed]),
+    &:focus-within:not([data-dismissed]) {
+      & > [data-nav-menu] {
+        visibility: visible;
+        opacity: 1;
+        translate: 0 0;
+        pointer-events: auto;
+      }
+
+      & > [data-nav-link]::after {
+        opacity: 1;
+      }
+
+      & [data-nav-chevron] {
+        rotate: 180deg;
+      }
+
+      & [data-nav-menu] > ul > li {
+        opacity: 1;
+        translate: 0 0;
+        transition-delay: var(--stagger, 0ms);
+      }
+    }
   }
 
-  /* список пилюль: появляются по очереди (--stagger) */
-  .site-nav__menu {
-    display: flex;
-    gap: 4px;
-  }
 
-  .site-nav__menu > li {
-    display: flex;
-    opacity: 0;
-    translate: 0 6px;
-    transition:
-      opacity var(--duration-base) var(--ease-base),
-      translate var(--duration-base) var(--ease-base);
-  }
-
-  .site-nav__item[data-open] .site-nav__menu > li,
-  .site-nav__item--panel:hover:not([data-dismissed]) .site-nav__menu > li,
-  .site-nav__item--panel:focus-within:not([data-dismissed]) .site-nav__menu > li {
-    opacity: 1;
-    translate: 0 0;
-    transition-delay: var(--stagger, 0ms);
-  }
-
-  .site-nav__menu > li:nth-child(2) { --stagger: 30ms; }
-  .site-nav__menu > li:nth-child(3) { --stagger: 60ms; }
-  .site-nav__menu > li:nth-child(4) { --stagger: 90ms; }
-  .site-nav__menu > li:nth-child(5) { --stagger: 120ms; }
-  .site-nav__menu > li:nth-child(6) { --stagger: 150ms; }
-  .site-nav__menu > li:nth-child(7) { --stagger: 180ms; }
-  .site-nav__menu > li:nth-child(8) { --stagger: 210ms; }
-
-  /* ── Пилюля второго уровня (36 px, 15/20) ─────────────────── */
-  .nav-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 36px;
-    padding-inline: 14px;
-    border-radius: var(--radius-pill);
-    font-family: var(--font-body);
-    font-size: var(--text-small);
-    font-weight: 500;
-    line-height: var(--text-small--line-height);
-    color: var(--color-ink);
-    white-space: nowrap;
-    transition:
-      background-color var(--duration-base) var(--ease-base),
-      color var(--duration-base) var(--ease-base);
-  }
-
-  .nav-pill:hover {
-    background-color: var(--color-surface-soft);
-  }
-
-  /* состояние макета: текущий раздел */
-  .nav-pill--active {
-    background-color: var(--color-surface-soft);
-  }
-
-  /* ── Телефон и кнопка записи ──────────────────────────────── */
-  .site-header__phone {
-    display: none;
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 22px;
-    color: var(--color-ink);
-    white-space: nowrap;
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .site-header__phone:hover {
-    color: var(--color-accent-deep);
-  }
-
-  .site-header__cta {
-    display: none;
-    margin-inline-start: auto;
-  }
-
-  /* ── Мобильные кнопки шапки ───────────────────────────────── */
-  .site-header__actions {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    margin-inline-start: auto;
-  }
-
-  .site-header__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-pill);
-    border: 0;
-    background-color: transparent;
-    color: var(--color-ink);
-    cursor: pointer;
-    transition: background-color var(--duration-base) var(--ease-base);
-  }
-
-  .site-header__icon:hover {
-    background-color: var(--color-surface-soft);
-  }
-
-  .site-header__icon svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .site-header__burger svg {
-    width: 32px;
-    height: 32px;
-    overflow: visible;
-  }
-
-  /* бургер → крестик: линии сходятся к центру, поворачиваются на ±45° и худеют */
-  /* (координаты линий — из макета: y 10.17 / 15.5 / 20.83, шаг 5.33) */
-  .burger-line {
+  /* ── Бургер (361:541): координаты линий из макета ─────────── */
+  /* y 10.17 / 15.5 / 20.83, шаг 5.33 */
+  [data-burger-line] {
     transform-box: fill-box;
     transform-origin: center;
     transition:
@@ -994,71 +753,8 @@
       opacity var(--duration-base) var(--ease-base);
   }
 
-  .site-header[data-menu-open] .burger-line {
-    stroke-width: 1.7;
-  }
-
-  /* крестик = линии, сведённые к центру (16;16), повёрнутые на ±45° и укороченные */
-  /* до 12 px — как иконка «Закрыть меню» в макете                               */
-  .site-header[data-menu-open] .burger-line--top {
-    transform: translateY(5.83px) rotate(45deg) scaleX(0.91);
-  }
-
-  .site-header[data-menu-open] .burger-line--mid {
-    opacity: 0;
-    transform: scaleX(0.2);
-  }
-
-  .site-header[data-menu-open] .burger-line--bot {
-    transform: translateY(-4.83px) rotate(-45deg) scaleX(0.91);
-  }
-
-  /* ── Переключение раскладки шапки ─────────────────────────── */
-  /* полная навигация требует ≥ 1390 px, поэтому включается с 1280 по сетке, */
-  /* а телефон появляется, когда для него хватает места                    */
-  @media (min-width: 1280px) {
-    .site-nav {
-      display: flex;
-      align-self: stretch;
-    }
-
-    .site-header__actions {
-      display: none;
-    }
-
-    .site-header__cta {
-      display: inline-flex;
-    }
-  }
-
-  @media (min-width: 1400px) {
-    .site-header__phone {
-      display: inline-flex;
-      margin-inline-start: auto;
-    }
-
-    .site-header__cta {
-      margin-inline-start: 0;
-    }
-  }
-}
-
-
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — мобильное меню блока 1 (361:541, 379:496)
-   Выезжает из-под шапки, список прокручивается, CTA приклеена внизу.
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
-  .mobile-menu {
-    position: absolute;
-    inset-inline: 0;
-    top: 100%;
-    display: flex;
-    flex-direction: column;
-    height: calc(100dvh - var(--header-h));
-    isolation: isolate;
-    background-color: var(--color-surface-shell);
+  /* ── Мобильное меню: выезд из-под шапки, @starting-style ──── */
+  [data-mobile-menu] {
     background-image: var(--gradient-menu);
     visibility: hidden;
     opacity: 0;
@@ -1069,998 +765,32 @@
       visibility var(--duration-base) allow-discrete;
   }
 
-  .site-header[data-menu-open] .mobile-menu {
-    visibility: visible;
-    opacity: 1;
-    translate: 0 0;
-  }
+  /* ── Блок 3. Hero: блик за фото (360:191) ─────────────────── */
+  /* точное позиционирование и blur: на мобиле — пятно по центру внизу,
+     на десктопе — 580 × 480, r265 за левым краем фото            */
+  [data-hero-media] {
+    &::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -40px;
+      width: 320px;
+      height: 280px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--gradient-hero-glow);
+      filter: blur(12px);
+      pointer-events: none;
 
-  /* первая отрисовка — сразу из «закрытого» состояния (@starting-style) */
-  @starting-style {
-    .site-header[data-menu-open] .mobile-menu {
-      opacity: 0;
-      translate: 0 -12px;
-    }
-  }
-
-  .mobile-menu__body {
-    flex: 1 1 auto;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    /* 8 px до первого пункта + жёлоб 20 px, как в макете */
-    padding: 8px 20px 24px;
-  }
-
-  .mobile-menu__list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .mobile-menu__item {
-    border-bottom: 1px solid var(--color-surface-mist);
-  }
-
-  /* строка пункта: 52 px; у раскрытого — 56 px и акцентный цвет */
-  .mobile-menu__row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    width: 100%;
-    min-height: 52px;
-    padding-block: 14px;
-    border: 0;
-    background: none;
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 24px;
-    letter-spacing: -0.025em;
-    color: var(--color-ink);
-    text-align: left;
-    cursor: pointer;
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .mobile-menu__item[data-open] > .mobile-menu__row {
-    padding-block: 16px;
-    color: var(--color-accent);
-  }
-
-  .mobile-menu__label {
-    min-width: 0;
-  }
-
-  .mobile-menu__chevron {
-    flex: none;
-    color: var(--color-accent);
-    transition: rotate var(--duration-base) var(--ease-base);
-  }
-
-  .mobile-menu__chevron--right {
-    color: var(--color-muted);
-  }
-
-  .mobile-menu__item[data-open] .mobile-menu__chevron {
-    rotate: 180deg;
-  }
-
-  /* раскрытие подпунктов: 0fr → 1fr, содержимое всегда в DOM */
-  .mobile-menu__panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows var(--duration-base) var(--ease-base);
-  }
-
-  .mobile-menu__panel-inner {
-    overflow: hidden;
-  }
-
-  .mobile-menu__item[data-open] .mobile-menu__panel {
-    grid-template-rows: 1fr;
-  }
-
-  /* подпункты: две широкие пилюли, дальше сетка 2 × N */
-  .mobile-menu__sublist {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding-bottom: 16px;
-    opacity: 0;
-    translate: 0 -4px;
-    transition:
-      opacity var(--duration-base) var(--ease-base),
-      translate var(--duration-base) var(--ease-base);
-  }
-
-  .mobile-menu__item[data-open] .mobile-menu__sublist {
-    opacity: 1;
-    translate: 0 0;
-  }
-
-  /* в длинном списке первые две пилюли занимают строку целиком, */
-  /* в коротком (2 пункта) остаются в две колонки                  */
-  .mobile-menu__sublist > li:nth-child(-n + 2):nth-last-child(n + 3) {
-    grid-column: 1 / -1;
-  }
-
-  .mobile-menu__sublink {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding-inline: 12px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 22px;
-    color: var(--color-ink);
-    text-align: center;
-    transition:
-      background-color var(--duration-base) var(--ease-base),
-      border-color var(--duration-base) var(--ease-base),
-      color var(--duration-base) var(--ease-base);
-  }
-
-  .mobile-menu__sublink:hover {
-    border-color: var(--color-chip-line);
-  }
-
-  /* состояние макета: текущий раздел */
-  .mobile-menu__sublink--active {
-    border-color: var(--color-ink);
-    background-color: var(--color-ink);
-    color: var(--color-surface);
-  }
-
-  .mobile-menu__sublink--active:hover {
-    border-color: var(--color-ink-strong);
-    background-color: var(--color-ink-strong);
-  }
-
-  /* CTA: 32 px воздуха + плотная плашка внизу панели */
-  .mobile-menu__cta {
-    flex: none;
-    padding-top: 32px;
-  }
-
-  .mobile-menu__cta-inner {
-    padding: 14px 20px 16px;
-    border-top: 1px solid var(--color-surface-mist);
-    background-color: var(--color-surface-shell);
-  }
-
-  /* в десктопной раскладке мобильное меню не используется */
-  @media (min-width: 1280px) {
-    .mobile-menu {
-      display: none;
+      @media (min-width: 1280px) {
+        left: -170px;
+        top: 350px;
+        bottom: auto;
+        width: 580px;
+        height: 480px;
+        transform: none;
+        border-radius: 265px;
+      }
     }
   }
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — блок 2. Breadcrumbs (360:93)
-   Полоса 60 px: текст 15/20, зазоры 10, шеврон 14 × 14.
-   В мобильном макете крошек нет → блок скрыт до 1024 px.
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
-  .breadcrumbs {
-    display: none;
-  }
-
-  .breadcrumbs__list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    min-height: 60px;
-  }
-
-  .breadcrumbs__item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  /* текст крошек — .small: Manrope 400 · 15/20 */
-  .breadcrumbs__link,
-  .breadcrumbs__current {
-    font-family: var(--font-body);
-    font-size: var(--text-small);
-    line-height: var(--text-small--line-height);
-    font-weight: 400;
-    letter-spacing: 0;
-  }
-
-  .breadcrumbs__link {
-    color: var(--color-muted);
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .breadcrumbs__link:hover {
-    color: var(--color-accent-deep);
-  }
-
-  /* текущая страница — без ссылки */
-  .breadcrumbs__current {
-    color: var(--color-ink);
-  }
-
-  .breadcrumbs__sep {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    color: var(--color-chevron);
-  }
-
-  @media (min-width: 1024px) {
-    .breadcrumbs {
-      display: block;
-    }
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — блок 3. Hero (360:105 / 360:1544)
-   Мобайл: одна колонка, фото 335 × 440 внизу (высота секции 1360,7).
-   Десктоп: 587 + 1fr, фото 653 × 720 уходит в правый жёлоб,
-   левая колонка центрируется по высоте (как в макете: 26,17 px).
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
-  .hero {
-    padding-block: 14px 64px;
-  }
-
-  .hero__grid {
-    display: grid;
-    gap: 0;
-  }
-
-  .hero__lead {
-    max-width: 480px;
-    margin-top: 12px;
-  }
-
-  /* ── Стат-панель: 7 200 ₽ ─ 60 минут ─ Безболезненно ──────── */
-  .hero__stats {
-    display: grid;
-    grid-template-columns: 1fr 1px 1fr;
-    margin-top: 22px;
-    border: 1px solid rgb(255 255 255 / 0.6);
-    border-radius: var(--radius-xl);
-    background-color: var(--color-surface-glass);
-    box-shadow: var(--shadow-glass);
-    backdrop-filter: blur(var(--blur-panel));
-  }
-
-  .hero__stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 78px;
-  }
-
-  .hero__stat--price {
-    grid-column: 1 / -1;
-    min-height: 87px;
-  }
-
-  .hero__stat-divider {
-    background-color: var(--color-surface-sand);
-  }
-
-  .hero__stat-divider:first-of-type {
-    grid-column: 1 / -1;
-    height: 1px;
-    margin-inline: 24px;
-  }
-
-  .hero__stat-divider:last-of-type {
-    height: 40px;
-    align-self: center;
-  }
-
-  .hero__stat-icon {
-    flex: none;
-    color: var(--color-accent);
-  }
-
-  .hero__stat-value {
-    font-family: var(--font-display);
-    font-weight: 400;
-    color: var(--color-ink);
-  }
-
-  .hero__stat-value--price {
-    font-size: 40px;
-    line-height: 40px;
-    letter-spacing: -0.025em;
-  }
-
-  .hero__stat-value--duration,
-  .hero__stat-value--painless {
-    font-size: 17px;
-    line-height: 20px;
-    color: var(--color-ink-soft);
-  }
-
-  /* ── Кнопки: на мобиле в столбик во всю ширину ────────────── */
-  .hero__cta {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 22px;
-  }
-
-  .hero__cta .btn {
-    width: 100%;
-  }
-
-  /* ── Ссылка-подарок (скрываемое состояние) ────────────────── */
-  .hero__gift {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding-block: 10px;
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.37;
-    color: var(--color-accent);
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .hero__gift:hover {
-    color: var(--color-accent-deep);
-  }
-
-  .hero__gift svg {
-    flex: none;
-  }
-
-  /* ── «Задать вопрос» + чипы ───────────────────────────────── */
-  .hero__ask {
-    padding-top: 18px;
-    font-size: 16px;
-    line-height: 1.37;
-  }
-
-  .hero__ask-label {
-    font-size: 16px;
-    line-height: 1.37;
-    color: var(--color-ink-soft);
-  }
-
-  .hero__chips {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-  }
-
-  .hero__chips .chip {
-    flex: 1 1 0;
-    min-height: 48px;
-  }
-
-  /* ── Нижняя строка: аппарат ─ рейтинг Яндекса ─────────────── */
-  .hero__meta {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 24px;
-    padding-top: 22px;
-    border-top: 1px solid var(--color-surface-mist);
-  }
-
-  .hero__meta-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero__meta-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-pill);
-  }
-
-  .hero__meta-icon--device {
-    background-color: var(--color-surface-soft);
-    color: var(--color-accent);
-  }
-
-  .hero__meta-icon--yandex {
-    border: 1px solid var(--color-yandex-line);
-    background-color: var(--color-warn);
-    color: var(--color-yandex);
-  }
-
-  .hero__pin-hole {
-    fill: var(--color-warn);
-  }
-
-  .hero__meta-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .hero__meta-title {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--color-ink);
-  }
-
-  .hero__meta-sub {
-    font-size: 15px;
-    line-height: 1.3;
-    color: var(--color-muted);
-  }
-
-  .hero__meta-rating {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hero__meta-value {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--color-ink);
-  }
-
-  .hero__stars {
-    display: flex;
-    gap: 2px;
-    color: var(--color-gold);
-  }
-
-  .hero__meta-divider {
-    display: none;
-  }
-
-  /* ── Фото: выходит в правый жёлоб на десктопе ─────────────── */
-  .hero__media {
-    position: relative;
-    margin: 24px 0 0;
-  }
-
-  .hero__media::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -40px;
-    width: 320px;
-    height: 280px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: var(--gradient-hero-glow);
-    filter: blur(12px);
-    pointer-events: none;
-  }
-
-  .hero__img {
-    position: relative;
-    width: 100%;
-    height: 440px;
-    border-radius: var(--radius-2xl);
-    object-fit: cover;
-  }
-
-  /* ── Десктоп от 1280: сетка 587 + 1fr, кнопки 60 px ───────── */
-  @media (min-width: 1280px) {
-    .hero {
-      padding-block: 40px var(--spacing-section);
-    }
-
-    .hero__grid {
-      grid-template-columns: 587px minmax(0, 1fr);
-      align-items: center;
-    }
-
-    .hero__lead {
-      margin-top: 24px;
-    }
-
-    .hero__stats {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 44px;
-      padding: 22px 28px;
-      border-radius: var(--radius-2xl);
-    }
-
-    .hero__stat {
-      display: block;
-      min-height: 0;
-    }
-
-    .hero__stat--price {
-      min-height: 0;
-    }
-
-    .hero__stat-divider,
-    .hero__stat-divider:first-of-type,
-    .hero__stat-divider:last-of-type {
-      width: 1px;
-      height: 48px;
-      margin: 0;
-      align-self: center;
-    }
-
-    .hero__stat-icon {
-      display: none;
-    }
-
-    .hero__stat-value--price {
-      font-size: 38px;
-      line-height: 38px;
-    }
-
-    .hero__stat-value--duration {
-      font-size: 38px;
-      line-height: 38px;
-      letter-spacing: -0.025em;
-      color: var(--color-ink);
-    }
-
-    .hero__stat-value--painless {
-      font-size: 28px;
-      line-height: 32px;
-      letter-spacing: -0.025em;
-      color: var(--color-ink);
-    }
-
-    .hero__cta {
-      flex-direction: row;
-      align-items: center;
-      gap: 12px;
-      margin-top: 40px;
-    }
-
-    .hero__cta .btn {
-      width: auto;
-      --btn-h: 60px;
-    }
-
-    .hero__cta .btn--cta {
-      padding-inline: 30px 8px;
-      gap: 16px;
-    }
-
-    .hero__cta .btn--secondary {
-      padding-inline: 30px;
-    }
-
-    .hero__gift {
-      justify-content: flex-start;
-      margin-top: 14px;
-      padding-block: 0;
-    }
-
-    .hero__ask {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-top: 20px;
-    }
-
-    .hero__chips {
-      gap: 12px;
-      margin-top: 0;
-    }
-
-    .hero__chips .chip {
-      flex: none;
-      min-height: 44px;
-    }
-
-    .hero__meta {
-      flex-direction: row;
-      align-items: center;
-      gap: 28px;
-      margin-top: 28px;
-      padding-top: 23px;
-    }
-
-    .hero__meta-divider {
-      display: block;
-      width: 1px;
-      align-self: stretch;
-      background-color: var(--color-surface-mist);
-    }
-
-    .hero__media {
-      margin: 0 calc(-1 * var(--spacing-gutter)) 0 80px;
-    }
-
-    .hero__media::before {
-      left: -170px;
-      top: 350px;
-      bottom: auto;
-      width: 580px;
-      height: 480px;
-      transform: none;
-      border-radius: 265px;
-    }
-
-    .hero__img {
-      height: 720px;
-      border-radius: var(--radius-3xl) 0 0 var(--radius-3xl);
-    }
-  }
-
-  /* чип с акцентным текстом (WhatsApp/Telegram в hero) */
-  .chip--accent {
-    color: var(--color-accent-deep);
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — блок 4. Page nav (360:193 / 360:1637)
-   Липкая полоса под шапкой: 64 px на мобиле, 74 px на десктопе,
-   белый 62 % + blur 36, обводка 1px. На мобиле — горизонтальный скролл.
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
-  .page-nav {
-    position: sticky;
-    top: 60px;
-    z-index: 40;
-    border-block: 1px solid var(--color-line-nav);
-    background-color: var(--color-surface-nav);
-    backdrop-filter: blur(var(--blur-sheet));
-  }
-
-  .container-page.page-nav__inner {
-    display: flex;
-    align-items: center;
-    padding-inline: 14px;
-  }
-
-  .page-nav__list {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 62px;
-    margin-right: -14px;
-    padding-right: 14px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .page-nav__list::-webkit-scrollbar {
-    display: none;
-  }
-
-  .page-nav .pill {
-    padding-inline: 16px;
-    font-weight: 500;
-    color: var(--color-ink);
-  }
-
-  .page-nav .pill--active {
-    color: var(--color-surface);
-    font-weight: 600;
-  }
-
-  @media (min-width: 1280px) {
-    .page-nav {
-      top: 84px;
-    }
-
-    .container-page.page-nav__inner {
-      padding-inline: var(--spacing-gutter);
-    }
-
-    .page-nav__list {
-      gap: 6px;
-      min-height: 72px;
-      margin-right: 0;
-      padding-right: 0;
-      overflow: visible;
-    }
-
-    .page-nav .pill {
-      padding-inline: 20px;
-    }
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   COMPONENTS — блок 18. Footer + Legal (360:1411 / 360:2762, 360:1498)
-   Мобайл: 48/20/32, две колонки ссылок, контакты и соцкнопки ниже.
-   Десктоп: 320 / 160 / 160 / 160 / 240 + gap 40, ритм 64.
-   ═══════════════════════════════════════════════════════════════ */
-
-@layer components {
-  .site-footer {
-    padding-block: 48px 32px;
-    border-top: 1px solid var(--color-surface-mist);
-  }
-
-  .site-footer__inner {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .site-footer__top {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 16px;
-  }
-
-  .site-footer__brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    grid-column: 1 / -1;
-  }
-
-  .site-footer__slogan {
-    max-width: 335px;
-    margin-top: 10px;
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--color-ink-soft);
-  }
-
-  /* на мобиле кнопки записи в футере нет (по макету 360:2762) */
-  .site-footer__brand .btn {
-    display: none;
-  }
-
-  .site-footer__nav {
-    padding-top: 22px;
-  }
-
-  .site-footer__nav--client,
-  .site-footer__contacts {
-    grid-column: 1 / -1;
-  }
-
-  .site-footer__title {
-    padding-bottom: 10px;
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--color-ink);
-  }
-
-  .site-footer__links {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  /* ссылка — с вертикальным паддингом 4, текстовые строки — без */
-  .site-footer__link {
-    display: block;
-    padding-block: 4px;
-    font-size: 16px;
-    line-height: 24px;
-    color: var(--color-ink-strong);
-  }
-
-  .site-footer__text {
-    display: block;
-    font-size: 16px;
-    line-height: 24px;
-    color: var(--color-ink-strong);
-  }
-
-  .site-footer__link {
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .site-footer__link:hover {
-    color: var(--color-accent-deep);
-  }
-
-  .site-footer__phone {
-    padding-block: 2px 3px;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 27px;
-  }
-
-  .site-footer__contacts {
-    padding-top: 18px;
-  }
-
-  .site-footer__contacts .site-footer__links {
-    margin-top: 4px;
-  }
-
-  .site-footer__socials {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    padding-block: 6px 18px;
-  }
-
-  .site-footer__social {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.36;
-    color: var(--color-ink);
-    transition:
-      border-color var(--duration-base) var(--ease-base),
-      background-color var(--duration-base) var(--ease-base),
-      color var(--duration-base) var(--ease-base);
-  }
-
-  .site-footer__social:hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface-soft);
-    color: var(--color-accent-deep);
-  }
-
-  /* ── Legal: на мобиле одна колонка с линией сверху ────────── */
-  .site-footer__legal {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding-top: 20px;
-    border-top: 1px solid var(--color-surface-mist);
-  }
-
-  .site-footer__legal-row {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .site-footer__legal-text,
-  .site-footer__legal-link {
-    padding-block: 6px;
-    font-size: 16px;
-    line-height: 21.86px;
-    color: var(--color-muted);
-  }
-
-  .site-footer__legal-text {
-    order: 2;
-    padding-block: 6px 0;
-  }
-
-  .site-footer__legal-link {
-    transition: color var(--duration-base) var(--ease-base);
-  }
-
-  .site-footer__legal-link:hover {
-    color: var(--color-accent-deep);
-  }
-
-  .site-footer__requisites {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding-top: 12px;
-    font-size: 13px;
-    line-height: 18px;
-    color: var(--color-muted);
-  }
-
-  /* ── Десктоп от 1280 ─────────────────────────────────────── */
-  @media (min-width: 1280px) {
-    .site-footer {
-      padding-block: 80px var(--spacing-section-bleed);
-    }
-
-    .site-footer__inner {
-      gap: 64px;
-    }
-
-    .site-footer__top {
-      grid-template-columns: 320px 160px 160px 160px 240px;
-      gap: 0 40px;
-    }
-
-    .site-footer__brand,
-    .site-footer__nav--client,
-    .site-footer__contacts {
-      grid-column: auto;
-    }
-
-    .site-footer__slogan {
-      max-width: 260px;
-      margin-top: 15px;
-      line-height: 1.7;
-    }
-
-    .site-footer__brand .btn {
-      display: inline-flex;
-      margin-top: 16px;
-    }
-
-    .site-footer__nav {
-      padding-top: 0;
-    }
-
-    .site-footer__contacts {
-      padding-top: 0;
-    }
-
-    .site-footer__nav .site-footer__links {
-      margin-top: 4px;
-    }
-
-    .site-footer__contacts .site-footer__links {
-      margin-top: 6px;
-      gap: 6px;
-    }
-
-    .site-footer__phone {
-      padding-block: 4px;
-      font-size: 16px;
-      line-height: 24px;
-    }
-
-    .site-footer__socials {
-      margin-top: 6px;
-      padding-block: 8px 0;
-    }
-
-    .site-footer__social {
-      font-size: 14px;
-    }
-
-    .site-footer__legal {
-      gap: 16px;
-      padding-top: 0;
-      border-top: 0;
-    }
-
-    .site-footer__legal-row {
-      flex-direction: row;
-      align-items: center;
-      gap: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--color-surface-mist);
-    }
-
-    .site-footer__legal-text,
-    .site-footer__legal-link {
-      padding-block: 0;
-      font-size: 15px;
-      line-height: 20px;
-    }
-
-    .site-footer__legal-text {
-      order: 0;
-    }
-
-    .site-footer__requisites {
-      padding-top: 0;
-    }
-  }
-}
-

@@ -17,7 +17,6 @@
   const setActive = (active) => {
     links.forEach((link) => {
       const isActive = link === active;
-      link.classList.toggle('pill--active', isActive);
       if (isActive) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });

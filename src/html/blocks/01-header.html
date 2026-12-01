@@ -2,66 +2,71 @@
      Блок 1. Header — desktop 360:51, mobile 360:1514
      Второй уровень: «Услуги» 361:372, «О студии» 379:318
      Мобильное меню: 361:541, раскрытый пункт «О студии» 379:496
+     Вёрстка — утилитами Tailwind. В CSS (src/css/main.css) остались только
+     «неудобные» эффекты: полоса второго уровня (::after + :has), появление
+     панели с allow-discrete, морфинг бургера, выезд мобильного меню.
      Кнопки записи — заглушки href="#" (YClients подключается позже).
      ═══════════════════════════════════════════════════════════════════════ -->
-<header class="site-header" data-site-header>
-  <div class="site-header__inner">
-    <a class="site-logo" href="index.html" aria-label="Kudri Brovi — на главную">
-      <img class="site-logo__img" src="assets/logo.svg" width="104" height="38" alt="">
+<header class="sticky top-0 z-50 h-header bg-surface-header backdrop-blur-glass xl:h-header-lg" data-site-header>
+  <div class="relative mx-auto flex h-full w-full max-w-[calc(var(--container-page)+2*var(--spacing-gutter))] items-center gap-0.5 pl-5 pr-2 xl:gap-8 xl:pl-gutter xl:pr-gutter">
+    <a class="flex min-w-0 flex-1 items-center xl:flex-none" href="index.html" aria-label="Kudri Brovi — на главную">
+      <img class="h-auto w-[82px] md:w-[104px]" src="assets/logo.svg" width="104" height="38" alt="">
     </a>
 
     <!-- ── Навигация для десктопа (с 1280 px) ───────────────────────── -->
-    <nav class="site-nav" aria-label="Основная навигация">
-      <ul class="site-nav__list">
-        <li class="site-nav__item site-nav__item--panel" data-nav-item>
-          <a class="site-nav__link" href="#" data-nav-trigger aria-expanded="false" aria-controls="nav-uslugi">
+    <nav class="hidden xl:flex xl:self-stretch" aria-label="Основная навигация">
+      <ul class="flex items-stretch gap-6">
+        <li class="relative flex items-center" data-nav-panel data-nav-item>
+          <a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink"
+             href="#" data-nav-link data-nav-trigger aria-expanded="false" aria-controls="nav-uslugi">
             Услуги
-            <svg class="site-nav__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <svg class="size-4 shrink-0 transition-transform" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-nav-chevron>
               <path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <div class="site-nav__panel" id="nav-uslugi">
-            <ul class="site-nav__menu">
+          <div id="nav-uslugi" data-nav-menu>
+            <ul class="flex gap-1">
               <!-- состояние макета: текущий раздел — «Косметология» -->
-              <li><a class="nav-pill nav-pill--active" href="#" aria-current="true">Косметология</a></li>
-              <li><a class="nav-pill" href="#">Перманентный макияж</a></li>
-              <li><a class="nav-pill" href="#">Волосы</a></li>
-              <li><a class="nav-pill" href="#">Брови</a></li>
-              <li><a class="nav-pill" href="#">Ресницы</a></li>
-              <li><a class="nav-pill" href="#">Макияж</a></li>
-              <li><a class="nav-pill" href="#">Ногтевой сервис</a></li>
-              <li><a class="nav-pill" href="#">Массаж и SPA</a></li>
+              <li><a class="pill h-9 min-h-9 bg-surface-soft px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#" aria-current="true">Косметология</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Перманентный макияж</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Волосы</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Брови</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Ресницы</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Макияж</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Ногтевой сервис</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Массаж и SPA</a></li>
             </ul>
           </div>
         </li>
 
-        <li class="site-nav__item"><a class="site-nav__link" href="#">Прайс</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#">Мастера</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#">Сертификаты</a></li>
+        <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Прайс</a></li>
+        <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Мастера</a></li>
+        <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Сертификаты</a></li>
 
-        <li class="site-nav__item site-nav__item--panel" data-nav-item>
-          <a class="site-nav__link" href="#" data-nav-trigger aria-expanded="false" aria-controls="nav-o-studii">
+        <li class="relative flex items-center" data-nav-panel data-nav-item>
+          <a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink"
+             href="#" data-nav-link data-nav-trigger aria-expanded="false" aria-controls="nav-o-studii">
             О студии
-            <svg class="site-nav__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <svg class="size-4 shrink-0 transition-transform" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-nav-chevron>
               <path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <div class="site-nav__panel" id="nav-o-studii">
-            <ul class="site-nav__menu">
-              <li><a class="nav-pill" href="#">Портфолио</a></li>
-              <li><a class="nav-pill" href="#">Отзывы</a></li>
+          <div id="nav-o-studii" data-nav-menu>
+            <ul class="flex gap-1">
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Портфолио</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Отзывы</a></li>
             </ul>
           </div>
         </li>
 
-        <li class="site-nav__item"><a class="site-nav__link" href="#">Контакты</a></li>
+        <li class="relative flex items-center"><a class="relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-body-s font-medium leading-[22px] text-ink transition-colors hover:text-accent-deep" href="#">Контакты</a></li>
       </ul>
     </nav>
 
     <!-- телефон — ссылка tel: (требование заказчика) -->
-    <a class="site-header__phone" href="tel:+73433022151">+7 (343) 302-21-51</a>
+    <a class="hidden whitespace-nowrap text-body-s font-semibold leading-[22px] text-ink transition-colors hover:text-accent-deep min-[1400px]:ms-auto min-[1400px]:inline-flex" href="tel:+73433022151">+7 (343) 302-21-51</a>
 
-    <a class="btn btn--primary btn--sm btn--cta site-header__cta" href="#">
+    <a class="btn btn--primary btn--sm btn--cta hidden xl:ms-auto xl:inline-flex min-[1400px]:ms-0" href="#">
       Записаться онлайн
       <span class="btn__icon" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -73,105 +78,106 @@
     </a>
 
     <!-- ── Кнопки мобильной шапки (до 1280 px) ──────────────────────── -->
-    <div class="site-header__actions">
-      <a class="site-header__icon" href="tel:+73433022151" aria-label="Позвонить в студию">
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+    <div class="ms-auto flex items-center gap-0.5 xl:hidden">
+      <a class="inline-flex size-11 shrink-0 items-center justify-center rounded-pill bg-transparent text-ink transition-colors hover:bg-surface-soft" href="tel:+73433022151" aria-label="Позвонить в студию">
+        <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
           <path d="M5.8 2.5H3.3a1.4 1.4 0 0 0-1.4 1.5c.3 4.3 2.2 8.2 5.2 11.2s6.9 4.9 11.2 5.2a1.4 1.4 0 0 0 1.5-1.4v-2.5a1.4 1.4 0 0 0-1.1-1.4l-2.6-.5a1.4 1.4 0 0 0-1.4.6l-.9 1.3a12.6 12.6 0 0 1-5.2-5.2l1.3-.9a1.4 1.4 0 0 0 .6-1.4l-.5-2.6a1.4 1.4 0 0 0-1.4-1.1Z"
                 stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
 
-      <button class="site-header__icon site-header__burger" type="button"
+      <button class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-transparent text-ink transition-colors hover:bg-surface-soft" type="button"
               data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
         <!-- три линии по макету (19 × 11, средняя короче); при открытии превращаются в крестик -->
-        <svg class="site-header__burger-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path class="burger-line burger-line--top" d="M6.66 10.17h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
-          <path class="burger-line burger-line--mid" d="M14.67 15.5h10.66" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
-          <path class="burger-line burger-line--bot" d="M6.66 20.83h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
+        <svg class="size-8 overflow-visible" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path data-burger-line="top" d="M6.66 10.17h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
+          <path data-burger-line="mid" d="M14.67 15.5h10.66" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
+          <path data-burger-line="bot" d="M6.66 20.83h18.68" stroke="currentColor" stroke-width="2.27" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
   </div>
 
   <!-- ── Мобильное меню: выезжает из-под шапки, список скроллится ──── -->
-  <div class="mobile-menu" id="mobile-menu" data-mobile-menu>
-    <div class="mobile-menu__body">
+  <div class="absolute inset-x-0 top-full isolate flex h-[calc(100dvh-var(--spacing-header))] flex-col bg-surface-shell xl:hidden" id="mobile-menu" data-mobile-menu>
+    <div class="flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-2">
       <nav aria-label="Мобильное меню">
-        <ul class="mobile-menu__list">
-          <li class="mobile-menu__item" data-mm-item>
-            <button class="mobile-menu__row mobile-menu__row--toggle" type="button"
+        <ul class="flex flex-col">
+          <li class="group border-b border-surface-mist" data-mm-item>
+            <button class="flex min-h-13 w-full cursor-pointer items-center justify-between gap-4 bg-none py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors group-data-open:py-4 group-data-open:text-accent" type="button"
                     data-mm-trigger aria-expanded="false" aria-controls="mm-uslugi">
-              <span class="mobile-menu__label">Услуги</span>
-              <svg class="mobile-menu__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <span class="min-w-0">Услуги</span>
+              <svg class="size-5 shrink-0 text-accent transition-transform group-data-open:rotate-180" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <div class="mobile-menu__panel" id="mm-uslugi">
-              <div class="mobile-menu__panel-inner">
-                <ul class="mobile-menu__sublist">
+            <div class="grid grid-rows-[0fr] transition-[grid-template-rows] group-data-open:grid-rows-[1fr]" id="mm-uslugi">
+              <div class="overflow-hidden">
+                <ul class="grid grid-cols-2 gap-2 pb-4 opacity-0 -translate-y-1 transition-[opacity,translate] group-data-open:translate-y-0 group-data-open:opacity-100 [&>li:nth-child(-n+2):nth-last-child(n+3)]:col-span-2">
                   <!-- состояние макета: текущий раздел — «Косметология» -->
-                  <li><a class="mobile-menu__sublink mobile-menu__sublink--active" href="#" aria-current="true">Косметология</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Перманентный макияж</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Волосы</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Брови</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Ресницы</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Макияж</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Ногтевой сервис</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Массаж и SPA</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#" aria-current="true">Косметология</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Перманентный макияж</a></li>
+
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Волосы</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Брови</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Ресницы</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Макияж</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Ногтевой сервис</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Массаж и SPA</a></li>
                 </ul>
               </div>
             </div>
           </li>
 
-          <li class="mobile-menu__item">
-            <a class="mobile-menu__row" href="#">
-              <span class="mobile-menu__label">Прайс</span>
-              <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <li class="border-b border-surface-mist">
+            <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+              <span class="min-w-0">Прайс</span>
+              <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </li>
 
-          <li class="mobile-menu__item">
-            <a class="mobile-menu__row" href="#">
-              <span class="mobile-menu__label">Мастера</span>
-              <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <li class="border-b border-surface-mist">
+            <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+              <span class="min-w-0">Мастера</span>
+              <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </li>
 
-          <li class="mobile-menu__item">
-            <a class="mobile-menu__row" href="#">
-              <span class="mobile-menu__label">Сертификаты</span>
-              <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <li class="border-b border-surface-mist">
+            <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+              <span class="min-w-0">Сертификаты</span>
+              <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </li>
 
-          <li class="mobile-menu__item" data-mm-item>
-            <button class="mobile-menu__row mobile-menu__row--toggle" type="button"
+          <li class="group border-b border-surface-mist" data-mm-item>
+            <button class="flex min-h-13 w-full cursor-pointer items-center justify-between gap-4 bg-none py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors group-data-open:py-4 group-data-open:text-accent" type="button"
                     data-mm-trigger aria-expanded="false" aria-controls="mm-o-studii">
-              <span class="mobile-menu__label">О студии</span>
-              <svg class="mobile-menu__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <span class="min-w-0">О студии</span>
+              <svg class="size-5 shrink-0 text-accent transition-transform group-data-open:rotate-180" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
-            <div class="mobile-menu__panel" id="mm-o-studii">
-              <div class="mobile-menu__panel-inner">
-                <ul class="mobile-menu__sublist">
-                  <li><a class="mobile-menu__sublink" href="#">Портфолио</a></li>
-                  <li><a class="mobile-menu__sublink" href="#">Отзывы</a></li>
+            <div class="grid grid-rows-[0fr] transition-[grid-template-rows] group-data-open:grid-rows-[1fr]" id="mm-o-studii">
+              <div class="overflow-hidden">
+                <ul class="grid grid-cols-2 gap-2 pb-4 opacity-0 -translate-y-1 transition-[opacity,translate] group-data-open:translate-y-0 group-data-open:opacity-100 [&>li:nth-child(-n+2):nth-last-child(n+3)]:col-span-2">
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Портфолио</a></li>
+                  <li><a class="pill min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-[22px] text-ink hover:border-chip-line aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-surface aria-[current=true]:hover:border-ink-strong aria-[current=true]:hover:bg-ink-strong" href="#">Отзывы</a></li>
                 </ul>
               </div>
             </div>
           </li>
 
-          <li class="mobile-menu__item">
-            <a class="mobile-menu__row" href="#">
-              <span class="mobile-menu__label">Контакты</span>
-              <svg class="mobile-menu__chevron mobile-menu__chevron--right" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <li class="border-b border-surface-mist">
+            <a class="flex min-h-13 items-center justify-between gap-4 py-3.5 text-left font-display text-[24px]/[24px] font-normal tracking-[-0.025em] text-ink transition-colors" href="#">
+              <span class="min-w-0">Контакты</span>
+              <svg class="size-[18px] shrink-0 text-muted" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="m7 4.5 4.5 4.5L7 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
@@ -180,9 +186,9 @@
       </nav>
     </div>
 
-    <div class="mobile-menu__cta">
-      <div class="mobile-menu__cta-inner">
-        <a class="btn btn--primary btn--cta" href="#">
+    <div class="shrink-0 pt-8">
+      <div class="border-t border-surface-mist bg-surface-shell px-5 pb-4 pt-3.5">
+        <a class="btn btn--primary btn--cta w-full" href="#">
           Записаться онлайн
           <span class="btn__icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">

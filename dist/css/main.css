@@ -32,6 +32,7 @@
     --color-accent-warm: #74463A;
     --color-shadow-tint: #6F5359;
     --color-chip-line: #CDB9BC;
+    --color-chevron: #B3A9AB;
     --color-gold: #C9973A;
     --color-surface: #FFFFFF;
     --color-surface-glass: rgb(255 255 255 / 0.72);
@@ -1330,6 +1331,50 @@
   @media (min-width: 1280px) {
     .mobile-menu {
       display: none;
+    }
+  }
+  .breadcrumbs {
+    display: none;
+  }
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+  }
+  .breadcrumbs__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .breadcrumbs__link, .breadcrumbs__current {
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .breadcrumbs__link {
+    color: var(--color-muted);
+    transition: color var(--duration-base) var(--ease-base);
+  }
+  .breadcrumbs__link:hover {
+    color: var(--color-accent-deep);
+  }
+  .breadcrumbs__current {
+    color: var(--color-ink);
+  }
+  .breadcrumbs__sep {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--color-chevron);
+  }
+  @media (min-width: 1024px) {
+    .breadcrumbs {
+      display: block;
     }
   }
 }

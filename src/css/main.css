@@ -20,6 +20,7 @@
   --color-accent-warm:    #74463A; /* Ironstone    — тёплый акцент */
   --color-shadow-tint:    #6F5359; /* Zambezi      — цвет тени и градиентов */
   --color-chip-line:      #CDB9BC; /* обводка чипов WhatsApp/Telegram */
+  --color-chevron:        #B3A9AB; /* color/grey/68 — шевроны крошек */
   --color-gold:           #C9973A; /* Tussock      — звёзды рейтинга */
   --color-surface:        #FFFFFF; /* White        — карточки, хедер */
   --color-surface-glass:  rgb(255 255 255 / 0.72); /* стат-панель hero */
@@ -1222,6 +1223,70 @@
   @media (min-width: 1280px) {
     .mobile-menu {
       display: none;
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTS — блок 2. Breadcrumbs (360:93)
+   Полоса 60 px: текст 15/20, зазоры 10, шеврон 14 × 14.
+   В мобильном макете крошек нет → блок скрыт до 1024 px.
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .breadcrumbs {
+    display: none;
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+  }
+
+  .breadcrumbs__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  /* текст крошек — .small: Manrope 400 · 15/20 */
+  .breadcrumbs__link,
+  .breadcrumbs__current {
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .breadcrumbs__link {
+    color: var(--color-muted);
+    transition: color var(--duration-base) var(--ease-base);
+  }
+
+  .breadcrumbs__link:hover {
+    color: var(--color-accent-deep);
+  }
+
+  /* текущая страница — без ссылки */
+  .breadcrumbs__current {
+    color: var(--color-ink);
+  }
+
+  .breadcrumbs__sep {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--color-chevron);
+  }
+
+  @media (min-width: 1024px) {
+    .breadcrumbs {
+      display: block;
     }
   }
 }

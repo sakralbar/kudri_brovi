@@ -16,8 +16,9 @@ npm run dev            # watch CSS + watch HTML + сервер → http://localh
 Другие команды:
 
 ```bash
-npm run build          # один раз: dist/css/main.css + index.html + styleguide.html
+npm run build          # один раз: dist/css/main.css + dist/js/* + index.html + styleguide.html
 npm run css:build      # только CSS
+npm run js:build       # только JS (копирование src/js → dist/js)
 npm run html:build     # только HTML (src/html/pages → корень)
 npm run serve          # только статический сервер (порт 4173)
 ```
@@ -28,12 +29,14 @@ npm run serve          # только статический сервер (по�
 |---|---|
 | `src/css/main.css` | `@theme` (дизайн-токены) + `@layer base` + `@layer components` |
 | `src/css/fonts.css` | `@font-face` для локальных woff2 |
+| `src/js/` | ванильные скрипты блоков (`site-header.js` — блок 1) |
 | `src/html/pages/` | страницы-источники (`index.html`, `styleguide.html`) |
 | `src/html/blocks/` | блоки по одному, подключаются через `<!-- include: ../blocks/03-hero.html -->` |
+| `assets/` | статичные картинки вёрстки (`logo.svg` собран из векторных слоёв макета) |
 | `fonts/` | локальные вариативные шрифты Jost и Manrope (woff2, без Google Fonts CDN) |
-| `dist/css/main.css` | собранный CSS — **коммитится**, чтобы страница работала без сборки |
+| `dist/css/main.css`, `dist/js/` | собранные CSS и JS — **коммитятся**, чтобы страница работала без сборки |
 | `index.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
-| `tools/` | сборка HTML, dev-сервер, выжимка токенов из макета |
+| `tools/` | сборка HTML/JS, dev-сервер, выжимка токенов из макета |
 | `макеты/` | `.fig` и артефакты figlens (артефакты в `.gitignore`) |
 
 `styleguide.html` — dev-витрина основания (типографика, кнопки, чипы, пилюли, карточки, палитра),

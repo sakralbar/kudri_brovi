@@ -27,7 +27,11 @@
 
 ### Этап B. Общие блоки
 
-- [ ] **1. Header** — `360:51` / `360:1514` (+ дропдауны `361:372`, `379:318`; мобильное меню `361:541`, `379:496`)
+- [x] **1. Header** — `360:51` / `360:1514` (+ дропдауны `361:372`, `379:318`; мобильное меню `361:541`, `379:496`) — **01.12.2026**, закрываю блок 1 — фреймы `360:51` / `360:1514`
+  - файлы: `src/html/blocks/01-header.html`, компоненты `.site-header…` в `src/css/main.css`, поведение — `src/js/site-header.js` (сборка `tools/build-js.mjs` → `dist/js/`), логотип — `assets/logo.svg` (собран из векторных слоёв макета)
+  - второй уровень: полоса 60 px под шапкой (`::after` у `.site-header`), пилюли 36 px/15 px, показ по hover и по фокусу, `aria-expanded`, `Esc`, клик вне; анимация 300 ms (`opacity` + `translate` + `visibility` с `allow-discrete`) и поочерёдное появление пилюль (шаг 30 ms)
+  - мобайл: бургер, выезжающая панель (`@starting-style` + `allow-discrete`), аккордеоны `0fr → 1fr`, блокировка прокрутки, CTA приклеена внизу; кнопка меню морфится бургер ↔ крестик (`transform` линий + `stroke-width`, 300 ms)
+  - расхождения с макетом: полная навигация включается с **1280 px** (при 1024–1279 строка 1150 px не влезает в сетку), телефон в шапке появляется с **1400 px**, между 1280 и 1399 его нет; пилюли дропдауна выровнены по левому краю родительского пункта (как в `361:372`; в `379:318` макет сдвигает их на 14 px левее); правый край шапки держится контейнера 1200 (в макете кнопка выступает на 22 px в жёлоб); обводка подпунктов мобильного меню — `--color-line` вместо `#EADFDF`; иконки собраны по размерам/толщинам макета
 - [ ] **2. Breadcrumbs** — `360:93`
 - [ ] **3. Hero** — `360:105` / `360:1544` (+ состояния `363:279/280` «без подарка», `365:4116/4117` «без второй кнопки»)
 - [ ] **4. Page nav** — `360:193` / `360:1637`
@@ -499,19 +503,25 @@ kudri_brovi/
 ├── styleguide.html             # СОБИРАЕТСЯ: витрина компонентов (dev, noindex)
 ├── favicon.svg
 ├── fonts/                      # локальные woff2: Jost (3 сабсета), Manrope (4 сабсета)
+├── assets/                     # статичные картинки вёрстки: logo.svg (собран из слоёв макета)
 ├── src/
 │   ├── css/
 │   │   ├── fonts.css           # @font-face, font-display: swap, unicode-range
 │   │   └── main.css            # @import tailwindcss → @theme → @layer base → @layer components
+│   ├── js/
+│   │   └── site-header.js      # блок 1: дропдауны, мобильное меню, Esc, aria-expanded
 │   └── html/
 │       ├── pages/              # страницы-источники: index.html, styleguide.html
-│       ├── blocks/             # блоки по одному: 01-header.html, 03-hero.html, … (появятся по задачам)
+│       ├── blocks/             # блоки по одному: 01-header.html, 03-hero.html, …
 │       └── includes/           # мелкие вставки: dev-note.html
-├── dist/css/main.css           # сборка Tailwind CLI (коммитим: без неё страница не откроется)
+├── dist/
+│   ├── css/main.css            # сборка Tailwind CLI (коммитим: без неё страница не откроется)
+│   └── js/                     # копия src/js (коммитим по той же причине)
 ├── tools/
 │   ├── build-html.mjs          # сборка HTML + include блоков (+ --watch)
+│   ├── build-js.mjs            # копирование src/js → dist/js (+ --watch)
 │   ├── serve.mjs               # локальный сервер (порт 4173)
-│   ├── dev.mjs                 # watch CSS + watch HTML + сервер
+│   ├── dev.mjs                 # watch CSS + watch JS + watch HTML + сервер
 │   └── figlens-tokens.py       # выжимка токенов из бандла figlens
 ├── package.json
 └── макеты/                     # .fig + артефакты figlens (в .gitignore)
@@ -520,8 +530,8 @@ kudri_brovi/
 **Как запускать:**
 
 ```bash
-npm run build      # css + html один раз (dist/css/main.css + index.html + styleguide.html)
-npm run dev        # watch CSS + watch HTML + сервер → http://localhost:4173
+npm run build      # css + js + html один раз (dist/css/main.css, dist/js/*, index.html, styleguide.html)
+npm run dev        # watch CSS + watch JS + watch HTML + сервер → http://localhost:4173
 npm run serve      # только сервер (если сборка уже сделана)
 ```
 

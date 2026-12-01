@@ -14,6 +14,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const tasks = [
   ['node', ['tools/build-html.mjs', '--watch']],
+  ['node', ['tools/build-js.mjs', '--watch']],
   ['npx', ['@tailwindcss/cli', '-i', 'src/css/main.css', '-o', 'dist/css/main.css', '--watch']],
   ['node', ['tools/serve.mjs']],
 ];

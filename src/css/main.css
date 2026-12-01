@@ -24,6 +24,7 @@
   --color-surface:        #FFFFFF; /* White        — карточки, хедер */
   --color-surface-glass:  rgb(255 255 255 / 0.72); /* стат-панель hero */
   --color-surface-veil:   rgb(255 255 255 / 0.88); /* карточки на фоне с блюром */
+  --color-surface-header: rgb(255 255 255 / 0.92); /* шапка: белый 92 % + blur 20 */
   --color-surface-soft:   #F3E8E9; /* Soft Peach   — фон пилюль/чипов/статов */
   --color-surface-peach:  #F3E3E1; /* Pot Pourri   */
   --color-surface-linen:  #FDF7F4; /* Linen        */
@@ -43,6 +44,9 @@
   /* ── Градиенты (из макета) ───────────────────────────────── */
   --gradient-btn: linear-gradient(90deg, #86676D 0%, #6F5359 100%);
   --gradient-bar: linear-gradient(90deg, #4A383D 0%, #6F5359 60%, #86676D 100%);
+  /* фон мобильного меню: те же блики, что за страницей в макете (361:542) */
+  --gradient-menu: radial-gradient(140% 62% at 100% 0%, #F7E7E9 0%, transparent 62%),
+                   radial-gradient(140% 70% at 0% 100%, #DDEBF2 0%, transparent 64%);
 
   /* ── Шрифты ──────────────────────────────────────────────── */
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */
@@ -133,6 +137,11 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* блокировка прокрутки под открытым мобильным меню (ставит site-header.js) */
+  html.is-scroll-locked {
+    overflow: hidden;
   }
 
   h1, h2, h3, h4 {
@@ -414,6 +423,18 @@
     --btn-px: 32px;
   }
 
+  /* кнопка с иконкой в белом круге справа (хедер, CTA-строки) */
+  /* по макету: 56 px — отступы 24/6 и gap 16; 48 px (--sm) — 22/5 и gap 10 */
+  .btn--cta {
+    padding-inline: 24px 6px;
+    gap: 16px;
+  }
+
+  .btn--cta.btn--sm {
+    padding-inline: 22px 5px;
+    gap: 10px;
+  }
+
   /* основная кнопка «Записаться онлайн»: градиент + 3-слойная тень */
   .btn--primary {
     color: var(--color-surface);
@@ -626,3 +647,582 @@
     outline-color: var(--color-surface);
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTS — блок 1. Header (360:51 / 360:1514)
+   Десктоп: лого, навигация с дропдаунами, телефон, кнопка записи.
+   Мобайл: лого, звонок, бургер и выезжающая панель меню.
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* ── Шапка ────────────────────────────────────────────────── */
+  .site-header {
+    --header-h: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--color-surface-header);
+    backdrop-filter: blur(var(--blur-glass));
+    border-bottom: 1px solid var(--color-line);
+    transition: border-color var(--duration-base) var(--ease-base);
+  }
+
+  /* полоса второго уровня: белая, раскрывается из-под шапки на 60 px */
+  /* (+1 px: ::after считается от padding-box шапки, без её границы) */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 1px);
+    z-index: 0;
+    height: 0;
+    border-bottom: 1px solid transparent;
+    background-color: var(--color-surface);
+    pointer-events: none;
+    transition:
+      height var(--duration-base) var(--ease-base),
+      border-color var(--duration-base) var(--ease-base);
+  }
+
+  /* открыт второй уровень: линия под шапкой уезжает вниз, к полосе */
+  .site-header[data-nav-open],
+  .site-header:has(.site-nav__item--panel:hover:not([data-dismissed])),
+  .site-header:has(.site-nav__item--panel:focus-within:not([data-dismissed])) {
+    border-bottom-color: transparent;
+  }
+
+  .site-header[data-nav-open]::after,
+  .site-header:has(.site-nav__item--panel:hover:not([data-dismissed]))::after,
+  .site-header:has(.site-nav__item--panel:focus-within:not([data-dismissed]))::after {
+    height: 60px;
+    border-bottom-color: var(--color-line);
+  }
+
+  /* ── Строка шапки: 375 — лого + звонок + бургер, 1280 — полный набор ── */
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
+    /* -1px: нижняя граница входит в --header-h (84 / 60 — как в макете) */
+    min-height: calc(var(--header-h) - 1px);
+    margin-inline: auto;
+    /* по макету: слева 20, справа 8 (иконки уже имеют свой отступ) */
+    padding-inline: 20px 8px;
+  }
+
+  @media (min-width: 1280px) {
+    .site-header {
+      --header-h: 84px;
+    }
+
+    .site-header__inner {
+      gap: 32px;
+      padding-inline: var(--spacing-gutter);
+    }
+  }
+
+  /* ── Логотип ──────────────────────────────────────────────── */
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .site-logo__img {
+    width: 82px;
+    height: auto;
+  }
+
+  @media (min-width: 768px) {
+    .site-logo__img {
+      width: 104px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-logo {
+      flex: 0 0 auto;
+    }
+  }
+
+  /* ── Навигация десктопа ───────────────────────────────────── */
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  /* пункт тянется на всю высоту шапки: наведение и подчёркивание — по кромке */
+  .site-nav__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px;
+    color: var(--color-ink);
+    white-space: nowrap;
+    transition: color var(--duration-base) var(--ease-base);
+  }
+
+  .site-nav__item:not(.site-nav__item--panel) > .site-nav__link:hover {
+    color: var(--color-accent-deep);
+  }
+
+  .site-nav__chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    transition: rotate var(--duration-base) var(--ease-base);
+  }
+
+  /* открытый пункт: шеврон разворачивается, под ним — 2 px акцента */
+  .site-nav__item[data-open] .site-nav__chevron,
+  .site-nav__item--panel:hover:not([data-dismissed]) .site-nav__chevron,
+  .site-nav__item--panel:focus-within:not([data-dismissed]) .site-nav__chevron {
+    rotate: 180deg;
+  }
+
+  /* подчёркивание активного пункта — по нижней кромке пункта (y 63…65 в 361:372) */
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1.5px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--color-accent);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-base);
+  }
+
+  .site-nav__item[data-open] > .site-nav__link::after,
+  .site-nav__item--panel:hover:not([data-dismissed]) > .site-nav__link::after,
+  .site-nav__item--panel:focus-within:not([data-dismissed]) > .site-nav__link::after {
+    opacity: 1;
+  }
+}
+
+
+@layer components {
+  /* ── Второй уровень: полоса под шапкой ────────────────────── */
+  /* пункт занимает всю высоту шапки, поэтому панель встаёт сразу под её кромку */
+  /* (83 px содержимого + 1 px границы); +12 px паддинга = пилюли 36 px в полосе 60 px */
+  .site-nav__panel {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    z-index: 2;
+    display: flex;
+    padding-block: 12px;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -10px;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-base) var(--ease-base),
+      translate var(--duration-base) var(--ease-base),
+      visibility var(--duration-base) allow-discrete;
+  }
+
+  .site-nav__item[data-open] > .site-nav__panel,
+  .site-nav__item--panel:hover:not([data-dismissed]) > .site-nav__panel,
+  .site-nav__item--panel:focus-within:not([data-dismissed]) > .site-nav__panel {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  /* список пилюль: появляются по очереди (--stagger) */
+  .site-nav__menu {
+    display: flex;
+    gap: 4px;
+  }
+
+  .site-nav__menu > li {
+    display: flex;
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+      opacity var(--duration-base) var(--ease-base),
+      translate var(--duration-base) var(--ease-base);
+  }
+
+  .site-nav__item[data-open] .site-nav__menu > li,
+  .site-nav__item--panel:hover:not([data-dismissed]) .site-nav__menu > li,
+  .site-nav__item--panel:focus-within:not([data-dismissed]) .site-nav__menu > li {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: var(--stagger, 0ms);
+  }
+
+  .site-nav__menu > li:nth-child(2) { --stagger: 30ms; }
+  .site-nav__menu > li:nth-child(3) { --stagger: 60ms; }
+  .site-nav__menu > li:nth-child(4) { --stagger: 90ms; }
+  .site-nav__menu > li:nth-child(5) { --stagger: 120ms; }
+  .site-nav__menu > li:nth-child(6) { --stagger: 150ms; }
+  .site-nav__menu > li:nth-child(7) { --stagger: 180ms; }
+  .site-nav__menu > li:nth-child(8) { --stagger: 210ms; }
+
+  /* ── Пилюля второго уровня (36 px, 15/20) ─────────────────── */
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding-inline: 14px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink);
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-base) var(--ease-base),
+      color var(--duration-base) var(--ease-base);
+  }
+
+  .nav-pill:hover {
+    background-color: var(--color-surface-soft);
+  }
+
+  /* состояние макета: текущий раздел */
+  .nav-pill--active {
+    background-color: var(--color-surface-soft);
+  }
+
+  /* ── Телефон и кнопка записи ──────────────────────────────── */
+  .site-header__phone {
+    display: none;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--color-ink);
+    white-space: nowrap;
+    transition: color var(--duration-base) var(--ease-base);
+  }
+
+  .site-header__phone:hover {
+    color: var(--color-accent-deep);
+  }
+
+  .site-header__cta {
+    display: none;
+    margin-inline-start: auto;
+  }
+
+  /* ── Мобильные кнопки шапки ───────────────────────────────── */
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-inline-start: auto;
+  }
+
+  .site-header__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background-color: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color var(--duration-base) var(--ease-base);
+  }
+
+  .site-header__icon:hover {
+    background-color: var(--color-surface-soft);
+  }
+
+  .site-header__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .site-header__burger svg {
+    width: 32px;
+    height: 32px;
+    overflow: visible;
+  }
+
+  /* бургер → крестик: линии сходятся к центру, поворачиваются на ±45° и худеют */
+  /* (координаты линий — из макета: y 10.17 / 15.5 / 20.83, шаг 5.33) */
+  .burger-line {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform var(--duration-base) var(--ease-base),
+      stroke-width var(--duration-base) var(--ease-base),
+      opacity var(--duration-base) var(--ease-base);
+  }
+
+  .site-header[data-menu-open] .burger-line {
+    stroke-width: 1.7;
+  }
+
+  /* крестик = линии, сведённые к центру (16;16), повёрнутые на ±45° и укороченные */
+  /* до 12 px — как иконка «Закрыть меню» в макете                               */
+  .site-header[data-menu-open] .burger-line--top {
+    transform: translateY(5.83px) rotate(45deg) scaleX(0.91);
+  }
+
+  .site-header[data-menu-open] .burger-line--mid {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+
+  .site-header[data-menu-open] .burger-line--bot {
+    transform: translateY(-4.83px) rotate(-45deg) scaleX(0.91);
+  }
+
+  /* ── Переключение раскладки шапки ─────────────────────────── */
+  /* полная навигация требует ≥ 1390 px, поэтому включается с 1280 по сетке, */
+  /* а телефон появляется, когда для него хватает места                    */
+  @media (min-width: 1280px) {
+    .site-nav {
+      display: flex;
+      align-self: stretch;
+    }
+
+    .site-header__actions {
+      display: none;
+    }
+
+    .site-header__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .site-header__phone {
+      display: inline-flex;
+      margin-inline-start: auto;
+    }
+
+    .site-header__cta {
+      margin-inline-start: 0;
+    }
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTS — мобильное меню блока 1 (361:541, 379:496)
+   Выезжает из-под шапки, список прокручивается, CTA приклеена внизу.
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .mobile-menu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--header-h));
+    isolation: isolate;
+    background-color: var(--color-surface-shell);
+    background-image: var(--gradient-menu);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -12px;
+    transition:
+      opacity var(--duration-base) var(--ease-base),
+      translate var(--duration-base) var(--ease-base),
+      visibility var(--duration-base) allow-discrete;
+  }
+
+  .site-header[data-menu-open] .mobile-menu {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* первая отрисовка — сразу из «закрытого» состояния (@starting-style) */
+  @starting-style {
+    .site-header[data-menu-open] .mobile-menu {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+
+  .mobile-menu__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* 8 px до первого пункта + жёлоб 20 px, как в макете */
+    padding: 8px 20px 24px;
+  }
+
+  .mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu__item {
+    border-bottom: 1px solid var(--color-surface-mist);
+  }
+
+  /* строка пункта: 52 px; у раскрытого — 56 px и акцентный цвет */
+  .mobile-menu__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 52px;
+    padding-block: 14px;
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--duration-base) var(--ease-base);
+  }
+
+  .mobile-menu__item[data-open] > .mobile-menu__row {
+    padding-block: 16px;
+    color: var(--color-accent);
+  }
+
+  .mobile-menu__label {
+    min-width: 0;
+  }
+
+  .mobile-menu__chevron {
+    flex: none;
+    color: var(--color-accent);
+    transition: rotate var(--duration-base) var(--ease-base);
+  }
+
+  .mobile-menu__chevron--right {
+    color: var(--color-muted);
+  }
+
+  .mobile-menu__item[data-open] .mobile-menu__chevron {
+    rotate: 180deg;
+  }
+
+  /* раскрытие подпунктов: 0fr → 1fr, содержимое всегда в DOM */
+  .mobile-menu__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-base) var(--ease-base);
+  }
+
+  .mobile-menu__panel-inner {
+    overflow: hidden;
+  }
+
+  .mobile-menu__item[data-open] .mobile-menu__panel {
+    grid-template-rows: 1fr;
+  }
+
+  /* подпункты: две широкие пилюли, дальше сетка 2 × N */
+  .mobile-menu__sublist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-bottom: 16px;
+    opacity: 0;
+    translate: 0 -4px;
+    transition:
+      opacity var(--duration-base) var(--ease-base),
+      translate var(--duration-base) var(--ease-base);
+  }
+
+  .mobile-menu__item[data-open] .mobile-menu__sublist {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* в длинном списке первые две пилюли занимают строку целиком, */
+  /* в коротком (2 пункта) остаются в две колонки                  */
+  .mobile-menu__sublist > li:nth-child(-n + 2):nth-last-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-menu__sublink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--color-ink);
+    text-align: center;
+    transition:
+      background-color var(--duration-base) var(--ease-base),
+      border-color var(--duration-base) var(--ease-base),
+      color var(--duration-base) var(--ease-base);
+  }
+
+  .mobile-menu__sublink:hover {
+    border-color: var(--color-chip-line);
+  }
+
+  /* состояние макета: текущий раздел */
+  .mobile-menu__sublink--active {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .mobile-menu__sublink--active:hover {
+    border-color: var(--color-ink-strong);
+    background-color: var(--color-ink-strong);
+  }
+
+  /* CTA: 32 px воздуха + плотная плашка внизу панели */
+  .mobile-menu__cta {
+    flex: none;
+    padding-top: 32px;
+  }
+
+  .mobile-menu__cta-inner {
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--color-surface-mist);
+    background-color: var(--color-surface-shell);
+  }
+
+  /* в десктопной раскладке мобильное меню не используется */
+  @media (min-width: 1280px) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+}
+

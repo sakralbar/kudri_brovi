@@ -4,9 +4,11 @@
   "private": true,
   "description": "Kudri Brovi - verstka maketov (HTML + CSS + Tailwind v4), bez WordPress",
   "scripts": {
-    "build": "npm run css:build && npm run html:build",
+    "build": "npm run css:build && npm run js:build && npm run html:build",
     "css:build": "tailwindcss -i ./src/css/main.css -o ./dist/css/main.css",
     "css:watch": "tailwindcss -i ./src/css/main.css -o ./dist/css/main.css --watch",
+    "js:build": "node tools/build-js.mjs",
+    "js:watch": "node tools/build-js.mjs --watch",
     "html:build": "node tools/build-html.mjs",
     "html:watch": "node tools/build-html.mjs --watch",
     "serve": "node tools/serve.mjs",

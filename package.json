@@ -1,0 +1,13 @@
+{
+  "name": "kudri-brovi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kudri Brovi - verstka maketov (HTML + CSS + Tailwind v4), bez WordPress",
+  "scripts": {
+    "css:build": "tailwindcss -i ./src/css/main.css -o ./dist/css/main.css",
+    "css:watch": "tailwindcss -i ./src/css/main.css -o ./dist/css/main.css --watch"
+  },
+  "devDependencies": {
+    "@runkids/figlens": "^0.14.7"
+  }
+}

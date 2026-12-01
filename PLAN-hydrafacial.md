@@ -20,9 +20,10 @@
 
 ### Этап A. Основание
 
-- [~] Каркас проекта: `package.json`, `.gitignore` — **созданы 01.12.2026**; осталось `src/css/main.css` с `@theme` (п. 3) и `tools/build-html.mjs`
-- [ ] Шрифты: локальные woff2 (Jost, Manrope) + `@font-face`, проверка метрик
-- [ ] Общие компоненты: `.btn` (primary/secondary/ghost/icon), `.chip`, `.pill`, `.card`, типографика `.h1…small`, `.section`
+- [x] Каркас проекта — **01.12.2026**: `package.json` (`build` / `css:build` / `css:watch` / `html:build` / `html:watch` / `serve` / `dev`), `.gitignore`, `src/css/main.css` с `@theme` (п. 3), `tools/build-html.mjs` (сборка из `src/html/pages` + include блоков), `tools/serve.mjs`, `tools/dev.mjs`, `favicon.svg`
+- [x] Шрифты — **01.12.2026**: локальные woff2 в `fonts/` (Jost: cyrillic/latin-ext/latin; Manrope: cyrillic-ext/cyrillic/latin-ext/latin — 111 КБ всего), `@font-face` в `src/css/fonts.css`; проверено в браузере: `document.fonts.check()` для Jost 400/500 и Manrope 400/600/700 → `true`, метрики совпадают с макетом
+- [x] Общие компоненты — **01.12.2026**: `.container-page`, `.section` / `.section--bleed`, `.h1/.h2/.h3/.h4`, `.lead/.lede/.p/.p--s/.small/.price`, `.btn` (+`.btn--primary/--secondary/--ghost/--icon`, `--sm/--lg`, `.btn__icon`), `.chip`, `.pill` (+`.pill--active`), `.card` (+`.card--glass/.card--flat`), `.link`, `.skip-link`; витрина для проверки — `styleguide.html`
+- [x] Заготовка страницы — **01.12.2026**: `index.html` собирается из `src/html/pages/index.html`, открывается в браузере (проверено: контейнер 1200 px при 1440, жёлоб 120, фон `surface-shell`, шрифты подключены, ошибок в консоли нет)
 
 ### Этап B. Общие блоки
 
@@ -490,31 +491,54 @@ v1-фреймы и служебное: `1:26`, `1:1764`, `172:636`, `156:47` (WO
 
 ## 8. Структура проекта
 
+Фактическая структура после Этапа A (01.12.2026):
+
 ```
 kudri_brovi/
-├── index.html                      # страница HydraFacial (шаблон услуги)
-├── fonts/                          # локальные woff2 (Jost, Manrope) — выданы вручную, не CDN
+├── index.html                  # СОБИРАЕТСЯ из src/html/pages/index.html (заготовка страницы)
+├── styleguide.html             # СОБИРАЕТСЯ: витрина компонентов (dev, noindex)
+├── favicon.svg
+├── fonts/                      # локальные woff2: Jost (3 сабсета), Manrope (4 сабсета)
 ├── src/
 │   ├── css/
-│   │   ├── fonts.css               # @font-face
-│   │   └── main.css                # @theme (п.3) + @layer components (п.7)
+│   │   ├── fonts.css           # @font-face, font-display: swap, unicode-range
+│   │   └── main.css            # @import tailwindcss → @theme → @layer base → @layer components
 │   └── html/
-│       ├── partials/header.html    # блоки-фрагменты (каждый блок отдельно)
-│       ├── partials/footer.html
-│       └── blocks/…                # hero, stages, price-table, faq, …
-├── dist/css/main.css               # сборка Tailwind CLI
-├── js/
-│   ├── nav.js                      # активная секция в page nav
-│   ├── menu.js                      # бургер + дропдауны (aria, Esc, клик вне)
-│   └── ui.js                        # аккордеон, слайдеры, «Все услуги»
-├── images/                          # ассеты из макета (заглушки) + svg-иконки
-├── tools/figlens-tokens.py
-├── package.json                     # tailwindcss CLI, @runkids/figlens, fontsource
-└── макеты/                          # .fig + артефакты figlens (в .gitignore)
+│       ├── pages/              # страницы-источники: index.html, styleguide.html
+│       ├── blocks/             # блоки по одному: 01-header.html, 03-hero.html, … (появятся по задачам)
+│       └── includes/           # мелкие вставки: dev-note.html
+├── dist/css/main.css           # сборка Tailwind CLI (коммитим: без неё страница не откроется)
+├── tools/
+│   ├── build-html.mjs          # сборка HTML + include блоков (+ --watch)
+│   ├── serve.mjs               # локальный сервер (порт 4173)
+│   ├── dev.mjs                 # watch CSS + watch HTML + сервер
+│   └── figlens-tokens.py       # выжимка токенов из бандла figlens
+├── package.json
+└── макеты/                     # .fig + артефакты figlens (в .gitignore)
 ```
 
-Сборка: `npx @tailwindcss/cli -i src/css/main.css -o dist/css/main.css --watch`.
-Пока HTML статический: блоки держим отдельными файлами в `partials/blocks/` и собираем простым скриптом (`tools/build-html.mjs`, замена `<!-- include:... -->`, без зависимостей) — чтобы каждый блок реально жил отдельно и потом один-в-один стал шаблоном WP.
+**Как запускать:**
+
+```bash
+npm run build      # css + html один раз (dist/css/main.css + index.html + styleguide.html)
+npm run dev        # watch CSS + watch HTML + сервер → http://localhost:4173
+npm run serve      # только сервер (если сборка уже сделана)
+```
+
+**Как подключить блок** (когда блок свёрстан в `src/html/blocks/03-hero.html`):
+
+```html
+<!-- include: ../blocks/03-hero.html -->
+```
+
+Include-строка должна стоять отдельной строкой; путь считается от текущего файла (для страниц —
+`../blocks/…`), отступ вставки сохраняется, вложенность — любая (циклы ловятся с ошибкой).
+
+**Правило по CSS:** всё, что относится к дизайн-системе (типографика, кнопки, чипы, пилюли, карточки,
+контейнер, секции), живёт в `src/css/main.css` в `@layer components`. Блок в разметке использует
+готовые классы + утилиты раскладки; собственные БЭМ-классы блока добавляются в конец `main.css`
+(или в отдельный `src/css/blocks/<block>.css` при разрастании).
+
 
 ---
 

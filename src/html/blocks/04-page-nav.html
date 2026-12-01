@@ -1,0 +1,18 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 4. Page nav — desktop 360:193 / mobile 360:1637
+     Липкая навигация по секциям страницы. Активный пункт помечается
+     классом модификатора «active»; подсветку ведёт src/js/page-nav.js
+     (IntersectionObserver), без JS якоря продолжают работать.
+     Идентификаторы секций появятся с блоками 7 / 10 / 11 / 12 / 16.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<nav class="page-nav" aria-label="Навигация по странице" data-page-nav>
+  <div class="container-page page-nav__inner">
+    <ul class="page-nav__list">
+      <li><a class="pill pill--active" href="#what-included" aria-current="true" data-page-nav-link>Что входит</a></li>
+      <li><a class="pill" href="#how-it-goes" data-page-nav-link>Как проходит</a></li>
+      <li><a class="pill" href="#result" data-page-nav-link>Результат</a></li>
+      <li><a class="pill" href="#price" data-page-nav-link>Цена</a></li>
+      <li><a class="pill" href="#faq" data-page-nav-link>Вопросы</a></li>
+    </ul>
+  </div>
+</nav>

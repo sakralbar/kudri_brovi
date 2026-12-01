@@ -719,7 +719,325 @@
 
 
     <!-- Блок 8. Кому подходит и противопоказания — 360:366 / 360:1804 -->
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 8. «Кому подходит процедура и противопоказания» —
+         desktop 360:366 / mobile 360:1804
+         Шапка: H2 (663) + p.lede (473) по краям контейнера (desktop), на мобайле
+         в стопку. Две карточки 588 / 588 (r28, gap 24): «Подойдёт, если…» —
+         белая с обводкой line, «Лучше отложить, если…» — surface-linen с
+         обводкой line-peach. Пункты разделены линией accent/12 (1 px сверху).
+         Состояние из мобильного макета: список противопоказаний свёрнут —
+         видны 4 пункта из 8, кнопка «Показать ещё 4» разворачивает остальные
+         (на десктопе все 8 пунктов видны сразу, кнопки нет; поведение —
+         src/js/reveal.js, без JS контент остаётся в DOM). Ниже — плашка
+         дисклеймера с иконкой и ссылкой «Уточнить на консультации».
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="pt-18 pb-18 xl:pt-0 xl:pb-section" aria-labelledby="suitable-title">
+      <div class="container-page">
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between xl:gap-16">
+          <h2 class="h2 xl:max-w-[663px]" id="suitable-title">Кому подходит процедура<br>и противопоказания</h2>
+          <p class="lede max-w-[473px] xl:pt-3.5">
+            Если сомневаетесь, подходит ли процедура именно вам, косметолог уточнит это на бесплатной консультации.
+          </p>
+        </div>
+
+        <div class="mt-4 grid gap-4 xl:mt-14 xl:grid-cols-2 xl:items-start xl:gap-6">
+          <!-- Подойдёт, если… -->
+          <div class="rounded-2xl border border-line bg-surface px-[22px] pb-2.5 pt-[37px] xl:px-10 xl:pb-5 xl:pt-9">
+            <h3 class="h3 xl:text-[28px]/[32.2px]">Подойдёт, если…</h3>
+
+            <ul class="mt-3.5 xl:mt-[18px]">
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <circle cx="13" cy="13" r="9.75" stroke="currentColor" stroke-width="1.625"/>
+                    <path d="M8.1 10.9c1.3-1.1 2.5-1.1 3.8 0M14.1 10.9c1.3-1.1 2.5-1.1 3.8 0M8.7 16.2h8.6" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Кожа выглядит тусклой и уставшей</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <circle cx="5.7" cy="6.9" r="1.8" stroke="currentColor" stroke-width="1.625"/>
+                    <circle cx="15.4" cy="6.2" r="1.4" stroke="currentColor" stroke-width="1.625"/>
+                    <circle cx="10.3" cy="12" r="2.2" stroke="currentColor" stroke-width="1.625"/>
+                    <circle cx="17.4" cy="15.3" r="1.5" stroke="currentColor" stroke-width="1.625"/>
+                    <circle cx="6.3" cy="17.2" r="1.3" stroke="currentColor" stroke-width="1.625"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Расширенные поры и чёрные точки</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M13 3.4c3.3 4.3 5.7 7.4 5.7 10.4a5.7 5.7 0 0 1-11.4 0c0-3 2.4-6.1 5.7-10.4Z" stroke="currentColor" stroke-width="1.625" stroke-linejoin="round"/>
+                    <path d="m10.6 13 1.6 1.8 2.4-2.7" stroke="currentColor" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Кожа обезвожена и шелушится</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M4 12.8c1.4-1.6 2.7-1.6 4 0s2.6 1.6 4 0 2.7-1.6 4 0 2.6 1.6 4 0" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                    <circle cx="7.6" cy="7.1" r="1.1" stroke="currentColor" stroke-width="1.625"/>
+                    <circle cx="15.2" cy="17.9" r="1.1" stroke="currentColor" stroke-width="1.625"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Неровный рельеф и следы постакне</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M6.4 19.9C7.2 13.6 11.9 8.3 19.9 6.4c-.8 6.3-5.5 11.6-13.5 13.5Z" stroke="currentColor" stroke-width="1.625" stroke-linejoin="round"/>
+                    <path d="M8.6 17.7 17 11.4" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Чувствительной коже не подходят агрессивные чистки</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Лучше отложить, если… (на мобайле 4 из 8 пунктов, кнопка «Показать ещё 4») -->
+          <div class="group rounded-2xl border border-line-peach bg-surface-linen px-[22px] pb-[18px] pt-[25px] xl:px-10 xl:pb-5 xl:pt-9" data-reveal>
+            <h3 class="h3 xl:text-[28px]/[32.2px]">Лучше отложить, если…</h3>
+
+            <ul class="mt-1.5 pt-2 xl:mt-[18px] xl:pt-0" id="contra-list">
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M13 21.7c-.3 0-.7-.1-.9-.3-3.6-2.6-6.7-5.4-6.7-8.4 0-2.3 1.8-4.1 4.1-4.1 1.3 0 2.6.7 3.5 1.8.9-1.1 2.2-1.8 3.5-1.8 2.3 0 4.1 1.8 4.1 4.1 0 3-3.1 5.8-6.7 8.4-.2.2-.6.3-.9.3Z" stroke="currentColor" stroke-width="1.625" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Беременность и грудное вскармливание</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <g transform="rotate(-45 13 13)">
+                      <rect x="5.4" y="9.6" width="15.2" height="6.8" rx="3.4" stroke="currentColor" stroke-width="1.625"/>
+                      <path d="M13 9.6v6.8" stroke="currentColor" stroke-width="1.625"/>
+                    </g>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Активные воспаления или ранки на лице</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <circle cx="13" cy="13" r="4.9" stroke="currentColor" stroke-width="1.625"/>
+                    <path d="M13 3.4v2.2M13 20.4v2.2M3.4 13h2.2M20.4 13h2.2M6.2 6.2l1.6 1.6M18.2 6.2l1.6 1.6M6.2 19.8l1.6-1.6M18.2 19.8l1.6-1.6" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Обострение герпеса</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 border-t border-accent/12 py-3.5 xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M10.3 3.4h5.4M11.5 3.6v5.3L7 18.5a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4.5-9.6V3.6M8.3 15.4h9.4" stroke="currentColor" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Аллергия на компоненты сывороток</p>
+              </li>
+
+              <li class="hidden items-center gap-3.5 border-t border-accent/12 py-3.5 group-data-[revealed=true]:flex xl:flex xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <g transform="rotate(45 13 13)">
+                      <path d="M13 2.4v3" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                      <path d="M9.6 18h6.8M10.7 18v2.2M15.3 18v2.2" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                      <path d="M10.7 5.4h4.6v12.6a2.3 2.3 0 0 1-4.6 0V5.4Z" stroke="currentColor" stroke-width="1.625" stroke-linejoin="round"/>
+                      <path d="M10.7 12.4h4.6" stroke="currentColor" stroke-width="1.625"/>
+                    </g>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Инъекции или пилинги меньше 2 недель назад</p>
+              </li>
+
+              <li class="hidden items-center gap-3.5 border-t border-accent/12 py-3.5 group-data-[revealed=true]:flex xl:flex xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M13 3.6a2.3 2.3 0 0 1 2.3 2.3v9.3a4.5 4.5 0 1 1-4.6 0V5.9A2.3 2.3 0 0 1 13 3.6Z" stroke="currentColor" stroke-width="1.625"/>
+                    <path d="M13 9.4v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="13" cy="18.6" r="1.9" fill="currentColor"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Повышенная температура, ОРВИ</p>
+              </li>
+
+              <li class="hidden items-center gap-3.5 border-t border-accent/12 py-3.5 group-data-[revealed=true]:flex xl:flex xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <circle cx="13" cy="13" r="9.75" stroke="currentColor" stroke-width="1.625"/>
+                    <circle cx="9.2" cy="9.8" r="1.55" fill="currentColor"/>
+                    <circle cx="15.8" cy="9.2" r="1.55" fill="currentColor"/>
+                    <circle cx="10.4" cy="15.2" r="1.55" fill="currentColor"/>
+                    <circle cx="16" cy="15.6" r="1.55" fill="currentColor"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Кожные заболевания в стадии обострения</p>
+              </li>
+
+              <li class="hidden items-center gap-3.5 border-t border-accent/12 py-3.5 group-data-[revealed=true]:flex xl:flex xl:gap-4">
+                <span class="flex shrink-0 pb-1.5 text-accent-copper xl:pb-0" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M4 20.5h18" stroke="currentColor" stroke-width="1.583" stroke-linecap="round"/>
+                    <path d="M7.6 20.5a5.4 5.4 0 0 1 10.8 0" stroke="currentColor" stroke-width="1.583" stroke-linecap="round"/>
+                    <path d="M13 11.5V9.2M7.6 13.9l-1.6-1.6M18.4 13.9l1.6-1.6M5.5 17h-2M20.5 17h2" stroke="currentColor" stroke-width="1.583" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[23.2px] text-ink-strong xl:text-[17px]/[24.6px]">Свежий загар или солнечный ожог</p>
+              </li>
+            </ul>
+
+            <button class="mt-1.5 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-pill border border-line-peach bg-surface/85 px-1.5 text-[16px]/[21.9px] font-semibold text-accent-copper transition-colors hover:bg-surface xl:hidden"
+                    type="button" data-reveal-toggle aria-expanded="false" aria-controls="contra-list">
+              <span class="group-data-[revealed=true]:hidden">Показать ещё 4</span>
+              <span class="hidden group-data-[revealed=true]:inline">Свернуть</span>
+              <svg class="size-4 transition-transform group-data-[revealed=true]:rotate-180" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Дисклеймер -->
+        <div class="mt-4 rounded-lg border border-line-warm bg-surface px-[21px] py-[21px] xl:mt-6 xl:flex xl:items-center xl:justify-between xl:gap-7 xl:px-7 xl:py-[22px]">
+          <div class="flex items-start gap-3 xl:items-center xl:gap-3.5">
+            <svg class="size-[26px] shrink-0 text-accent-copper xl:size-7" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M12.2 4.9a1.6 1.6 0 0 1 2.8 0l9.1 16.2a1.6 1.6 0 0 1-1.4 2.4H5.3a1.6 1.6 0 0 1-1.4-2.4L12.2 4.9Z" stroke="currentColor" stroke-width="1.983" stroke-linejoin="round"/>
+              <path d="M13.6 10.9v5.4" stroke="currentColor" stroke-width="1.983" stroke-linecap="round"/>
+              <circle cx="13.6" cy="19.4" r="1.1" fill="currentColor"/>
+            </svg>
+            <p class="text-[16px]/[24px] font-semibold text-ink xl:text-[18px]/[27px]">Имеются противопоказания. Необходима консультация специалиста</p>
+          </div>
+          <a class="ml-[38px] mt-1.5 inline-flex py-[11px] text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:ml-0 xl:mt-0 xl:shrink-0"
+             href="#">Уточнить на консультации</a>
+        </div>
+      </div>
+    </section>
+
+
     <!-- Блок 9. Бесплатная консультация — 360:478 / 360:1898 -->
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 9. «Бесплатная консультация косметолога» —
+         desktop 360:478 / mobile 360:1898
+         Полноширинная секция: фон surface-dawn + два радиальных блика
+         (--gradient-consult: azure 60 % справа внизу, белый 85 % слева вверху),
+         padding-block 112 на десктопе и 64 на мобайле.
+         Desktop: сетка 470 / 658 с зазором 72 — фото 470 × 708 (r28) слева,
+         справа H2, абзац 600 px, три чипа (15–30 минут / Бесплатно /
+         В день процедуры или отдельно), H3 и сетка 2 × 2 карточек-пунктов
+         (r20, стекло 70 %, иконка в круге 48, текст 17/23.8).
+         Mobile: одна колонка, фото 335 × 280, ритм 14, карточки в стопку,
+         CTA во всю ширину; текст CTA и часть формулировок — как в мобильном
+         фрейме (в DOM обе подписи кнопки, показ по брейкпоинту).
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="bg-surface-dawn bg-[image:var(--gradient-consult)] py-16 xl:py-section-bleed" aria-labelledby="consultation-title">
+      <div class="container-page">
+        <div class="grid gap-3.5 xl:grid-cols-[470px_658px] xl:items-start xl:gap-[72px]">
+          <img class="h-[280px] w-full rounded-2xl object-cover object-center xl:h-[708px]"
+               src="assets/consultation-waiting.jpg" width="786" height="1320" loading="lazy"
+               alt="Зона ожидания студии Kudri Brovi">
+
+          <div class="flex flex-col gap-3.5 xl:gap-0">
+            <h2 class="h2 pt-3.5 xl:pt-0" id="consultation-title">Бесплатная консультация<br>косметолога</h2>
+
+            <p class="max-w-[600px] text-[16px]/[26.4px] text-ink-soft xl:mt-[23px] xl:text-[17px]/[28.9px]">
+              Если сомневаетесь, подойдёт ли вам HydraFacial, начните с консультации. Косметолог посмотрит кожу,
+              расскажет, какой результат реально получить, и подберёт уход. Решение о процедуре вы принимаете сами.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1.5 xl:mt-6 xl:gap-2.5 xl:pt-0">
+              <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-[18px]">
+                <svg class="text-accent" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M10 5.8V10l2.7 1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                15–30 минут
+              </span>
+
+              <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-[18px]">
+                <svg class="text-accent" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m5.3 10.3 3 3 6.4-7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Бесплатно
+              </span>
+
+              <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-[18px]">
+                <svg class="text-accent" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="3.6" y="5.4" width="12.8" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M3.8 9h12.4M7 3.6v3.2M13 3.6v3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                В день процедуры или отдельно
+              </span>
+            </div>
+
+            <h3 class="pt-[15px] font-body text-[19px]/[25.6px] font-bold text-ink xl:mt-8 xl:pt-0">На консультации косметолог</h3>
+
+            <ul class="grid gap-2.5 pb-2.5 xl:mt-3.5 xl:auto-rows-[109.4px] xl:grid-cols-2 xl:gap-3.5 xl:pb-0">
+              <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+                <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                  <svg class="size-6 xl:size-[26px]" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <circle cx="11" cy="10.6" r="6.2" stroke="currentColor" stroke-width="1.625"/>
+                    <path d="m15.6 15.2 4.8 4.8" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                    <path d="M8.4 10.2c.7-.8 1.6-1.2 2.6-1.2s1.9.4 2.6 1.2" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Осмотрит кожу и определит её тип и состояние</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+                <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                  <svg class="size-6 xl:size-[26px]" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <rect x="6.8" y="5.2" width="12.4" height="16.4" rx="2.6" stroke="currentColor" stroke-width="1.625"/>
+                    <rect x="10.2" y="3.3" width="5.6" height="3.6" rx="1.2" stroke="currentColor" stroke-width="1.625"/>
+                    <path d="m9.5 12.2 2.4 2.4 4.6-5.1" stroke="currentColor" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 19.2h6" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Уточнит противопоказания</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+                <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                  <svg class="size-6 xl:size-[26px]" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="m4.2 7.6 1.6 1.6 2.8-3.2M4.2 12.6l1.6 1.6 2.8-3.2M4.2 17.6l1.6 1.6 2.8-3.2" stroke="currentColor" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11.4 7.2h9.4M11.4 12.2h9.4M11.4 17.2h9.4" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Подберёт уход HydraFacial под вашу задачу</p>
+              </li>
+
+              <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+                <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                  <svg class="size-6 xl:size-[26px]" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <path d="M6.4 4.4h13.2a2.6 2.6 0 0 1 2.6 2.6v8.2a2.6 2.6 0 0 1-2.6 2.6h-6.5l-4.6 3.3v-3.3H6.4a2.6 2.6 0 0 1-2.6-2.6V7a2.6 2.6 0 0 1 2.6-2.6Z" stroke="currentColor" stroke-width="1.625" stroke-linejoin="round"/>
+                    <path d="M10.7 9.3a1.9 1.9 0 1 1 2.7 1.8c-.7.3-1.1.8-1.1 1.5v.4" stroke="currentColor" stroke-width="1.625" stroke-linecap="round"/>
+                    <circle cx="12.3" cy="15.5" r=".95" fill="currentColor"/>
+                  </svg>
+                </span>
+                <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Ответит на вопросы о процедуре и уходе после</p>
+              </li>
+            </ul>
+
+            <a class="btn btn--secondary w-full px-6 xl:mt-8 xl:w-[409px] xl:px-[30px] xl:[--btn-h:60px]" href="#">
+              <span class="xl:hidden">Бесплатная консультация</span>
+              <span class="hidden xl:inline">Записаться на бесплатную консультацию</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Блок 10. Как проходит процедура — 360:543 / 360:1956 -->
     <!-- Блок 11. Результат: фото до и после — 360:732 / 360:2123 (скрываемый) -->
     <!-- Блок 12. Цена HydraFacial (таблица) — 360:816 / 360:2179 -->
@@ -837,5 +1155,6 @@
 
   <script src="dist/js/site-header.js" defer></script>
   <script src="dist/js/page-nav.js" defer></script>
+  <script src="dist/js/reveal.js" defer></script>
 </body>
 </html>

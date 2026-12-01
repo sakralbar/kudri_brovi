@@ -43,10 +43,13 @@
   --color-accent-light:   #86676D; /* светлый край градиента кнопки */
   --color-accent-dark:    #4A383D; /* тёмный край consultation bar */
   --color-accent-warm:    #74463A; /* Ironstone    — тёплый акцент */
+  --color-accent-copper:  #9A5B4F; /* color/red/46 2 — иконки противопоказаний */
   --color-shadow-tint:    #6F5359; /* Zambezi      — цвет тени и градиентов */
   --color-chip-line:      #CDB9BC; /* обводка чипов WhatsApp/Telegram */
   --color-chevron:        #B3A9AB; /* color/grey/68 — шевроны крошек */
   --color-line-strong:    #DDD3D2; /* обводка круглых соц-кнопок футера */
+  --color-line-warm:      #D9B8AE; /* color/red/77 — обводка плашки дисклеймера */
+  --color-line-peach:     #F0E0DA; /* color/orange/90 — обводка карточки «Лучше отложить» */
   --color-yandex-line:    #E2B800; /* обводка иконки Яндекса в hero */
   --color-glow-sky:       #84C4DD; /* блик за фото первого экрана */
   --color-surface-nav:    rgb(255 255 255 / 0.62); /* фон page nav */
@@ -70,6 +73,7 @@
   --color-glow-peach:     #F6D8C6; /* radial-glow, variables color/orange/87 */
   --color-glow-rose:      #E2BCC5; /* color/red/81 */
   --color-glow-azure:     #BEDEEA; /* color/azure/83 */
+  --color-glow-azure-soft: #C8E2EB; /* color/azure/85 — блик секции консультации */
   --color-glow-violet:    #D8CCEA; /* color/violet/86 */
 
   /* ── Градиенты (из макета) ───────────────────────────────── */
@@ -89,6 +93,14 @@
                    transparent 100%);
   /* миниатюра скана сертификата (360:331): 84 × 112, 148° */
   --gradient-scan: linear-gradient(148deg, #F4E9E9 0%, #EEE6EC 50%, #E4EEF2 100%);
+  /* фон секции консультации (360:479 / 360:1899): два радиальных блика,
+     радиусы заданы в px — в макете они одинаковые на 1440 и 375 */
+  --gradient-consult: radial-gradient(700px 500px at 95% 95%,
+                      color-mix(in srgb, var(--color-glow-azure-soft) 60%, transparent) 0%,
+                      transparent 70%),
+                      radial-gradient(620px 460px at 8% 10%,
+                      color-mix(in srgb, var(--color-surface) 85%, transparent) 0%,
+                      transparent 70%);
 
   /* ── Шрифты ──────────────────────────────────────────────── */
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */

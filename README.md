@@ -1,0 +1,80 @@
+# Kudri Brovi — вёрстка
+
+Статическая вёрстка редизайна сайта студии красоты Kudri Brovi (Екатеринбург): HTML + CSS +
+**Tailwind CSS v4** (CSS-first, токены в `@theme`), без WordPress. Дизайн взят из
+`макеты/maket_kudri-brovi.fig` (фреймы с пометкой **v2**).
+
+Подробный план вёрстки, токены, состав блоков и прогресс — в **[PLAN-hydrafacial.md](PLAN-hydrafacial.md)**.
+
+## Быстрый старт
+
+```bash
+npm ci                 # зависимости (tailwind CLI, шрифты, figlens)
+npm run dev            # watch CSS + watch HTML + сервер → http://localhost:4173
+```
+
+Другие команды:
+
+```bash
+npm run build          # один раз: dist/css/main.css + index.html + styleguide.html
+npm run css:build      # только CSS
+npm run html:build     # только HTML (src/html/pages → корень)
+npm run serve          # только статический сервер (порт 4173)
+```
+
+## Структура
+
+| Путь | Что там |
+|---|---|
+| `src/css/main.css` | `@theme` (дизайн-токены) + `@layer base` + `@layer components` |
+| `src/css/fonts.css` | `@font-face` для локальных woff2 |
+| `src/html/pages/` | страницы-источники (`index.html`, `styleguide.html`) |
+| `src/html/blocks/` | блоки по одному, подключаются через `<!-- include: ../blocks/03-hero.html -->` |
+| `fonts/` | локальные вариативные шрифты Jost и Manrope (woff2, без Google Fonts CDN) |
+| `dist/css/main.css` | собранный CSS — **коммитится**, чтобы страница работала без сборки |
+| `index.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
+| `tools/` | сборка HTML, dev-сервер, выжимка токенов из макета |
+| `макеты/` | `.fig` и артефакты figlens (артефакты в `.gitignore`) |
+
+`styleguide.html` — dev-витрина основания (типографика, кнопки, чипы, пилюли, карточки, палитра),
+в продакшн не идёт (`noindex`).
+
+## Публикация на GitHub Pages
+
+Репозиторий: `sakralbar/kudri_brovi`. Страница лежит в корне ветки `main`, поэтому сборка на
+стороне GitHub не нужна. Подключение Pages делается один раз:
+
+1. GitHub → репозиторий → **Settings** → **Pages** (вкладка слева).
+2. **Source**: `Deploy from a branch`.
+3. **Branch**: `main`, папка **`/ (root)`** → **Save**.
+4. Через 1–2 минуты сайт откроется по адресу
+   **https://sakralbar.github.io/kudri_brovi/**
+
+То же самое из терминала (нужен авторизованный `gh`):
+
+```bash
+gh auth login
+gh api --method POST repos/sakralbar/kudri_brovi/pages \
+  -f "source[branch]=main" -f "source[path]=/"
+gh api repos/sakralbar/kudri_brovi/pages     # проверить статус и URL
+```
+
+**Обновление сайта** — обычный пуш: `npm run build` → `git commit` → `git push`.
+Pages пересобирается автоматически (~1 минута).
+
+Технические детали, которые уже учтены:
+
+- все пути относительные (`dist/css/main.css`, `fonts/…`, `favicon.svg`, `styleguide.html`),
+  поэтому сайт корректно работает из подпапки `/kudri_brovi/`;
+- `fonts` в CSS подключены как `../../fonts/…` от `dist/css/main.css` — проверить локально
+  из подпапки можно так: положить проект в `/tmp/pages/kudri_brovi` и запустить сервер из `/tmp/pages`;
+- файл `.nojekyll` отключает обработку Jekyll — статика отдаётся как есть;
+- репозиторий должен быть публичным (Pages для приватных репозиториев требует платный план);
+- в перспективе можно привязать домен `studio.kudri-brovi.ru` (Settings → Pages → Custom domain) —
+  тогда ассеты продолжат работать, так как пути относительные.
+
+## Статус
+
+- Этап A (каркас, токены, шрифты, базовые компоненты, заготовка страницы) — готов, см. раздел
+  «Прогресс вёрстки» в плане.
+- Блоки 1–18 верстаются по одному, отдельными задачами.

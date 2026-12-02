@@ -120,6 +120,30 @@
   --gradient-gift-rings: repeating-radial-gradient(circle at 50% 50%,
                          transparent 0 17px,
                          rgb(255 255 255 / 0.25) 17px 18px);
+  /* фон секции «Цена» (360:816 / 360:2179) — срез общего слоя
+     Background / Procedure (360:50) и мобильных Background / Masters + Hero:
+     позиции/радиусы в процентах, чтобы градиент тянулся за высотой секции */
+  --gradient-price: linear-gradient(to bottom,
+                    transparent calc(100% - 160px),
+                    var(--color-surface-shell) 100%),
+                    radial-gradient(17.33% 24.57% at 100% 16.81%,
+                    color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                    transparent 72%),
+                    radial-gradient(117.33% 118.87% at 100% 16.46%,
+                    color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                    transparent 72%),
+                    radial-gradient(17.33% 24.57% at 0% 87.95%,
+                    color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                    transparent 72%);
+  --gradient-price-desktop: linear-gradient(to bottom,
+                            transparent calc(100% - 160px),
+                            var(--color-surface-shell) 100%),
+                            radial-gradient(54.17% 51.25% at 5% 25.23%,
+                            color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                            transparent 72%),
+                            radial-gradient(54.17% 51.25% at 94% 91.4%,
+                            color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                            transparent 72%);
 
   /* ── Шрифты ──────────────────────────────────────────────── */
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */

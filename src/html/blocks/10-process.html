@@ -1,0 +1,247 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 10. «Как проходит процедура» — desktop 360:543 / mobile 360:1956
+     Секция 1440 × 2024,8: padding-block 120 (мобайл 72), фон страницы.
+     Шапка: H2 48/51,8 (727 px) слева + p.lede 18/30 (473 px) справа,
+     на мобайле в стопку (зазор 13).
+     Шесть этапов: mobile — одна колонка, фото 335 × 260 (r24), круг-номер 44
+     лежит на нижней кромке фото (сдвиг −22, обводка 3 px цветом страницы),
+     заголовок Manrope 700 20/27 и текст 16/26,4 (300 px) по центру;
+     между этапами — пунктир 2 × 34 в полосе 46 px по центру колонки.
+     Desktop (xl) — сетка 4 колонки по 282 с зазором 24, второй ряд из двух
+     этапов по центру (col-start-2), фото 282 × 340, номер 44 в потоке
+     (сверху 24, без обводки), заголовок и текст по центру.
+     Коннекторы между номерами: пунктир 1 px accent 35 % от края предыдущего
+     круга +20 до края следующего −20 (left −50 % + 18 px, ширина 100 % − 60 px),
+     только на десктопе.
+     Ниже — две карточки 588 / 588 (r28, gap 24): «Как подготовиться»
+     (белая, обводка line) и «Что делать после» (surface-linen, обводка
+     line-peach). Шапка карточки: круг 56 с иконкой accent, H3 Jost 500 30/34,5;
+     строки-пункты с верхней линией accent/14, круг 44 surface-soft,
+     подпись Manrope 15/19,5 accent, текст 18/26,1 ink.
+     Фото — плейсхолдеры из ассетов макета (в макете кадры повторяются).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="pt-18 pb-18 xl:py-section" id="how-it-goes" aria-labelledby="process-title">
+  <div class="container-page">
+    <!-- Шапка: H2 + p.lede -->
+    <div class="flex flex-col gap-[13px] xl:flex-row xl:items-center xl:justify-between xl:gap-10">
+      <h2 class="h2 xl:min-w-0 xl:flex-1" id="process-title">Как проходит процедура</h2>
+      <p class="lede max-w-[324px] xl:w-[473px] xl:max-w-none xl:shrink-0">
+        <span class="xl:hidden">Все этапы проходят за один визит — без игл, выдавливания и восстановления.</span>
+        <span class="hidden xl:inline">Все этапы проходят за один визит — без игл, выдавливания и периода восстановления.</span>
+      </p>
+    </div>
+
+    <!-- Этапы -->
+    <ol class="mt-7 grid list-none grid-cols-1 gap-y-0 md:grid-cols-2 md:gap-8 xl:mt-14 xl:grid-cols-4 xl:gap-6">
+      <!-- 1. Консультация косметолога -->
+      <li class="relative flex flex-col items-center gap-[5.4px] xl:gap-0">
+        <img class="h-[260px] w-full rounded-2xl object-cover xl:h-[340px]" src="assets/step-consultation.jpg"
+             width="934" height="1400" loading="lazy" alt="Косметолог осматривает кожу клиентки перед процедурой HydraFacial">
+        <span class="absolute left-1/2 top-[238px] z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-pill bg-ink font-display text-[18px] font-medium text-surface ring-[3px] ring-surface-shell xl:static xl:mt-6 xl:translate-x-0 xl:text-[19px] xl:ring-0" aria-hidden="true">1</span>
+        <h3 class="pt-[30.6px] text-center font-body text-[20px]/[27px] font-bold text-ink xl:pt-[7px]">Консультация косметолога</h3>
+        <p class="max-w-[300px] text-center text-[16px]/[26.4px] text-ink-soft xl:max-w-none xl:pt-[7.2px] xl:text-[16px]/[27.2px]">
+          Косметолог смотрит кожу, уточняет самочувствие и рассказывает, как пройдёт визит.
+        </p>
+      </li>
+
+      <!-- 2. Демакияж -->
+      <li class="relative flex flex-col items-center gap-[5.4px] xl:gap-0">
+        <span class="mb-[0.6px] mt-1.5 h-[34px] w-0.5 shrink-0 bg-[repeating-linear-gradient(to_bottom,var(--color-chip-line)_0_8px,transparent_8px_13px)] md:hidden" aria-hidden="true"></span>
+        <span class="absolute top-[386px] hidden h-px w-[calc(100%_-_60px)] border-t border-dashed border-accent/35 xl:left-[calc(-50%_+_18px)] xl:block" aria-hidden="true"></span>
+        <img class="h-[260px] w-full rounded-2xl object-cover xl:h-[340px]" src="assets/step-makeup-removal.jpg"
+             width="934" height="1400" loading="lazy" alt="Косметолог снимает макияж перед аппаратной процедурой">
+        <span class="absolute left-1/2 top-[238px] z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-pill bg-ink font-display text-[18px] font-medium text-surface ring-[3px] ring-surface-shell xl:static xl:mt-6 xl:translate-x-0 xl:text-[19px] xl:ring-0" aria-hidden="true">2</span>
+        <h3 class="pt-[30.6px] text-center font-body text-[20px]/[27px] font-bold text-ink xl:pt-[7px]">Демакияж</h3>
+        <p class="max-w-[300px] text-center text-[16px]/[26.4px] text-ink-soft xl:max-w-none xl:pt-[7.2px] xl:text-[16px]/[27.2px]">
+          Снимаем макияж и поверхностные загрязнения, чтобы насадки работали по чистой коже.
+        </p>
+      </li>
+
+      <!-- 3. Очищение кожи -->
+      <li class="relative flex flex-col items-center gap-[5.4px] xl:gap-0">
+        <span class="mb-[0.6px] mt-1.5 h-[34px] w-0.5 shrink-0 bg-[repeating-linear-gradient(to_bottom,var(--color-chip-line)_0_8px,transparent_8px_13px)] md:hidden" aria-hidden="true"></span>
+        <span class="absolute top-[386px] hidden h-px w-[calc(100%_-_60px)] border-t border-dashed border-accent/35 xl:left-[calc(-50%_+_18px)] xl:block" aria-hidden="true"></span>
+        <img class="h-[260px] w-full rounded-2xl object-cover xl:h-[340px]" src="assets/step-cleansing.jpg"
+             width="1131" height="1400" loading="lazy" alt="Косметолог очищает кожу клиентки перед работой аппарата">
+        <span class="absolute left-1/2 top-[238px] z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-pill bg-ink font-display text-[18px] font-medium text-surface ring-[3px] ring-surface-shell xl:static xl:mt-6 xl:translate-x-0 xl:text-[19px] xl:ring-0" aria-hidden="true">3</span>
+        <h3 class="pt-[30.6px] text-center font-body text-[20px]/[27px] font-bold text-ink xl:pt-[7px]">Очищение кожи</h3>
+        <p class="max-w-[300px] text-center text-[16px]/[26.4px] text-ink-soft xl:max-w-none xl:pt-[7.2px] xl:text-[16px]/[27.2px]">
+          Лёгкое очищение готовит лицо к аппарату: кожа чистая, без крема и остатков ухода.
+        </p>
+      </li>
+
+      <!-- 4. Аппаратная процедура -->
+      <li class="relative flex flex-col items-center gap-[5.4px] xl:gap-0">
+        <span class="mb-[0.6px] mt-1.5 h-[34px] w-0.5 shrink-0 bg-[repeating-linear-gradient(to_bottom,var(--color-chip-line)_0_8px,transparent_8px_13px)] md:hidden" aria-hidden="true"></span>
+        <span class="absolute top-[386px] hidden h-px w-[calc(100%_-_60px)] border-t border-dashed border-accent/35 xl:left-[calc(-50%_+_18px)] xl:block" aria-hidden="true"></span>
+        <img class="h-[260px] w-full rounded-2xl object-cover xl:h-[340px]" src="assets/hydrafacial-procedure.jpg"
+             width="934" height="1400" loading="lazy" alt="Косметолог проводит HydraFacial на аппарате">
+        <span class="absolute left-1/2 top-[238px] z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-pill bg-ink font-display text-[18px] font-medium text-surface ring-[3px] ring-surface-shell xl:static xl:mt-6 xl:translate-x-0 xl:text-[19px] xl:ring-0" aria-hidden="true">4</span>
+        <h3 class="pt-[30.6px] text-center font-body text-[20px]/[27px] font-bold text-ink xl:pt-[7px]">Аппаратная процедура</h3>
+        <p class="max-w-[300px] text-center text-[16px]/[26.4px] text-ink-soft xl:max-w-none xl:pt-[7.2px] xl:text-[16px]/[27.2px]">
+          Косметолог проводит HydraFacial на оригинальном аппарате — очищение, пилинг и сыворотки за один этап.
+        </p>
+      </li>
+
+      <!-- 5. Профессиональный уход (второй ряд на десктопе — со 2-й колонки) -->
+      <li class="relative flex flex-col items-center gap-[5.4px] xl:col-start-2 xl:gap-0">
+        <span class="mb-[0.6px] mt-1.5 h-[34px] w-0.5 shrink-0 bg-[repeating-linear-gradient(to_bottom,var(--color-chip-line)_0_8px,transparent_8px_13px)] md:hidden" aria-hidden="true"></span>
+        <img class="h-[260px] w-full rounded-2xl object-cover xl:h-[340px]" src="assets/hydrafacial-procedure.jpg"
+             width="934" height="1400" loading="lazy" alt="Косметолог наносит уход после аппаратной процедуры">
+        <span class="absolute left-1/2 top-[238px] z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-pill bg-ink font-display text-[18px] font-medium text-surface ring-[3px] ring-surface-shell xl:static xl:mt-6 xl:translate-x-0 xl:text-[19px] xl:ring-0" aria-hidden="true">5</span>
+        <h3 class="pt-[30.6px] text-center font-body text-[20px]/[27px] font-bold text-ink xl:pt-[7px]">Профессиональный уход</h3>
+        <p class="max-w-[300px] text-center text-[16px]/[26.4px] text-ink-soft xl:max-w-none xl:pt-[7.2px] xl:text-[16px]/[27.2px]">
+          После аппарата наносим уход и защиту, подобранные под состояние кожи.
+        </p>
+      </li>
+
+      <!-- 6. Рекомендации косметолога -->
+      <li class="relative flex flex-col items-center gap-[5.4px] xl:gap-0">
+        <span class="mb-[0.6px] mt-1.5 h-[34px] w-0.5 shrink-0 bg-[repeating-linear-gradient(to_bottom,var(--color-chip-line)_0_8px,transparent_8px_13px)] md:hidden" aria-hidden="true"></span>
+        <span class="absolute top-[386px] hidden h-px w-[calc(100%_-_60px)] border-t border-dashed border-accent/35 xl:left-[calc(-50%_+_18px)] xl:block" aria-hidden="true"></span>
+        <img class="h-[260px] w-full rounded-2xl object-cover xl:h-[340px]" src="assets/step-consultation.jpg"
+             width="934" height="1400" loading="lazy" alt="Косметолог объясняет, как ухаживать за кожей после процедуры">
+        <span class="absolute left-1/2 top-[238px] z-10 flex size-11 -translate-x-1/2 items-center justify-center rounded-pill bg-ink font-display text-[18px] font-medium text-surface ring-[3px] ring-surface-shell xl:static xl:mt-6 xl:translate-x-0 xl:text-[19px] xl:ring-0" aria-hidden="true">6</span>
+        <h3 class="pt-[30.6px] text-center font-body text-[20px]/[27px] font-bold text-ink xl:pt-[7px]">Рекомендации косметолога</h3>
+        <p class="max-w-[300px] text-center text-[16px]/[26.4px] text-ink-soft xl:max-w-none xl:pt-[7.2px] xl:text-[16px]/[27.2px]">
+          Косметолог объясняет, как ухаживать за кожей в ближайшие дни и когда ждать результат.
+        </p>
+      </li>
+    </ol>
+
+    <!-- Карточки: «Как подготовиться» (белая) и «Что делать после» (linen) -->
+    <div class="mt-12 grid items-start gap-4 xl:mt-18 xl:grid-cols-2 xl:items-stretch xl:gap-6">
+      <div class="rounded-2xl border border-line bg-surface px-[22px] pb-3 pt-6 xl:px-10 xl:pb-5 xl:pt-9">
+        <div class="flex items-center gap-3.5 pb-3.5 xl:gap-[18px] xl:pb-[22px]">
+          <span class="flex size-14 shrink-0 items-center justify-center rounded-pill border border-accent/18 bg-surface text-accent" aria-hidden="true">
+            <svg class="size-7 xl:size-[26px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="3.9" y="5.6" width="14.2" height="12.6" rx="2.4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4.1 9.7h13.8M7.8 3.6v3.4M14.2 3.6v3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3 class="font-display text-[26px]/[28.6px] font-medium tracking-[-0.65px] text-ink xl:text-[30px]/[34.5px] xl:tracking-[-0.75px]">
+            Как подготовиться
+          </h3>
+        </div>
+
+        <ul>
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M8.9 3.3h4.2M9.8 3.5v5.2l-3.5 7.4a1.7 1.7 0 0 0 1.5 2.5h6.4a1.7 1.7 0 0 0 1.5-2.5L12.2 8.7V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.2 13.2h7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">За 5–7 дней</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Отказаться от агрессивных пилингов и ретиноидов</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <circle cx="11" cy="11" r="4.2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 2.9v1.8M11 17.3v1.8M2.9 11h1.8M17.3 11h1.8M5.3 5.3l1.3 1.3M15.4 15.4l1.3 1.3M16.7 5.3l-1.3 1.3M6.6 15.4l-1.3 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">За неделю</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Не загорать</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M8.9 3.3h4.2M9.8 3.5v5.2l-3.5 7.4a1.7 1.7 0 0 0 1.5 2.5h6.4a1.7 1.7 0 0 0 1.5-2.5L12.2 8.7V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.2 13.2h7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">В день процедуры</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Можно прийти с макияжем — его снимут в кабинете</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M5.2 4.2h11.6a2.3 2.3 0 0 1 2.3 2.3v6.4a2.3 2.3 0 0 1-2.3 2.3h-5.5l-4 3v-3H5.2a2.3 2.3 0 0 1-2.3-2.3V6.5a2.3 2.3 0 0 1 2.3-2.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">Перед началом</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Рассказать косметологу о лекарствах и аллергиях</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-line-peach bg-surface-linen px-[22px] pb-3 pt-6 xl:px-10 xl:pb-5 xl:pt-9">
+        <div class="flex items-center gap-3.5 pb-3.5 xl:gap-[18px] xl:pb-[22px]">
+          <span class="flex size-14 shrink-0 items-center justify-center rounded-pill border border-accent/18 bg-surface text-accent" aria-hidden="true">
+            <svg class="size-7 xl:size-[26px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M11 3.3c3.3 4.3 5.6 7.2 5.6 9.9a5.6 5.6 0 0 1-11.2 0c0-2.7 2.3-5.6 5.6-9.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3 class="font-display text-[26px]/[28.6px] font-medium tracking-[-0.65px] text-ink xl:text-[30px]/[34.5px] xl:tracking-[-0.75px]">
+            Что делать после
+          </h3>
+        </div>
+
+        <ul>
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M7 12.3V6.8a1.1 1.1 0 0 1 2.2 0v4M9.2 10.8V5a1.1 1.1 0 0 1 2.2 0v5.8M11.4 10.8V5.6a1.1 1.1 0 0 1 2.2 0v5.2M13.6 10.9V7a1.1 1.1 0 0 1 2.2 0v6.5M7 12.3l-1.8-1.8a1.1 1.1 0 0 0-1.6 1.6l3.1 3.5c.8.9 2 1.4 3.2 1.4h2.2c2.3 0 4.1-1.8 4.1-4.1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">В день процедуры</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Не трогать лицо руками</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M11 3.3c3.3 4.3 5.6 7.2 5.6 9.9a5.6 5.6 0 0 1-11.2 0c0-2.7 2.3-5.6 5.6-9.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">48 часов</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Без сауны, бассейна и активного спорта</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <circle cx="11" cy="11" r="4.2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 2.9v1.8M11 17.3v1.8M2.9 11h1.8M17.3 11h1.8M5.3 5.3l1.3 1.3M15.4 15.4l1.3 1.3M16.7 5.3l-1.3 1.3M6.6 15.4l-1.3 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">На улице</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Наносить SPF перед выходом</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-3.5 border-t border-accent/14 py-3.5 xl:gap-5 xl:py-[18px]">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+              <svg class="size-[22px]" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M8.9 3.3h4.2M9.8 3.5v5.2l-3.5 7.4a1.7 1.7 0 0 0 1.5 2.5h6.4a1.7 1.7 0 0 0 1.5-2.5L12.2 8.7V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.2 13.2h7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-[3px]">
+              <p class="text-[15px]/[19.5px] font-bold text-accent xl:font-semibold">Через 6 часов</p>
+              <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[26.1px]">Можно наносить макияж</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

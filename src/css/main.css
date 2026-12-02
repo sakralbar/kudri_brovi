@@ -101,6 +101,17 @@
                       radial-gradient(620px 460px at 8% 10%,
                       color-mix(in srgb, var(--color-surface) 85%, transparent) 0%,
                       transparent 70%);
+  /* фон секции «Результат» (360:733 / 360:2124): те же два блика,
+     вертикальный радиус второго в макете 440 (у консультации 460) */
+  --gradient-result: radial-gradient(700px 500px at 95% 95%,
+                      color-mix(in srgb, var(--color-glow-azure-soft) 60%, transparent) 0%,
+                      transparent 70%),
+                      radial-gradient(620px 440px at 8% 10%,
+                      color-mix(in srgb, var(--color-surface) 85%, transparent) 0%,
+                      transparent 70%);
+  /* плейсхолдер фото «до / после» (360:740 / 360:2130): 155°,
+     палитра совпадает с миниатюрой скана */
+  --gradient-photo: linear-gradient(155deg, #F4E9E9 0%, #EEE6EC 50%, #E4EEF2 100%);
 
   /* ── Шрифты ──────────────────────────────────────────────── */
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */

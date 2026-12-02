@@ -44,6 +44,7 @@
     --color-line-strong: #DDD3D2;
     --color-line-warm: #D9B8AE;
     --color-line-peach: #F0E0DA;
+    --color-line-accent: #A4888D;
     --color-yandex-line: #E2B800;
     --color-glow-sky: #84C4DD;
     --color-surface-nav: rgb(255 255 255 / 0.62);
@@ -230,6 +231,14 @@
                                   radial-gradient(54.17% 96.45% at 6% 108.26%,
                                   color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                   transparent 72%);
+    }
+    --gradient-comparison-desktop: radial-gradient(54.17% 60% at 95% 12%,
+                                 color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                 transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-comparison-desktop: radial-gradient(54.17% 60% at 95% 12%,
+                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                 transparent 72%);
     }
     --font-display: "Jost", system-ui, sans-serif;
     --font-body: "Manrope", system-ui, sans-serif;
@@ -596,6 +605,9 @@
   .mt-\[5px\] {
     margin-top: 5px;
   }
+  .mt-\[7px\] {
+    margin-top: 7px;
+  }
   .mt-\[13px\] {
     margin-top: 13px;
   }
@@ -613,6 +625,9 @@
   }
   .mb-0\.5 {
     margin-bottom: calc(var(--spacing) * 0.5);
+  }
+  .mb-2\.5 {
+    margin-bottom: calc(var(--spacing) * 2.5);
   }
   .mb-\[0\.6px\] {
     margin-bottom: 0.6px;
@@ -1028,6 +1043,9 @@
   .gap-\[7px\] {
     gap: 7px;
   }
+  .gap-\[13\.4px\] {
+    gap: 13.4px;
+  }
   .gap-\[13px\] {
     gap: 13px;
   }
@@ -1175,6 +1193,9 @@
   .border-line {
     border-color: var(--color-line);
   }
+  .border-line-accent {
+    border-color: var(--color-line-accent);
+  }
   .border-line-nav {
     border-color: var(--color-line-nav);
   }
@@ -1207,6 +1228,9 @@
   }
   .bg-ink {
     background-color: var(--color-ink);
+  }
+  .bg-shadow-tint {
+    background-color: var(--color-shadow-tint);
   }
   .bg-surface {
     background-color: var(--color-surface);
@@ -1391,6 +1415,9 @@
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
   }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
@@ -1508,6 +1535,9 @@
   .pr-4 {
     padding-right: calc(var(--spacing) * 4);
   }
+  .pr-9 {
+    padding-right: calc(var(--spacing) * 9);
+  }
   .pr-\[5px\] {
     padding-right: 5px;
   }
@@ -1553,6 +1583,9 @@
   .pb-\[3px\] {
     padding-bottom: 3px;
   }
+  .pb-\[9px\] {
+    padding-bottom: 9px;
+  }
   .pb-\[18px\] {
     padding-bottom: 18px;
   }
@@ -1564,6 +1597,9 @@
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-9 {
+    padding-left: calc(var(--spacing) * 9);
   }
   .pl-\[11px\] {
     padding-left: 11px;
@@ -1587,9 +1623,17 @@
     font-size: 12px;
     line-height: 16.4px;
   }
+  .text-\[14px\]\/\[16\.8px\] {
+    font-size: 14px;
+    line-height: 16.8px;
+  }
   .text-\[14px\]\/\[19\.1px\] {
     font-size: 14px;
     line-height: 19.1px;
+  }
+  .text-\[14px\]\/\[19\.12px\] {
+    font-size: 14px;
+    line-height: 19.12px;
   }
   .text-\[14px\]\/\[21px\] {
     font-size: 14px;
@@ -1711,6 +1755,10 @@
     font-size: 24px;
     line-height: 24px;
   }
+  .text-\[24px\]\/\[34\.68px\] {
+    font-size: 24px;
+    line-height: 34.68px;
+  }
   .text-\[26px\]\/\[28\.6px\] {
     font-size: 26px;
     line-height: 28.6px;
@@ -1722,6 +1770,10 @@
   .text-\[26px\]\/\[30px\] {
     font-size: 26px;
     line-height: 30px;
+  }
+  .text-\[26px\]\/\[37\.57px\] {
+    font-size: 26px;
+    line-height: 37.57px;
   }
   .text-\[28px\]\/\[30\.8px\] {
     font-size: 28px;
@@ -1812,6 +1864,14 @@
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+  .tracking-\[-0\.6px\] {
+    --tw-tracking: -0.6px;
+    letter-spacing: -0.6px;
+  }
+  .tracking-\[-0\.7px\] {
+    --tw-tracking: -0.7px;
+    letter-spacing: -0.7px;
   }
   .tracking-\[-0\.025em\] {
     --tw-tracking: -0.025em;
@@ -1988,6 +2048,9 @@
   }
   .\[--btn-px\:20px\] {
     --btn-px: 20px;
+  }
+  .\[--btn-px\:24px\] {
+    --btn-px: 24px;
   }
   .\[--btn-px\:28px\] {
     --btn-px: 28px;
@@ -2226,6 +2289,9 @@
     .xl\:mt-1\.5 {
       margin-top: calc(var(--spacing) * 1.5);
     }
+    .xl\:mt-3 {
+      margin-top: calc(var(--spacing) * 3);
+    }
     .xl\:mt-3\.5 {
       margin-top: calc(var(--spacing) * 3.5);
     }
@@ -2264,6 +2330,9 @@
     }
     .xl\:mt-\[35px\] {
       margin-top: 35px;
+    }
+    .xl\:mt-\[51px\] {
+      margin-top: 51px;
     }
     .xl\:-mr-gutter {
       margin-right: calc(var(--spacing-gutter) * -1);
@@ -2404,6 +2473,9 @@
     .xl\:w-\[259px\] {
       width: 259px;
     }
+    .xl\:w-\[278px\] {
+      width: 278px;
+    }
     .xl\:w-\[280px\] {
       width: 280px;
     }
@@ -2433,6 +2505,9 @@
     }
     .xl\:max-w-\[260px\] {
       max-width: 260px;
+    }
+    .xl\:max-w-\[346px\] {
+      max-width: 346px;
     }
     .xl\:max-w-\[386px\] {
       max-width: 386px;
@@ -2486,6 +2561,9 @@
     .xl\:grid-cols-\[320px_160px_160px_160px_240px\] {
       grid-template-columns: 320px 160px 160px 160px 240px;
     }
+    .xl\:grid-cols-\[340px_minmax\(0\,1fr\)_auto\] {
+      grid-template-columns: 340px minmax(0,1fr) auto;
+    }
     .xl\:grid-cols-\[463px_649px\] {
       grid-template-columns: 463px 649px;
     }
@@ -2500,6 +2578,9 @@
     }
     .xl\:grid-cols-\[minmax\(0\,1fr\)_320px\] {
       grid-template-columns: minmax(0,1fr) 320px;
+    }
+    .xl\:grid-cols-\[minmax\(0\,7fr\)_minmax\(0\,5fr\)\] {
+      grid-template-columns: minmax(0,7fr) minmax(0,5fr);
     }
     .xl\:flex-row {
       flex-direction: row;
@@ -2578,6 +2659,9 @@
     }
     .xl\:gap-\[11px\] {
       gap: 11px;
+    }
+    .xl\:gap-\[12\.8px\] {
+      gap: 12.8px;
     }
     .xl\:gap-\[18px\] {
       gap: 18px;
@@ -2750,6 +2834,9 @@
     .xl\:bg-transparent {
       background-color: transparent;
     }
+    .xl\:bg-\[image\:var\(--gradient-comparison-desktop\)\] {
+      background-image: var(--gradient-comparison-desktop);
+    }
     .xl\:bg-\[image\:var\(--gradient-price-desktop\)\] {
       background-image: var(--gradient-price-desktop);
     }
@@ -2792,6 +2879,9 @@
     .xl\:px-7 {
       padding-inline: calc(var(--spacing) * 7);
     }
+    .xl\:px-9 {
+      padding-inline: calc(var(--spacing) * 9);
+    }
     .xl\:px-10 {
       padding-inline: calc(var(--spacing) * 10);
     }
@@ -2818,6 +2908,9 @@
     }
     .xl\:py-5 {
       padding-block: calc(var(--spacing) * 5);
+    }
+    .xl\:py-7 {
+      padding-block: calc(var(--spacing) * 7);
     }
     .xl\:py-8 {
       padding-block: calc(var(--spacing) * 8);
@@ -2870,11 +2963,17 @@
     .xl\:pt-6 {
       padding-top: calc(var(--spacing) * 6);
     }
+    .xl\:pt-8 {
+      padding-top: calc(var(--spacing) * 8);
+    }
     .xl\:pt-9 {
       padding-top: calc(var(--spacing) * 9);
     }
     .xl\:pt-10 {
       padding-top: calc(var(--spacing) * 10);
+    }
+    .xl\:pt-14 {
+      padding-top: calc(var(--spacing) * 14);
     }
     .xl\:pt-20 {
       padding-top: calc(var(--spacing) * 20);
@@ -2897,6 +2996,9 @@
     .xl\:pt-\[23px\] {
       padding-top: 23px;
     }
+    .xl\:pt-\[31px\] {
+      padding-top: 31px;
+    }
     .xl\:pt-\[68px\] {
       padding-top: 68px;
     }
@@ -2914,6 +3016,9 @@
     }
     .xl\:pr-8 {
       padding-right: calc(var(--spacing) * 8);
+    }
+    .xl\:pr-\[37px\] {
+      padding-right: 37px;
     }
     .xl\:pr-gutter {
       padding-right: var(--spacing-gutter);
@@ -2933,6 +3038,9 @@
     .xl\:pb-7 {
       padding-bottom: calc(var(--spacing) * 7);
     }
+    .xl\:pb-8 {
+      padding-bottom: calc(var(--spacing) * 8);
+    }
     .xl\:pb-11 {
       padding-bottom: calc(var(--spacing) * 11);
     }
@@ -2944,6 +3052,9 @@
     }
     .xl\:pb-\[22px\] {
       padding-bottom: 22px;
+    }
+    .xl\:pb-\[33px\] {
+      padding-bottom: 33px;
     }
     .xl\:pb-section {
       padding-bottom: var(--spacing-section);
@@ -2960,11 +3071,17 @@
     .xl\:pl-\[30px\] {
       padding-left: 30px;
     }
+    .xl\:pl-\[37px\] {
+      padding-left: 37px;
+    }
     .xl\:pl-gutter {
       padding-left: var(--spacing-gutter);
     }
     .xl\:text-left {
       text-align: left;
+    }
+    .xl\:text-right {
+      text-align: right;
     }
     .xl\:align-middle {
       vertical-align: middle;
@@ -3035,6 +3152,10 @@
       font-size: 17px;
       line-height: 24.6px;
     }
+    .xl\:text-\[17px\]\/\[26\.35px\] {
+      font-size: 17px;
+      line-height: 26.35px;
+    }
     .xl\:text-\[17px\]\/\[27\.2px\] {
       font-size: 17px;
       line-height: 27.2px;
@@ -3058,6 +3179,10 @@
     .xl\:text-\[18px\]\/\[27px\] {
       font-size: 18px;
       line-height: 27px;
+    }
+    .xl\:text-\[18px\]\/\[29\.7px\] {
+      font-size: 18px;
+      line-height: 29.7px;
     }
     .xl\:text-\[19px\]\/\[25\.65px\] {
       font-size: 19px;
@@ -3087,6 +3212,10 @@
       font-size: 24px;
       line-height: 34.8px;
     }
+    .xl\:text-\[26px\]\/\[29\.9px\] {
+      font-size: 26px;
+      line-height: 29.9px;
+    }
     .xl\:text-\[28px\]\/\[32\.2px\] {
       font-size: 28px;
       line-height: 32.2px;
@@ -3099,9 +3228,17 @@
       font-size: 28px;
       line-height: 34px;
     }
+    .xl\:text-\[30px\]\/\[33px\] {
+      font-size: 30px;
+      line-height: 33px;
+    }
     .xl\:text-\[30px\]\/\[34\.5px\] {
       font-size: 30px;
       line-height: 34.5px;
+    }
+    .xl\:text-\[32px\]\/\[32px\] {
+      font-size: 32px;
+      line-height: 32px;
     }
     .xl\:text-\[38px\]\/\[38px\] {
       font-size: 38px;
@@ -3177,9 +3314,17 @@
       --tw-tracking: -0.52px;
       letter-spacing: -0.52px;
     }
+    .xl\:tracking-\[-0\.64px\] {
+      --tw-tracking: -0.64px;
+      letter-spacing: -0.64px;
+    }
     .xl\:tracking-\[-0\.75px\] {
       --tw-tracking: -0.75px;
       letter-spacing: -0.75px;
+    }
+    .xl\:tracking-\[-0\.525px\] {
+      --tw-tracking: -0.525px;
+      letter-spacing: -0.525px;
     }
     .xl\:text-accent {
       color: var(--color-accent);
@@ -3219,6 +3364,9 @@
     }
     .xl\:\[--btn-px\:24px\] {
       --btn-px: 24px;
+    }
+    .xl\:\[--btn-px\:30px\] {
+      --btn-px: 30px;
     }
     .xl\:only\:w-\[856px\]:only-child {
       width: 856px;

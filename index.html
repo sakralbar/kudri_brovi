@@ -2434,6 +2434,169 @@
 
 
     <!-- Блок 15. Сравнение HydraFacial / чистка / Dermadrop — 360:1169 / 360:2531 -->
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 15. «HydraFacial, чистка лица или Dermadrop: что выбрать» —
+         desktop 360:1169 / mobile 360:2531
+         Секция: мобайл — surface-dawn + два блика (--gradient-result, слои
+         совпадают с макетом), padding 64/64; десктоп — surface-shell + срез
+         общего фона (--gradient-comparison-desktop, тёплый блик справа сверху),
+         сверху 0 (ритм даёт нижний отступ блока 14), снизу 120.
+         Сравнение — список ссылок (не таблица): каждая строка целиком ведёт на
+         страницу услуги, hover — фон surface-soft, 300 ms.
+         Десктоп: шапка колонок 340 / 1fr / auto (только «Процедура» фиксирована;
+         отступ 36 — pl-9 у первой подписи и pr-9 у последней), подписи Manrope
+         600 15/20,49 muted; три строки r28: padding 28/36, название Jost 30/33
+         ls −0,6 + стрелка ↗, описание 17/26,35 ink-soft (переносы зафиксированы
+         `<br class="hidden xl:block">`, как в макете), цена Jost 32/32 ls −0,64
+         вправо — колонка auto, ширина по содержимому (108,5 / 216,5 / 144,9);
+         строка HydraFacial выделена фоном linen и обводкой line-accent
+         (#A4888D) с пилюлей «Эта процедура» (surface-soft, accent, 14/16,8).
+         Ниже панель 7fr/5fr (gap 24): белая карточка с тремя
+         пояснениями (18/29,7 bold) и карточка CTA (linen, line-peach):
+         «Не уверены, что выбрать?» Jost 26/29,9, абзац 17/26,35 и кнопка
+         278 × 60 .btn--secondary.
+         Мобайл: строки — карточки r24 (padding 20, gap 10): пилюля 27 px
+         (shadow-tint, белый текст), название 28/30,8 + круглая стрелка 36
+         (surface-soft), описание 16/26,4, цена Jost 26/37,57 за линией
+         surface-mist (padding-top 18); панель — две карточки стопкой (gap 16),
+         CTA: заголовок Jost 500 24/34,68, текст 16/26,4, кнопка 293 × 56.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="bg-surface-dawn bg-[image:var(--gradient-result)] py-16 xl:bg-surface-shell xl:bg-[image:var(--gradient-comparison-desktop)] xl:pb-section xl:pt-0" id="comparison" aria-labelledby="comparison-title">
+      <div class="container-page">
+        <h2 class="h2" id="comparison-title">
+          <span class="xl:hidden">HydraFacial, чистка лица<br>или Dermadrop: что<br>выбрать</span>
+          <span class="hidden xl:inline">HydraFacial, чистка лица или<br>Dermadrop: что выбрать</span>
+        </h2>
+
+        <!-- Шапка колонок — только с 1280 (на мобайле строки-карточки без шапки) -->
+        <div class="hidden xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:gap-10 xl:px-9 xl:pb-3.5 xl:pt-14">
+          <p class="text-[15px]/[20.49px] font-semibold text-muted">Процедура</p>
+          <p class="text-[15px]/[20.49px] font-semibold text-muted">Для чего</p>
+          <p class="text-right text-[15px]/[20.49px] font-semibold text-muted">Цена</p>
+        </div>
+
+        <ul class="mt-7 flex flex-col gap-3 xl:mt-0 xl:gap-3.5" aria-label="Сравнение процедур">
+          <!-- Строка 1 — HydraFacial, выделенная -->
+          <li>
+            <a class="block rounded-xl border border-line-accent bg-surface-linen px-5 py-5 transition-colors hover:bg-surface-soft xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:items-center xl:gap-10 xl:rounded-2xl xl:px-9 xl:py-7" href="#">
+              <div class="flex flex-col">
+                <span class="mb-2.5 w-fit rounded-pill bg-shadow-tint px-3 py-1 text-[14px]/[19.12px] font-semibold text-surface xl:hidden">Эта процедура</span>
+
+                <div class="flex items-center gap-2.5">
+                  <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">HydraFacial</h3>
+
+                  <span class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:hidden" aria-hidden="true">
+                    <svg class="size-[9px]" width="9" height="9" viewBox="0 0 10 10" fill="none">
+                      <path d="M1.6 8.4 8.4 1.6M3.1 1.6h5.3v5.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+
+                  <svg class="hidden shrink-0 text-accent xl:block" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                    <path d="M1.6 8.4 8.4 1.6M3.1 1.6h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <span class="mt-2.5 hidden w-fit rounded-pill bg-surface-soft px-3 py-[5px] text-[14px]/[16.8px] font-semibold text-accent xl:block">Эта процедура</span>
+              </div>
+
+              <p class="mt-2.5 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:text-[17px]/[26.35px]">
+                Очищение, обновление и увлажнение за один визит, без<br class="hidden xl:block"> восстановления
+              </p>
+
+              <p class="mt-2.5 border-t border-surface-mist pt-[18px] font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:mt-0 xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
+                7&nbsp;200&nbsp;₽
+              </p>
+            </a>
+          </li>
+
+          <!-- Строка 2 — Чистка лица -->
+          <li>
+            <a class="block rounded-xl border border-line bg-surface px-5 py-5 transition-colors hover:bg-surface-soft xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:items-center xl:gap-10 xl:rounded-2xl xl:px-9 xl:py-7" href="#">
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">Чистка лица</h3>
+
+                <span class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:hidden" aria-hidden="true">
+                  <svg class="size-[9px]" width="9" height="9" viewBox="0 0 10 10" fill="none">
+                    <path d="M1.6 8.4 8.4 1.6M3.1 1.6h5.3v5.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+
+                <svg class="hidden shrink-0 text-accent xl:block" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M1.6 8.4 8.4 1.6M3.1 1.6h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <p class="mt-2.5 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:text-[17px]/[26.35px]">
+                Комбинированная чистка для глубокого очищения пор при<br class="hidden xl:block"> сильных загрязнениях
+              </p>
+
+              <p class="mt-2.5 border-t border-surface-mist pt-[18px] font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:mt-0 xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
+                4&nbsp;000–5&nbsp;000&nbsp;₽
+              </p>
+            </a>
+          </li>
+
+          <!-- Строка 3 — Dermadrop -->
+          <li>
+            <a class="block rounded-xl border border-line bg-surface px-5 py-5 transition-colors hover:bg-surface-soft xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:items-center xl:gap-10 xl:rounded-2xl xl:px-9 xl:py-7" href="#">
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">Dermadrop</h3>
+
+                <span class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:hidden" aria-hidden="true">
+                  <svg class="size-[9px]" width="9" height="9" viewBox="0 0 10 10" fill="none">
+                    <path d="M1.6 8.4 8.4 1.6M3.1 1.6h5.3v5.3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+
+                <svg class="hidden shrink-0 text-accent xl:block" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M1.6 8.4 8.4 1.6M3.1 1.6h5.3v5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <p class="mt-2.5 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:text-[17px]/[26.35px]">
+                Доставка активных сывороток в кожу без инъекций — без игл и<br class="hidden xl:block"> длительного восстановления
+              </p>
+
+              <p class="mt-2.5 border-t border-surface-mist pt-[18px] font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:mt-0 xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
+                от 5&nbsp;000&nbsp;₽
+              </p>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Панель «Не уверены, что выбрать?»: на десктопе 7fr/5fr, на мобайле стопка -->
+        <div class="mt-4 grid gap-4 xl:mt-6 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:gap-6">
+          <!-- Пояснение по каждой процедуре -->
+          <div class="flex flex-col justify-center gap-[13.4px] rounded-xl border border-line bg-surface px-5 py-[22px] xl:gap-[12.8px] xl:rounded-2xl xl:px-9 xl:pb-8 xl:pt-[31px]">
+            <p class="text-[16px]/[26.4px] text-ink xl:text-[18px]/[29.7px]">
+              <strong class="font-bold">HydraFacial</strong> одновременно очищает, обновляет и увлажняет кожу — подходит, если нужен комплексный уход.
+            </p>
+            <p class="text-[16px]/[26.4px] text-ink xl:text-[18px]/[29.7px]">
+              <strong class="font-bold">Комбинированная чистка</strong> — классический вариант для глубокого очищения пор.
+            </p>
+            <p class="text-[16px]/[26.4px] text-ink xl:text-[18px]/[29.7px]">
+              <strong class="font-bold">Dermadrop</strong> без игл доставляет в кожу активные сыворотки, подобранные под задачу.
+            </p>
+          </div>
+
+          <!-- CTA: бесплатная консультация -->
+          <div class="flex flex-col rounded-xl border border-line-peach bg-surface-linen px-5 py-[22px] xl:rounded-2xl xl:pb-[33px] xl:pl-[37px] xl:pr-[37px] xl:pt-8">
+            <h3 class="font-display text-[24px]/[34.68px] font-medium tracking-[-0.6px] text-ink xl:text-[26px]/[29.9px] xl:font-normal xl:tracking-[-0.525px]">
+              Не уверены, что выбрать?
+            </h3>
+
+            <p class="mt-[7px] pb-[9px] text-[16px]/[26.4px] text-ink-soft xl:mt-3 xl:max-w-[346px] xl:pb-0 xl:text-[17px]/[26.35px]">
+              Если сомневаетесь, начните с бесплатной консультации врача-косметолога.
+            </p>
+
+            <a class="btn btn--secondary mt-[7px] w-full [--btn-px:24px] xl:mt-[51px] xl:w-[278px] xl:[--btn-h:60px] xl:[--btn-px:30px]" href="#">
+              Бесплатная консультация
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Блок 16. Вопросы и ответы — 360:1232 / 360:2584 -->
     <!-- Блок 17. Как записаться и где находится студия — 360:1329 / 360:2679 -->
   </main>

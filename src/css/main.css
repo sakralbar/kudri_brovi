@@ -50,6 +50,7 @@
   --color-line-strong:    #DDD3D2; /* обводка круглых соц-кнопок футера */
   --color-line-warm:      #D9B8AE; /* color/red/77 — обводка плашки дисклеймера */
   --color-line-peach:     #F0E0DA; /* color/orange/90 — обводка карточки «Лучше отложить» */
+  --color-line-accent:    #A4888D; /* color/red/63 — обводка выделенной строки сравнения */
   --color-yandex-line:    #E2B800; /* обводка иконки Яндекса в hero */
   --color-glow-sky:       #84C4DD; /* блик за фото первого экрана */
   --color-surface-nav:    rgb(255 255 255 / 0.62); /* фон page nav */
@@ -184,6 +185,14 @@
                                   radial-gradient(54.17% 96.45% at 6% 108.26%,
                                   color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                   transparent 72%);
+  /* фон секции «Сравнение процедур» (360:1169 / 360:2531) — десктоп: срез
+     общего слоя Background / Procedure + Background / FAQ (тёплый блик
+     справа сверху, центр 95 % / 12 %, 780 × 590); мобайл использует
+     --gradient-result — слои совпадают (700 × 500 ≫ 95 % / 95 % и
+     620 × 440 ≫ 8 % / 10 %) */
+  --gradient-comparison-desktop: radial-gradient(54.17% 60% at 95% 12%,
+                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                 transparent 72%);
 
   /* ── Шрифты ──────────────────────────────────────────────── */
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */

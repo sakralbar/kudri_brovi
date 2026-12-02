@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=1.0.0">
+  <link rel="stylesheet" href="dist/css/main.css">
 </head>
 <body>
   <a class="absolute left-3 top-3 z-[100] -translate-y-[200%] rounded-pill bg-ink px-5 py-3 text-small font-semibold text-surface transition-transform focus-visible:translate-y-0 focus-visible:outline-surface" href="#content">К содержанию</a>
@@ -1461,6 +1461,222 @@
 
 
     <!-- Блок 12. Цена HydraFacial (таблица) — 360:816 / 360:2179 -->
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 12. «Цена HydraFacial в Екатеринбурге» — desktop 360:816 / mobile 360:2179
+         Состояние «15 строк» (363:1036/363:1037) — та же таблица, повторяющая
+         три строки пять раз; сетка/таблица держит любое число строк: на десктопе
+         карточка удлиняется, CTA и «В цену входит» уезжают под неё, aside
+         остаётся липким (top 160). Блок — якорь #price для блока 4.
+         Десктоп: секция padding-block 120, шапка H2 48/51,8 + .lede 560 px,
+         сетка 762,67 / 381,33 с зазором 56. Настоящая <table> в белой карточке
+         r28 (padding 40/0/4): thead 15/20 muted (колонки 24 / 170 / 170),
+         строки с линией line и padding 30: название Manrope 600 20/27
+         (ссылки подчёркнуты), подпись 15/21,75 muted, часы 18 accent,
+         длительность 17/23,2 ink-soft, цена Jost 500 32/32 (accent у «Бесплатно»).
+         Ниже: «В цену входит:» + чипы 34 с иконками 18, CTA 259 × 60
+         и «Цены обновлены» с плашкой даты. Справа — стеклянный aside r28
+         (белый 88 % + blur 20): подарочный сертификат 331 × 422 с градиентом
+         (--gradient-gift-card), кольцами-паттерном (--gradient-gift-rings)
+         и белым логотипом (assets/gift-wordmark.svg), описание и кнопка 331 × 56.
+         Мобайл: секция padding 72/20/72, gap 12; шапка 30/33,6 + лид 17/28;
+         каждая строка таблицы — отдельная карточка r22 (padding 18/20),
+         название 18/24,6 bold со стрелкой ↗, длительность 16 с часами 16,
+         цена Jost 400 28/28; чипы 36/20 в стопку; CTA 335 × 56; сертификат —
+         карточка r28 (padding 32/16/16) в конце блока.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="py-18 xl:py-section" id="price" aria-labelledby="price-title">
+      <div class="container-page">
+        <div class="flex flex-col gap-3 xl:gap-5">
+          <h2 class="h2" id="price-title">Цена HydraFacial в&nbsp;Екатеринбурге</h2>
+          <p class="lede xl:max-w-[560px]">
+            Программу HydraFacial подбирает косметолог в зависимости от состояния кожи и вашего запроса.
+          </p>
+        </div>
+
+        <div class="mt-7 grid gap-3 xl:mt-14 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start xl:gap-6 min-[1440px]:grid-cols-[minmax(0,1fr)_381px] min-[1440px]:gap-14">
+          <div class="flex flex-col gap-3 xl:gap-6">
+            <!-- Таблица цен: на мобайле строки превращаются в карточки -->
+            <div class="xl:rounded-2xl xl:border xl:border-line xl:bg-surface xl:px-6 xl:pb-1 min-[1440px]:px-10">
+              <table class="block w-full xl:table xl:table-fixed xl:border-collapse">
+                <caption class="sr-only">Цены на HydraFacial в Екатеринбурге</caption>
+                <colgroup>
+                  <col>
+                  <col class="xl:w-[150px] min-[1440px]:w-[194px]">
+                  <col class="xl:w-[150px] min-[1440px]:w-[170px]">
+                </colgroup>
+
+                <thead class="hidden xl:table-header-group">
+                  <tr>
+                    <th class="pb-[18px] pt-[26px] text-left text-[15px]/[20.49px] font-normal text-muted xl:pr-6" scope="col">Услуга</th>
+                    <th class="pb-[18px] pt-[26px] text-left text-[15px]/[20.49px] font-normal text-muted xl:pr-6" scope="col">Длительность</th>
+                    <th class="pb-[18px] pt-[26px] text-right text-[15px]/[20.49px] font-normal text-muted" scope="col">Цена</th>
+                  </tr>
+                </thead>
+
+                <tbody class="flex flex-col gap-3 xl:table-row-group xl:gap-0">
+                  <!-- Строка 1 -->
+                  <tr class="grid grid-cols-[1fr_auto] rounded-[22px] border border-line bg-surface px-5 py-[18px] xl:table-row xl:rounded-none xl:border-x-0 xl:border-b-0 xl:border-t xl:border-line xl:bg-transparent xl:p-0">
+                    <th class="col-span-2 block text-left font-normal xl:table-cell xl:pr-6 xl:py-[30px] min-[1440px]:pr-10 xl:align-top" scope="row">
+                      <div class="flex flex-col gap-1.5 xl:gap-[7.375px]">
+                        <a class="flex items-start gap-[5px] text-[18px]/[24.588px] font-bold text-ink transition-colors hover:text-accent-deep xl:text-[20px]/[27px] xl:font-semibold xl:underline xl:underline-offset-[3px] xl:decoration-1" href="#">
+                          HydraFacial
+                          <svg class="mt-2 size-[9px] shrink-0 text-accent xl:hidden" width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                            <path d="M1.6 7.4 7.4 1.6M2.9 1.6h4.5v4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </a>
+                        <p class="text-[16px]/[24px] text-muted xl:text-[15px]/[21.75px]">Очищение, обновление и увлажнение за один визит</p>
+                      </div>
+                    </th>
+                    <td class="mt-3.5 border-t border-line pt-3.5 xl:mt-0 xl:table-cell xl:border-t-0 xl:py-[30px] xl:align-middle">
+                      <span class="flex items-center gap-1.5 text-[16px]/[21.856px] text-ink-soft xl:gap-2.5 xl:text-[17px]/[23.222px]">
+                        <svg class="size-4 shrink-0 text-accent xl:size-[18px]" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                          <circle cx="9" cy="9" r="6.75" stroke="currentColor" stroke-width="1.2"/>
+                          <path d="M9 5v4l3 1.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        60 минут
+                      </span>
+                    </td>
+                    <td class="mt-3.5 border-t border-line pt-3.5 text-right xl:mt-0 xl:table-cell xl:border-t-0 xl:py-[30px] xl:align-middle">
+                      <span class="price">7&nbsp;200&nbsp;₽</span>
+                    </td>
+                  </tr>
+
+                  <!-- Строка 2 -->
+                  <tr class="grid grid-cols-[1fr_auto] rounded-[22px] border border-line bg-surface px-5 py-[18px] xl:table-row xl:rounded-none xl:border-x-0 xl:border-b-0 xl:border-t xl:border-line xl:bg-transparent xl:p-0">
+                    <th class="col-span-2 block text-left font-normal xl:table-cell xl:pr-6 xl:py-[30px] min-[1440px]:pr-10 xl:align-top" scope="row">
+                      <div class="flex flex-col gap-1.5 xl:gap-[7.375px]">
+                        <a class="flex items-start gap-[5px] text-[18px]/[24.588px] font-bold text-ink transition-colors hover:text-accent-deep xl:text-[20px]/[27px] xl:font-semibold xl:underline xl:underline-offset-[3px] xl:decoration-1" href="#">
+                          Комплекс HydraFacial + Dermadrop
+                          <svg class="mt-2 size-[9px] shrink-0 text-accent xl:hidden" width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                            <path d="M1.6 7.4 7.4 1.6M2.9 1.6h4.5v4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </a>
+                        <p class="text-[16px]/[24px] text-muted xl:text-[15px]/[21.75px]">HydraFacial и доставка активных сывороток без игл</p>
+                      </div>
+                    </th>
+                    <td class="mt-3.5 border-t border-line pt-3.5 xl:mt-0 xl:table-cell xl:border-t-0 xl:py-[30px] xl:align-middle">
+                      <span class="flex items-center gap-1.5 text-[16px]/[21.856px] text-ink-soft xl:gap-2.5 xl:text-[17px]/[23.222px]">
+                        <svg class="size-4 shrink-0 text-accent xl:size-[18px]" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                          <circle cx="9" cy="9" r="6.75" stroke="currentColor" stroke-width="1.2"/>
+                          <path d="M9 5v4l3 1.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        75–80 минут
+                      </span>
+                    </td>
+                    <td class="mt-3.5 border-t border-line pt-3.5 text-right xl:mt-0 xl:table-cell xl:border-t-0 xl:py-[30px] xl:align-middle">
+                      <span class="price">10&nbsp;900&nbsp;₽</span>
+                    </td>
+                  </tr>
+
+                  <!-- Строка 3 -->
+                  <tr class="grid grid-cols-[1fr_auto] rounded-[22px] border border-line bg-surface px-5 py-[18px] xl:table-row xl:rounded-none xl:border-x-0 xl:border-b-0 xl:border-t xl:border-line xl:bg-transparent xl:p-0">
+                    <th class="col-span-2 block text-left font-normal xl:table-cell xl:pr-6 xl:py-[30px] min-[1440px]:pr-10 xl:align-top" scope="row">
+                      <div class="flex flex-col gap-1.5 xl:gap-[7.375px]">
+                        <span class="block text-[18px]/[24.588px] font-bold text-ink xl:text-[20px]/[27px] xl:font-semibold">Первичная консультация врача-косметолога</span>
+                        <p class="text-[16px]/[24px] text-muted text-wrap xl:text-[15px]/[21.75px]">
+                          Определит тип кожи и подберёт <span class="xl:hidden">программу</span><br class="hidden xl:block"><span class="hidden xl:inline">уход</span>
+                        </p>
+                      </div>
+                    </th>
+                    <td class="mt-3.5 border-t border-line pt-3.5 xl:mt-0 xl:table-cell xl:border-t-0 xl:py-[30px] xl:align-middle">
+                      <span class="flex items-center gap-1.5 text-[16px]/[21.856px] text-ink-soft xl:gap-2.5 xl:text-[17px]/[23.222px]">
+                        <svg class="size-4 shrink-0 text-accent xl:size-[18px]" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                          <circle cx="9" cy="9" r="6.75" stroke="currentColor" stroke-width="1.2"/>
+                          <path d="M9 5v4l3 1.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        15–30 минут
+                      </span>
+                    </td>
+                    <td class="mt-3.5 border-t border-line pt-3.5 text-right xl:mt-0 xl:table-cell xl:border-t-0 xl:py-[30px] xl:align-middle">
+                      <span class="price text-accent">Бесплатно</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- «В цену входит:» -->
+            <div class="flex flex-col gap-3.5">
+              <h3 class="pt-4 font-body text-[18px]/[24.3px] font-bold text-ink xl:p-0 xl:text-[16px]/[21.856px] xl:font-semibold">В цену входит:</h3>
+              <ul class="flex flex-col gap-3 pb-3 xl:flex-row xl:flex-wrap xl:gap-x-7 xl:gap-y-2 xl:pb-0">
+                <li class="flex items-center gap-3 text-[16px]/[21.856px] text-ink-strong xl:gap-2.5 xl:text-ink">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:size-[34px]" aria-hidden="true">
+                    <svg class="size-5 xl:size-[18px]" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M3.1 3.5h11.8v8.2H7.4l-3 2.3v-2.3H3.1V3.5Z" stroke="currentColor" stroke-width="1.275" stroke-linejoin="round"/>
+                      <path d="M6 6.4h5.4M6 8.5h3.4" stroke="currentColor" stroke-width="1.275" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span><span class="xl:hidden">Консультация косметолога</span><span class="hidden xl:inline">консультация косметолога</span></span>
+                </li>
+                <li class="flex items-center gap-3 text-[16px]/[21.856px] text-ink-strong xl:gap-2.5 xl:text-ink">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:size-[34px]" aria-hidden="true">
+                    <svg class="size-5 xl:size-[18px]" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="m2.7 4.3 1.3 1.3L6.4 3.2M2.7 8.5l1.3 1.3 2.4-2.4M2.7 12.7l1.3 1.3 2.4-2.4" stroke="currentColor" stroke-width="1.275" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M8.2 4.9h7M8.2 9.1h7M8.2 13.3h7" stroke="currentColor" stroke-width="1.275" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span><span class="xl:hidden">Уход и рекомендации</span><span class="hidden xl:inline">уход и рекомендации</span></span>
+                </li>
+                <li class="flex items-center gap-3 text-[16px]/[21.856px] text-ink-strong xl:gap-2.5 xl:text-ink">
+                  <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:size-[34px]" aria-hidden="true">
+                    <svg class="size-5 xl:size-[18px]" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M9 2.9c2.2 2.7 4.2 4.7 4.2 7.1a4.2 4.2 0 0 1-8.4 0C4.8 7.6 6.8 5.6 9 2.9Z" stroke="currentColor" stroke-width="1.275" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span><span class="xl:hidden">Процедура HydraFacial</span><span class="hidden xl:inline">процедура</span></span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CTA + дата обновления цен -->
+            <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-7 xl:pt-1">
+              <a class="btn btn--primary btn--cta w-full px-6 pr-1.5 xl:w-[259px] xl:pl-[30px] xl:pr-2 xl:[--btn-h:60px]" href="#">
+                Записаться онлайн
+                <span class="btn__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect x="2.5" y="4.4" width="13" height="11.1" rx="2.4" stroke="currentColor" stroke-width="1.35"/>
+                    <path d="M2.7 8h12.6M6 2.6v3M12 2.6v3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                    <path d="m6.6 11.9 1.8 1.8 3.1-3.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+              <p class="flex flex-wrap items-center justify-center gap-x-1 text-[16px]/[24px] text-muted xl:justify-start xl:text-[15px]/[22.5px]">
+                Цены обновлены&nbsp;
+                <span class="rounded-xs bg-surface-peach px-[7px] font-semibold text-accent-warm">1 ноября 2026</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Подарочный сертификат -->
+          <aside class="flex flex-col gap-4 rounded-2xl border border-line bg-surface/88 px-4 pb-4 pt-8 backdrop-blur-glass xl:sticky xl:top-40 xl:gap-[18px] xl:self-start xl:p-6" aria-labelledby="gift-title">
+            <div class="relative flex h-[199px] shrink-0 flex-col justify-between gap-[25px] overflow-hidden rounded-[18px] bg-[image:var(--gradient-gift-card)] px-[22px] py-[26px] xl:h-[422px] xl:py-[22px]">
+              <span class="pointer-events-none absolute -right-[38px] -top-[60px] size-[200px] rounded-pill bg-[image:var(--gradient-gift-rings)] xl:-right-[60px]" aria-hidden="true"></span>
+              <img class="relative h-[31px] w-auto self-start xl:h-[26px]" src="assets/gift-wordmark.svg" width="70" height="26" alt="" loading="lazy">
+              <div class="relative flex flex-col gap-1.5 xl:gap-0">
+                <h3 class="font-display text-[28px]/[30.8px] tracking-[-0.025em] text-surface xl:text-[24px]/[26.4px] xl:font-medium xl:tracking-[-0.6px]" id="gift-title">Подарочный сертификат</h3>
+                <p class="text-[16px]/[21.856px] text-surface/90 xl:text-[15px]/[20.49px]">на HydraFacial или любую сумму</p>
+              </div>
+            </div>
+
+            <p class="text-[16px]/[26.4px] text-ink-soft xl:text-[16px]/[27.2px]">
+              Сертификат можно подарить на конкретную процедуру или на сумму — получательница сама выберет программу.
+            </p>
+
+            <a class="btn w-full gap-3 border border-accent bg-surface text-accent-deep hover:bg-surface-soft [--btn-px:20px] xl:text-shadow-tint xl:[--btn-px:24px]" href="#">
+              <span class="hidden xl:inline-flex" aria-hidden="true">
+                <svg class="size-5" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M3.2 7.2h13.6v9.1H3.2z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
+                  <path d="M2.3 4.5h15.4v2.7H2.3zM10 4.5v11.8" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
+                  <path d="M10 4.5C8.8 2.4 6.7 2.1 5.9 3.1c-.8 1 .3 2.3 4.1 1.4Zm0 0c1.2-2.1 3.3-2.4 4.1-1.4.8 1-.3 2.3-4.1 1.4Z" stroke="currentColor" stroke-width="1.42" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              Подарить процедуру
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- Блок 13. Кто проводит процедуру — 360:931 / 360:2287 -->
     <!-- Блок 14. Отзывы о HydraFacial — 360:1038 / 360:2415 (скрываемый) -->
     <!-- Блок 15. Сравнение HydraFacial / чистка / Dermadrop — 360:1169 / 360:2531 -->

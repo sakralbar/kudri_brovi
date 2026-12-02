@@ -36,7 +36,7 @@ npm run serve          # только статический сервер (по�
 |---|---|
 | `src/css/main.css` | токены `@theme static` + `@layer base` + примитивы (`.container-page`, типографика, `.btn`, `.chip`, `.pill`) + CSS-хуки сложных эффектов на `data-*` |
 | `src/css/fonts.css` | `@font-face` для локальных woff2 |
-| `src/js/` | ванильные скрипты блоков (`site-header.js` — блок 1, `page-nav.js` — блок 4, `reveal.js` — «Показать ещё» в блоке 8) |
+| `src/js/` | ванильные скрипты блоков (`site-header.js` — блок 1, `page-nav.js` — блок 4, `reveal.js` — «Показать ещё» в блоке 8, `result-slider.js` — слайдеры блоков 11/13/14, `faq.js` — аккордеон блока 16) |
 | `src/html/pages/` | страницы-источники (`index.html`, `styleguide.html`) |
 | `src/html/blocks/` | блоки по одному, подключаются через `<!-- include: ../blocks/03-hero.html -->` |
 | `assets/` | статичные картинки вёрстки (`logo.svg` собран из векторных слоёв макета) |

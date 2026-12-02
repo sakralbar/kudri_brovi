@@ -63,6 +63,7 @@
     --color-surface-mist: #E8E0DF;
     --color-surface-fog: #F2EEEE;
     --color-dot-idle: #DCCDCF;
+    --color-avatar-line: #C9B3B8;
     --color-line: #EEE6E5;
     --color-yandex: #FC3F1D;
     --color-warn: #FFDB4D;
@@ -240,6 +241,47 @@
                                  color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
                                  transparent 72%);
     }
+    --gradient-avatar: linear-gradient(155deg, #F4E9E9 0%, #EEE6EC 50%, #E4EEF2 100%);
+    --gradient-faq: radial-gradient(117.33% 107.56% at 0% 54.6%,
+                  color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                  transparent 72%),
+                  radial-gradient(117.33% 22.23% at 0% 41.75%,
+                  color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                  transparent 72%),
+                  radial-gradient(117.33% 21.32% at 100% 27.38%,
+                  color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                  transparent 72%),
+                  radial-gradient(117.33% 21.31% at 0% 77.9%,
+                  color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                  transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-faq: radial-gradient(117.33% 107.56% at 0% 54.6%,
+                  color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                  transparent 72%),
+                  radial-gradient(117.33% 22.23% at 0% 41.75%,
+                  color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                  transparent 72%),
+                  radial-gradient(117.33% 21.32% at 100% 27.38%,
+                  color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                  transparent 72%),
+                  radial-gradient(117.33% 21.31% at 0% 77.9%,
+                  color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                  transparent 72%);
+    }
+    --gradient-faq-desktop: radial-gradient(54.17% 39.04% at 5% 56.91%,
+                          color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(54.17% 39.04% at 94% 119.85%,
+                          color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                          transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-faq-desktop: radial-gradient(54.17% 39.04% at 5% 56.91%,
+                          color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(54.17% 39.04% at 94% 119.85%,
+                          color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                          transparent 72%);
+    }
     --font-display: "Jost", system-ui, sans-serif;
     --font-body: "Manrope", system-ui, sans-serif;
     --text-h1: 72px;
@@ -285,6 +327,7 @@
     --shadow-hover: 0 18px 36px -18px rgb(60 40 44 / 0.45);
     --shadow-glass: 0 18px 36px -26px rgb(90 60 70 / 0.45), 0 0 0 1px rgb(125 95 101 / 0.14);
     --shadow-ring: inset 0 0 0 1px rgb(125 95 101 / 0.20);
+    --shadow-avatar: 0 10px 24px -12px rgb(125 95 101 / 0.45);
     --blur-glass: 20px;
     --blur-panel: 32px;
     --blur-sheet: 36px;
@@ -539,6 +582,18 @@
   .col-span-full {
     grid-column: 1 / -1;
   }
+  .col-start-1 {
+    grid-column-start: 1;
+  }
+  .col-start-2 {
+    grid-column-start: 2;
+  }
+  .row-span-1 {
+    grid-row: span 1 / span 1;
+  }
+  .row-start-1 {
+    grid-row-start: 1;
+  }
   .-mx-1\.5 {
     margin-inline: calc(var(--spacing) * -1.5);
   }
@@ -580,6 +635,9 @@
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
   }
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
@@ -716,6 +774,10 @@
     width: calc(var(--spacing) * 14);
     height: calc(var(--spacing) * 14);
   }
+  .size-16 {
+    width: calc(var(--spacing) * 16);
+    height: calc(var(--spacing) * 16);
+  }
   .size-\[9px\] {
     width: 9px;
     height: 9px;
@@ -833,6 +895,9 @@
   .min-h-15\.5 {
     min-height: calc(var(--spacing) * 15.5);
   }
+  .min-h-\[38px\] {
+    min-height: 38px;
+  }
   .min-h-\[50px\] {
     min-height: 50px;
   }
@@ -902,6 +967,9 @@
   .max-w-\[600px\] {
     max-width: 600px;
   }
+  .max-w-\[880px\] {
+    max-width: 880px;
+  }
   .max-w-\[calc\(var\(--container-page\)\+2\*var\(--spacing-gutter\)\)\] {
     max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
   }
@@ -967,6 +1035,9 @@
   }
   .grid-cols-\[1fr_auto\] {
     grid-template-columns: 1fr auto;
+  }
+  .grid-cols-\[64px_1fr\] {
+    grid-template-columns: 64px 1fr;
   }
   .grid-cols-\[105px_1fr\] {
     grid-template-columns: 105px 1fr;
@@ -1060,6 +1131,9 @@
   }
   .gap-x-3 {
     column-gap: calc(var(--spacing) * 3);
+  }
+  .gap-x-3\.5 {
+    column-gap: calc(var(--spacing) * 3.5);
   }
   .gap-x-4 {
     column-gap: calc(var(--spacing) * 4);
@@ -1187,6 +1261,9 @@
       border-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
     }
   }
+  .border-dot-idle {
+    border-color: var(--color-dot-idle);
+  }
   .border-ink {
     border-color: var(--color-ink);
   }
@@ -1298,11 +1375,17 @@
   .bg-warn {
     background-color: var(--color-warn);
   }
+  .bg-\[image\:var\(--gradient-avatar\)\] {
+    background-image: var(--gradient-avatar);
+  }
   .bg-\[image\:var\(--gradient-bar\)\] {
     background-image: var(--gradient-bar);
   }
   .bg-\[image\:var\(--gradient-consult\)\] {
     background-image: var(--gradient-consult);
+  }
+  .bg-\[image\:var\(--gradient-faq\)\] {
+    background-image: var(--gradient-faq);
   }
   .bg-\[image\:var\(--gradient-gift-card\)\] {
     background-image: var(--gradient-gift-card);
@@ -1369,6 +1452,9 @@
   }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
   }
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
@@ -1499,6 +1585,9 @@
   .pt-18 {
     padding-top: calc(var(--spacing) * 18);
   }
+  .pt-\[3px\] {
+    padding-top: 3px;
+  }
   .pt-\[5px\] {
     padding-top: 5px;
   }
@@ -1522,6 +1611,9 @@
   }
   .pt-\[37px\] {
     padding-top: 37px;
+  }
+  .pr-1 {
+    padding-right: var(--spacing);
   }
   .pr-1\.5 {
     padding-right: calc(var(--spacing) * 1.5);
@@ -1916,6 +2008,9 @@
       color: color-mix(in oklab, var(--color-accent) 55%, transparent);
     }
   }
+  .text-avatar-line {
+    color: var(--color-avatar-line);
+  }
   .text-chevron {
     color: var(--color-chevron);
   }
@@ -2074,6 +2169,18 @@
   :is(:where(.group)[data-open] .group-data-open\:opacity-100) {
     opacity: 100%;
   }
+  :is(:where(.group)[data-open="true"] .group-data-\[open\=true\]\:rotate-45) {
+    rotate: 45deg;
+  }
+  :is(:where(.group)[data-open="true"] .group-data-\[open\=true\]\:grid-rows-\[1fr\]) {
+    grid-template-rows: 1fr;
+  }
+  :is(:where(.group)[data-open="true"] .group-data-\[open\=true\]\:bg-shadow-tint) {
+    background-color: var(--color-shadow-tint);
+  }
+  :is(:where(.group)[data-open="true"] .group-data-\[open\=true\]\:text-surface) {
+    color: var(--color-surface);
+  }
   :is(:where(.group)[data-revealed="true"] .group-data-\[revealed\=true\]\:flex) {
     display: flex;
   }
@@ -2118,6 +2225,9 @@
       --tw-shadow: 0 18px 36px -18px var(--tw-shadow-color, rgb(60 40 44 / 0.45));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
+    :is(:where(.group)[data-open="true"] .group-data-\[open\=true\]\:hover\:text-ink):hover {
+      color: var(--color-ink);
+    }
   }
   .focus-visible\:translate-y-0:focus-visible {
     --tw-translate-y: 0px;
@@ -2157,6 +2267,12 @@
     .aria-\[current\=true\]\:hover\:bg-ink-strong[aria-current="true"]:hover {
       background-color: var(--color-ink-strong);
     }
+  }
+  .data-\[open\=true\]\:border-line-accent[data-open="true"] {
+    border-color: var(--color-line-accent);
+  }
+  .data-\[open\=true\]\:bg-surface-linen[data-open="true"] {
+    background-color: var(--color-surface-linen);
   }
   @media (width >= 768px) {
     .md\:mx-0 {
@@ -2262,6 +2378,9 @@
     .xl\:col-start-2 {
       grid-column-start: 2;
     }
+    .xl\:row-span-2 {
+      grid-row: span 2 / span 2;
+    }
     .xl\:row-span-3 {
       grid-row: span 3 / span 3;
     }
@@ -2312,6 +2431,9 @@
     }
     .xl\:mt-11 {
       margin-top: calc(var(--spacing) * 11);
+    }
+    .xl\:mt-12 {
+      margin-top: calc(var(--spacing) * 12);
     }
     .xl\:mt-14 {
       margin-top: calc(var(--spacing) * 14);
@@ -2395,9 +2517,21 @@
       width: calc(var(--spacing) * 7);
       height: calc(var(--spacing) * 7);
     }
+    .xl\:size-10 {
+      width: calc(var(--spacing) * 10);
+      height: calc(var(--spacing) * 10);
+    }
     .xl\:size-11 {
       width: calc(var(--spacing) * 11);
       height: calc(var(--spacing) * 11);
+    }
+    .xl\:size-24 {
+      width: calc(var(--spacing) * 24);
+      height: calc(var(--spacing) * 24);
+    }
+    .xl\:size-\[15px\] {
+      width: 15px;
+      height: 15px;
     }
     .xl\:size-\[18px\] {
       width: 18px;
@@ -2479,6 +2613,9 @@
     .xl\:w-\[280px\] {
       width: 280px;
     }
+    .xl\:w-\[300px\] {
+      width: 300px;
+    }
     .xl\:w-\[384px\] {
       width: 384px;
     }
@@ -2505,6 +2642,9 @@
     }
     .xl\:max-w-\[260px\] {
       max-width: 260px;
+    }
+    .xl\:max-w-\[324px\] {
+      max-width: 324px;
     }
     .xl\:max-w-\[346px\] {
       max-width: 346px;
@@ -2554,6 +2694,9 @@
     }
     .xl\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .xl\:grid-cols-\[96px_1fr\] {
+      grid-template-columns: 96px 1fr;
     }
     .xl\:grid-cols-\[120px_1fr\] {
       grid-template-columns: 120px 1fr;
@@ -2678,6 +2821,9 @@
     .xl\:gap-x-4 {
       column-gap: calc(var(--spacing) * 4);
     }
+    .xl\:gap-x-6 {
+      column-gap: calc(var(--spacing) * 6);
+    }
     .xl\:gap-x-7 {
       column-gap: calc(var(--spacing) * 7);
     }
@@ -2695,6 +2841,9 @@
     }
     .xl\:gap-y-5 {
       row-gap: calc(var(--spacing) * 5);
+    }
+    .xl\:gap-y-\[9px\] {
+      row-gap: 9px;
     }
     .xl\:gap-y-\[13px\] {
       row-gap: 13px;
@@ -2803,6 +2952,12 @@
     .xl\:border-line {
       border-color: var(--color-line);
     }
+    .xl\:border-line-peach {
+      border-color: var(--color-line-peach);
+    }
+    .xl\:border-surface {
+      border-color: var(--color-surface);
+    }
     .xl\:border-surface-mist {
       border-color: var(--color-surface-mist);
     }
@@ -2816,6 +2971,9 @@
     }
     .xl\:bg-surface {
       background-color: var(--color-surface);
+    }
+    .xl\:bg-surface-linen {
+      background-color: var(--color-surface-linen);
     }
     .xl\:bg-surface-shell {
       background-color: var(--color-surface-shell);
@@ -2837,6 +2995,9 @@
     .xl\:bg-\[image\:var\(--gradient-comparison-desktop\)\] {
       background-image: var(--gradient-comparison-desktop);
     }
+    .xl\:bg-\[image\:var\(--gradient-faq-desktop\)\] {
+      background-image: var(--gradient-faq-desktop);
+    }
     .xl\:bg-\[image\:var\(--gradient-price-desktop\)\] {
       background-image: var(--gradient-price-desktop);
     }
@@ -2848,6 +3009,9 @@
     }
     .xl\:bg-\[image\:var\(--gradient-specialists-desktop\)\] {
       background-image: var(--gradient-specialists-desktop);
+    }
+    .xl\:\[stroke-width\:2\.5\] {
+      stroke-width: 2.5;
     }
     .xl\:p-0 {
       padding: 0px;
@@ -3020,6 +3184,9 @@
     .xl\:pr-\[37px\] {
       padding-right: 37px;
     }
+    .xl\:pr-\[92px\] {
+      padding-right: 92px;
+    }
     .xl\:pr-gutter {
       padding-right: var(--spacing-gutter);
     }
@@ -3061,6 +3228,9 @@
     }
     .xl\:pb-section-bleed {
       padding-bottom: var(--spacing-section-bleed);
+    }
+    .xl\:pl-7 {
+      padding-left: calc(var(--spacing) * 7);
     }
     .xl\:pl-10 {
       padding-left: calc(var(--spacing) * 10);
@@ -3335,6 +3505,9 @@
     .xl\:text-ink-strong {
       color: var(--color-ink-strong);
     }
+    .xl\:text-line-accent {
+      color: var(--color-line-accent);
+    }
     .xl\:text-shadow-tint {
       color: var(--color-shadow-tint);
     }
@@ -3346,6 +3519,10 @@
     }
     .xl\:underline-offset-\[3px\] {
       text-underline-offset: 3px;
+    }
+    .xl\:shadow-avatar {
+      --tw-shadow: 0 10px 24px -12px var(--tw-shadow-color, rgb(125 95 101 / 0.45));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
     .xl\:ring-0 {
       --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
@@ -3417,6 +3594,10 @@
   .\[\&_svg\]\:size-5 svg {
     width: calc(var(--spacing) * 5);
     height: calc(var(--spacing) * 5);
+  }
+  .\[\&_svg\]\:size-\[18px\] svg {
+    width: 18px;
+    height: 18px;
   }
   .\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {
     display: none;

@@ -172,6 +172,15 @@
   - подпункты мобильного меню («Портфолио», «Отзывы», «Услуги») растянуты на всю ширину `<li>` — `flex w-full` у `.pill`, кликабельная зона совпадает с колонкой сетки;
   - иконка листика у «Безболезненно» в стат-панели hero (`03-hero.html`) — `viewBox="-1.1466 -1.1419895 22 22"`, штрих 1,375, `currentColor` = `--color-accent`;
   - иконка Telegram заменена везде (`03-hero`, `16-faq`, `17-map`, `18-footer`, `styleguide.html`) — `viewBox="-1.7917415 -3.041721 20 20"` сохраняет прежний слот 20 px (контур 16,42 × 13,92), цвет `currentColor`: чипы — `accent-deep`, футер — `ink`.
+- [x] **Иконки страницы — напрямую из макета (SVG из `.fig`)** — **02.12.2026**
+  - причина: рисованные «по геометрии» иконки расходились с макетом (матчер figlens давал сходство 0,80–0,96); экспорт из UI Figma тоже даёт другой результат
+  - как берём: `npx figlens export <node> out.svg` — рендер узла макета в SVG (штрихи уже развёрнуты в контуры, это та же геометрия, что рисует рендерер макета). Список узлов — `tools/icons.manifest.json` (**86 иконок**, у каждой `name`, `node`, `section`, `note`)
+  - утилита `tools/figma-icons.py`: одним прогоном `figlens export --frames` → нормализация (сдвиг координат в 0,0 вместо `translate(-6000 …)`, `fill`/`stroke` → `currentColor`, округление до 0,01, снятие лишнего `clipPath`) → `assets/icons/<name>.svg` (86 файлов) + спрайт `src/html/includes/icons-sprite.svg`
+  - в блоках: `<svg class="…"><use href="#i-…"/></svg>` вместо инлайн-геометрии — 184 иконки в 18 блоках (`tools/apply-icons.py`, карта `tools/icons.map.txt`), размер берётся из класса (`size-5`, `size-[22px]`) или из собственного размера иконки макета; цвет — `currentColor`
+  - спрайт инлайн в странице (`<!-- include: ../includes/icons-sprite.svg -->` сразу после `<body>`) — 149 КБ / ~40 КБ gzip: `<use href="#i-…">` работает и по `file://`, где внешний спрайт блокируется CORS (проверено)
+  - проверено: 1440 и 375 — hero, «Кому подходит», консультация, специалисты, отзывы, FAQ; иконки совпадают с `references/screen.png` попиксельно по геометрии (щит в hero — 22 px, человек в карточке специалиста — глиф 26 px внутри рамки 44, звезда отзыва — 10 px внутри 14, шеврон — 7 px внутри 20: в макете так же); высоты секций не изменились (hero 880, цена 1151, отзывы 787, FAQ 1690); `index.html` 397 КБ / 79 КБ gzip
+  - остались своими: бургер в шапке (`data-burger-line` — скрипт морфит линии в крестик) и стрелка ↗ 9 px у названий в таблице цен (в макете она 18 px — размер сознательно оставлен прежним, чтобы не ехала строка карточки)
+
 
 
 ### Что значит «блок готов» (Definition of Done)
@@ -641,7 +650,7 @@ kudri_brovi/
 ├── styleguide.html             # СОБИРАЕТСЯ: витрина компонентов (dev, noindex)
 ├── favicon.svg
 ├── fonts/                      # локальные woff2: Jost (3 сабсета), Manrope (4 сабсета)
-├── assets/                     # logo.svg, gift-wordmark.svg, hero-hydrafacial.jpg, hydrafacial-procedure.jpg, apparatus-hydrafacial.jpg, consultation-waiting.jpg, step-consultation.jpg, step-makeup-removal.jpg, step-cleansing.jpg
+├── assets/                     # icons/ (86 SVG из макета), logo.svg, gift-wordmark.svg, hero-hydrafacial.jpg, hydrafacial-procedure.jpg, apparatus-hydrafacial.jpg, consultation-waiting.jpg, step-consultation.jpg, step-makeup-removal.jpg, step-cleansing.jpg
 ├── src/
 │   ├── css/
 │   │   ├── fonts.css           # @font-face, font-display: swap, unicode-range
@@ -655,7 +664,7 @@ kudri_brovi/
 │   └── html/
 │       ├── pages/              # страницы-источники: index.html, styleguide.html
 │       ├── blocks/             # блоки по одному: 01-header.html, 02-breadcrumbs.html, 03-hero.html, 04-page-nav.html, 05-about.html, 06-apparatus.html, 07-includes.html, 08-suitable.html, 09-consultation.html, 10-process.html, 11-result.html, 12-price.html, 13-specialists.html, 14-reviews.html, 15-comparison.html, 16-faq.html, 17-map.html, 18-footer.html
-│       └── includes/           # мелкие вставки (пока пусто)
+│       └── includes/           # icons-sprite.svg — спрайт иконок из макета (инлайн в странице)
 ├── dist/
 │   ├── css/main.css            # сборка Tailwind CLI (коммитим: без неё страница не откроется)
 │   └── js/                     # копия src/js (коммитим по той же причине)
@@ -664,7 +673,11 @@ kudri_brovi/
 │   ├── build-js.mjs            # копирование src/js → dist/js (+ --watch)
 │   ├── serve.mjs               # локальный сервер (порт 4173)
 │   ├── dev.mjs                 # watch CSS + watch JS + watch HTML + сервер
-│   └── figlens-tokens.py       # выжимка токенов из бандла figlens
+│   ├── figlens-tokens.py       # выжимка токенов из бандла figlens
+│   ├── figma-icons.py          # иконки из .fig → assets/icons/*.svg + спрайт (нормализация)
+│   ├── icons.manifest.json     # список иконок: имя → узел макета (86)
+│   ├── icons.map.txt           # карта замен «файл:строка → иконка» для блоков
+│   └── apply-icons.py          # разовая замена инлайн-иконок на <use href="#i-…">
 ├── package.json
 └── макеты/                     # .fig + артефакты figlens (в .gitignore)
 ```

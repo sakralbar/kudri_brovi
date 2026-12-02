@@ -40,6 +40,8 @@ npm run serve          # только статический сервер (по�
 | `src/html/pages/` | страницы-источники (`index.html`, `styleguide.html`) |
 | `src/html/blocks/` | блоки по одному, подключаются через `<!-- include: ../blocks/03-hero.html -->` |
 | `assets/` | статичные картинки вёрстки (`logo.svg` собран из векторных слоёв макета) |
+| `assets/icons/` | 86 иконок страницы, выгруженных **из `.fig`** (`tools/figma-icons.py`): `currentColor`, `viewBox` без сдвига, без `width/height` |
+| `src/html/includes/icons-sprite.svg` | спрайт `<symbol id="i-…">` из тех же иконок; вставляется в страницу один раз (`<!-- include: … -->`), чтобы `<use href="#i-…">` работал и по `file://` |
 | `fonts/` | локальные вариативные шрифты Jost и Manrope (woff2, без Google Fonts CDN) |
 | `dist/css/main.css`, `dist/js/` | собранные CSS и JS — **коммитятся**, чтобы страница работала без сборки |
 | `index.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
@@ -48,6 +50,27 @@ npm run serve          # только статический сервер (по�
 
 `styleguide.html` — dev-витрина основания (типографика, кнопки, чипы, пилюли, карточки, палитра),
 в продакшн не идёт (`noindex`).
+
+## Иконки — только из макета
+
+Иконки не рисуются руками и не экспортируются через UI Figma: они выгружаются **из `.fig`**
+через figlens (это ровно та геометрия, что рисует рендерер макета).
+
+```bash
+python3 tools/figma-icons.py          # пересобрать assets/icons/*.svg + спрайт
+python3 tools/figma-icons.py --check  # проверить, что узлы манифеста на месте
+```
+
+- список иконок и их узлы — `tools/icons.manifest.json` (`{ name, node, section, note }`);
+- карта замен в блоках (`файл:строка имя`) — `tools/icons.map.txt`, применяется
+  утилитой `python3 tools/apply-icons.py` (разовая: подменяет содержимое `<svg>` на `<use>`,
+  сохраняя классы и `data-*`);
+- в разметке — `<svg class="size-5 text-accent" aria-hidden="true"><use href="#i-clock-18"/></svg>`,
+  цвет задаётся `currentColor` (классы Tailwind), размер — классом или `width/height`;
+- спрайт инлайн (149 КБ, ~40 КБ gzip) — поэтому страница работает и без сервера, и по `file://`.
+
+Бургер в шапке (`01-header.html`) остаётся собран руками: скрипт морфит его линии в крестик.
+
 
 ## Публикация на GitHub Pages
 

@@ -12,7 +12,9 @@
     "html:build": "node tools/build-html.mjs",
     "html:watch": "node tools/build-html.mjs --watch",
     "serve": "node tools/serve.mjs",
-    "dev": "node tools/dev.mjs"
+    "dev": "node tools/dev.mjs",
+    "icons": "python3 tools/figma-icons.py",
+    "icons:check": "python3 tools/figma-icons.py --check"
   },
   "devDependencies": {
     "@fontsource-variable/jost": "^5.3.0",

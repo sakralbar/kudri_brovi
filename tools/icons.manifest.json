@@ -1,0 +1,521 @@
+{
+  "comment": "Иконки страницы HydraFacial: имя → узел макета maket_kudri-brovi.fig. Пересобрать: python3 tools/figma-icons.py",
+  "icons": [
+    {
+      "name": "chevron-down",
+      "node": "360:68",
+      "section": "header",
+      "note": "шеврон дропдауна в шапке и аккордеона мобильного меню (16×16)"
+    },
+    {
+      "name": "chevron-right",
+      "node": "360:97",
+      "section": "breadcrumbs",
+      "note": "разделитель хлебных крошек и стрелка пункта мобильного меню (14×14)"
+    },
+    {
+      "name": "calendar",
+      "node": "360:89",
+      "section": "header",
+      "note": "иконка кнопки «Записаться онлайн» (18×18)"
+    },
+    {
+      "name": "phone-header",
+      "node": "360:1528",
+      "section": "header",
+      "note": "телефон в мобильной шапке (22×22)"
+    },
+    {
+      "name": "burger",
+      "node": "360:1531",
+      "section": "header",
+      "note": "бургер мобильного меню (32×32); в разметке НЕ используется — бургер собран руками, скрипт морфит линии в крестик"
+    },
+    {
+      "name": "clock-22",
+      "node": "360:1560",
+      "section": "hero",
+      "note": "часы в стат-панели hero на мобайле (22×22)"
+    },
+    {
+      "name": "leaf-22",
+      "node": "360:1566",
+      "section": "hero",
+      "note": "листик «Безболезненно» в стат-панели hero на мобайле (22×22)"
+    },
+    {
+      "name": "shield-check",
+      "node": "360:157",
+      "section": "hero",
+      "note": "щит с галочкой «Оригинальный аппарат» (22×22)"
+    },
+    {
+      "name": "yandex-pin-22",
+      "node": "360:169",
+      "section": "hero",
+      "note": "пин Яндекса в нижней строке hero (22×22)"
+    },
+    {
+      "name": "star-17",
+      "node": "360:177",
+      "section": "hero",
+      "note": "звезда рейтинга в hero (17×17)"
+    },
+    {
+      "name": "arrow-right-18",
+      "node": "360:3387",
+      "section": "hero",
+      "note": "стрелка ссылки-подарка (18×18)"
+    },
+    {
+      "name": "whatsapp-20",
+      "node": "360:145",
+      "section": "hero",
+      "note": "WhatsApp в чипе hero (20×20)"
+    },
+    {
+      "name": "telegram-20",
+      "node": "360:149",
+      "section": "hero",
+      "note": "Telegram в чипе hero (20×20)"
+    },
+    {
+      "name": "about-pores",
+      "node": "360:222",
+      "section": "about",
+      "note": "«Чистые поры» (30×30)"
+    },
+    {
+      "name": "about-glow",
+      "node": "360:234",
+      "section": "about",
+      "note": "«Гладкая кожа» (30×30)"
+    },
+    {
+      "name": "about-moisture",
+      "node": "360:243",
+      "section": "about",
+      "note": "«Увлажнение» (30×30)"
+    },
+    {
+      "name": "apparatus-tower",
+      "node": "360:285",
+      "section": "apparatus",
+      "note": "HydraFacial Tower (21×21)"
+    },
+    {
+      "name": "apparatus-since",
+      "node": "360:297",
+      "section": "apparatus",
+      "note": "«В студии с 2019 года» (21×21)"
+    },
+    {
+      "name": "apparatus-cost",
+      "node": "360:310",
+      "section": "apparatus",
+      "note": "«Стоимость аппарата» (21×21)"
+    },
+    {
+      "name": "apparatus-tip",
+      "node": "360:321",
+      "section": "apparatus",
+      "note": "«Одноразовые насадки» (21×21)"
+    },
+    {
+      "name": "suitable-dull",
+      "node": "360:380",
+      "section": "suitable",
+      "note": "«Кожа выглядит тусклой и уставшей» (26×26)"
+    },
+    {
+      "name": "suitable-pores",
+      "node": "360:386",
+      "section": "suitable",
+      "note": "«Расширенные поры и чёрные точки» (26×26)"
+    },
+    {
+      "name": "suitable-dehydrated",
+      "node": "360:395",
+      "section": "suitable",
+      "note": "«Кожа обезвожена и шелушится» (26×26)"
+    },
+    {
+      "name": "suitable-relief",
+      "node": "360:401",
+      "section": "suitable",
+      "note": "«Неровный рельеф и следы постакне» (26×26)"
+    },
+    {
+      "name": "suitable-sensitive",
+      "node": "360:408",
+      "section": "suitable",
+      "note": "«Чувствительной коже не подходят агрессивные чистки» (26×26)"
+    },
+    {
+      "name": "contra-pregnancy",
+      "node": "360:419",
+      "section": "suitable",
+      "note": "«Беременность и грудное вскармливание» (26×26)"
+    },
+    {
+      "name": "contra-inflammation",
+      "node": "360:424",
+      "section": "suitable",
+      "note": "«Активные воспаления или ранки на лице» (26×26)"
+    },
+    {
+      "name": "contra-herpes",
+      "node": "360:431",
+      "section": "suitable",
+      "note": "«Обострение герпеса» (26×26)"
+    },
+    {
+      "name": "contra-allergy",
+      "node": "360:437",
+      "section": "suitable",
+      "note": "«Аллергия на компоненты сывороток» (26×26)"
+    },
+    {
+      "name": "contra-injections",
+      "node": "360:443",
+      "section": "suitable",
+      "note": "«Инъекции или пилинги меньше 2 недель назад» (26×26)"
+    },
+    {
+      "name": "contra-fever",
+      "node": "360:448",
+      "section": "suitable",
+      "note": "«Повышенная температура, ОРВИ» (26×26)"
+    },
+    {
+      "name": "contra-skin-disease",
+      "node": "360:454",
+      "section": "suitable",
+      "note": "«Кожные заболевания в стадии обострения» (26×26)"
+    },
+    {
+      "name": "contra-sun",
+      "node": "360:463",
+      "section": "suitable",
+      "note": "«Свежий загар или солнечный ожог» (26×26)"
+    },
+    {
+      "name": "chevron-down-16",
+      "node": "360:1887",
+      "section": "suitable",
+      "note": "шеврон кнопки «Показать ещё 4» на мобайле (16×16)"
+    },
+    {
+      "name": "disclaimer",
+      "node": "360:472",
+      "section": "suitable",
+      "note": "иконка дисклеймера о противопоказаниях (28×28)"
+    },
+    {
+      "name": "chip-clock-20",
+      "node": "360:492",
+      "section": "consultation",
+      "note": "часы в чипе «15–30 минут» (20×20)"
+    },
+    {
+      "name": "chip-free-20",
+      "node": "360:497",
+      "section": "consultation",
+      "note": "иконка чипа «Бесплатно» (20×20)"
+    },
+    {
+      "name": "chip-day-20",
+      "node": "360:501",
+      "section": "consultation",
+      "note": "иконка чипа «В день процедуры или отдельно» (20×20)"
+    },
+    {
+      "name": "consult-skin",
+      "node": "360:512",
+      "section": "consultation",
+      "note": "«Осмотрит кожу и определит её тип и состояние» (26×26)"
+    },
+    {
+      "name": "consult-contra",
+      "node": "360:520",
+      "section": "consultation",
+      "note": "«Уточнит противопоказания» (26×26)"
+    },
+    {
+      "name": "consult-program",
+      "node": "360:527",
+      "section": "consultation",
+      "note": "«Подберёт уход HydraFacial под вашу задачу» (26×26)"
+    },
+    {
+      "name": "consult-answers",
+      "node": "360:533",
+      "section": "consultation",
+      "note": "«Ответит на вопросы о процедуре и уходе после» (26×26)"
+    },
+    {
+      "name": "prep-card",
+      "node": "360:634",
+      "section": "process",
+      "note": "иконка карточки «Как подготовиться» (26×26)"
+    },
+    {
+      "name": "prep-1",
+      "node": "360:642",
+      "section": "process",
+      "note": "«За 5–7 дней» (22×22)"
+    },
+    {
+      "name": "prep-2",
+      "node": "360:652",
+      "section": "process",
+      "note": "«За неделю» (22×22)"
+    },
+    {
+      "name": "prep-3",
+      "node": "360:663",
+      "section": "process",
+      "note": "«В день процедуры» (22×22)"
+    },
+    {
+      "name": "prep-4",
+      "node": "360:674",
+      "section": "process",
+      "note": "«Перед началом» (22×22)"
+    },
+    {
+      "name": "after-card",
+      "node": "360:686",
+      "section": "process",
+      "note": "иконка карточки «Что делать после» (26×26)"
+    },
+    {
+      "name": "after-1",
+      "node": "360:694",
+      "section": "process",
+      "note": "«В день процедуры» (22×22)"
+    },
+    {
+      "name": "after-2",
+      "node": "360:704",
+      "section": "process",
+      "note": "«48 часов» (22×22)"
+    },
+    {
+      "name": "after-3",
+      "node": "360:713",
+      "section": "process",
+      "note": "«На улице» (22×22)"
+    },
+    {
+      "name": "after-4",
+      "node": "360:723",
+      "section": "process",
+      "note": "«Через 6 часов» (22×22)"
+    },
+    {
+      "name": "arrow-prev-20",
+      "node": "360:783",
+      "section": "result",
+      "note": "стрелка «Предыдущие фото» (20×20)"
+    },
+    {
+      "name": "arrow-next-20",
+      "node": "360:786",
+      "section": "result",
+      "note": "стрелка «Следующие фото» (20×20)"
+    },
+    {
+      "name": "result-1",
+      "node": "360:791",
+      "section": "result",
+      "note": "«Заметно сразу» (24×24)"
+    },
+    {
+      "name": "result-2",
+      "node": "360:800",
+      "section": "result",
+      "note": "«Когда нужен курс» (24×24)"
+    },
+    {
+      "name": "result-3",
+      "node": "360:809",
+      "section": "result",
+      "note": "«Фото без ретуши» (24×24)"
+    },
+    {
+      "name": "clock-18",
+      "node": "360:838",
+      "section": "price",
+      "note": "часы в таблице цен (18×18)"
+    },
+    {
+      "name": "price-chip-1",
+      "node": "360:874",
+      "section": "price",
+      "note": "иконка чипа «Консультация косметолога» (18×18)"
+    },
+    {
+      "name": "price-chip-2",
+      "node": "360:880",
+      "section": "price",
+      "note": "иконка чипа «Уход и рекомендации» (18×18)"
+    },
+    {
+      "name": "price-chip-3",
+      "node": "360:887",
+      "section": "price",
+      "note": "иконка чипа «Процедура HydraFacial» (18×18)"
+    },
+    {
+      "name": "gift-arrow",
+      "node": "360:927",
+      "section": "price",
+      "note": "стрелка кнопки «Подарить процедуру» (20×20)"
+    },
+    {
+      "name": "person-44",
+      "node": "360:938",
+      "section": "specialists",
+      "note": "заглушка фото специалиста (44×44)"
+    },
+    {
+      "name": "camera-14",
+      "node": "360:942",
+      "section": "specialists",
+      "note": "камера в пилюле «Портрет в едином стиле» (14×14)"
+    },
+    {
+      "name": "diploma-20",
+      "node": "360:956",
+      "section": "specialists",
+      "note": "«Образование» (20×20)"
+    },
+    {
+      "name": "medal-20",
+      "node": "360:966",
+      "section": "specialists",
+      "note": "«Стаж» (20×20)"
+    },
+    {
+      "name": "yandex-pill-logo",
+      "node": "360:1044",
+      "section": "reviews",
+      "note": "логотип-пин в пилюле «Яндекс Карты» (18×18)"
+    },
+    {
+      "name": "star-18",
+      "node": "360:1054",
+      "section": "reviews",
+      "note": "звезда рейтинга в шапке отзывов (18×18)"
+    },
+    {
+      "name": "star-14",
+      "node": "360:1078",
+      "section": "reviews",
+      "note": "звезда в карточке отзыва (14×14)"
+    },
+    {
+      "name": "arrow-prev-reviews",
+      "node": "360:1164",
+      "section": "reviews",
+      "note": "стрелка «Предыдущие отзывы» (20×20)"
+    },
+    {
+      "name": "arrow-next-reviews",
+      "node": "360:1167",
+      "section": "reviews",
+      "note": "стрелка «Следующие отзывы» (20×20)"
+    },
+    {
+      "name": "arrow-up-right-20",
+      "node": "360:1186",
+      "section": "comparison",
+      "note": "стрелка строки сравнения (20×20)"
+    },
+    {
+      "name": "plus-26",
+      "node": "360:1249",
+      "section": "faq",
+      "note": "плюс вопроса аккордеона (26×26)"
+    },
+    {
+      "name": "person-40",
+      "node": "360:1308",
+      "section": "faq",
+      "note": "заглушка аватара в карточке «Не нашли ответ?» (40×40)"
+    },
+    {
+      "name": "whatsapp-18",
+      "node": "360:1321",
+      "section": "faq",
+      "note": "WhatsApp в чипе FAQ (18×18)"
+    },
+    {
+      "name": "telegram-18",
+      "node": "360:1325",
+      "section": "faq",
+      "note": "Telegram в чипе FAQ (18×18)"
+    },
+    {
+      "name": "map-pin-22",
+      "node": "360:1342",
+      "section": "map",
+      "note": "«Адрес» (22×22)"
+    },
+    {
+      "name": "map-clock-22",
+      "node": "360:1350",
+      "section": "map",
+      "note": "«Часы работы» (22×22)"
+    },
+    {
+      "name": "map-phone-22",
+      "node": "360:1358",
+      "section": "map",
+      "note": "«Телефон» (22×22)"
+    },
+    {
+      "name": "map-chat-22",
+      "node": "360:1369",
+      "section": "map",
+      "note": "«Мессенджеры» (22×22)"
+    },
+    {
+      "name": "whatsapp-20-map",
+      "node": "360:1375",
+      "section": "map",
+      "note": "WhatsApp в чипе блока карты (20×20)"
+    },
+    {
+      "name": "telegram-20-map",
+      "node": "360:1379",
+      "section": "map",
+      "note": "Telegram в чипе блока карты (20×20)"
+    },
+    {
+      "name": "camera-18",
+      "node": "360:1407",
+      "section": "map",
+      "note": "камера в пилюле «Фото входа» (18×18)"
+    },
+    {
+      "name": "telegram-20-footer",
+      "node": "360:1492",
+      "section": "footer",
+      "note": "Telegram в футере (20×20)"
+    },
+    {
+      "name": "whatsapp-20-footer",
+      "node": "360:1496",
+      "section": "footer",
+      "note": "WhatsApp в футере (20×20)"
+    },
+    {
+      "name": "yandex-pill-logo-16",
+      "node": "360:2424",
+      "section": "reviews",
+      "note": "логотип-пин в пилюле «Яндекс Карты» на мобайле (16×16)"
+    }
+  ]
+}

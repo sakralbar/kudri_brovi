@@ -669,10 +669,12 @@
       }
     }
 
-    /* вторичная кнопка «Бесплатная консультация» */
+    /* вторичная кнопка «Бесплатная консультация»: фон surface-soft +
+       внутренняя обводка 1 px — INNER_SHADOW макета (spread 1, #7D5F65 20 %) */
     &.btn--secondary {
       color: var(--color-accent-deep);
       background-color: var(--color-surface-soft);
+      box-shadow: var(--shadow-ring);
 
       &:hover {
         background-color: var(--color-surface-peach);

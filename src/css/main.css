@@ -123,28 +123,88 @@
   --gradient-gift-rings: repeating-radial-gradient(circle at 50% 50%,
                          transparent 0 17px,
                          rgb(255 255 255 / 0.25) 17px 18px);
-  /* фон секции «Цена» (360:816 / 360:2179) — срез общего слоя
-     Background / Procedure (360:50) и мобильных Background / Masters + Hero:
-     позиции/радиусы в процентах, чтобы градиент тянулся за высотой секции */
-  --gradient-price: linear-gradient(to bottom,
-                    transparent calc(100% - 160px),
-                    var(--color-surface-shell) 100%),
-                    radial-gradient(17.33% 24.57% at 100% 16.81%,
-                    color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
-                    transparent 72%),
-                    radial-gradient(117.33% 118.87% at 100% 16.46%,
-                    color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
-                    transparent 72%),
-                    radial-gradient(17.33% 24.57% at 0% 87.95%,
-                    color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
-                    transparent 72%);
-  --gradient-price-desktop: linear-gradient(to bottom,
-                            transparent calc(100% - 160px),
-                            var(--color-surface-shell) 100%),
-                            radial-gradient(54.17% 51.25% at 5% 25.23%,
+  /* фон блоков 5–8 (360:205…360:366 / 360:1648…360:1804) — срезы общего слоя
+     Background / Hero (360:48). Блики, пересекающие стыки секций, привязаны
+     в px к кромкам: фиолетовый — 265 px от верха блока 5; голубой — 123 px
+     ниже низа блока 5 и от верха блока 6; розовый — 241 px ниже низа блока 6
+     и от верха блока 7; персиковый — 53 px ниже низа блока 7 и от верха
+     блока 8. Мобайл (375) — те же слои Background / Hero + Indications. */
+  --gradient-about: radial-gradient(117.33% 667px at 0% calc(100% + 319px),
+                     color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                     transparent 72%);
+  --gradient-about-desktop: radial-gradient(54.17% 626px at 6% 265px,
                             color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                             transparent 72%),
-                            radial-gradient(54.17% 51.25% at 94% 91.4%,
+                            radial-gradient(62.5% 707px at 94% calc(100% + 123px),
+                            color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                            transparent 72%);
+  --gradient-apparatus: radial-gradient(117.33% 667px at 0% 319px,
+                        color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 2022px at 96% calc(100% + 606px),
+                        color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                        transparent 72%);
+  --gradient-apparatus-desktop: radial-gradient(62.5% 707px at 94% 123px,
+                                color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 626px at 4% calc(100% + 241px),
+                                color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                transparent 72%);
+  --gradient-includes: radial-gradient(117.33% 667px at 100% 731px,
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 2022px at 96% 606px,
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%);
+  --gradient-includes-desktop: radial-gradient(54.17% 626px at 4% 241px,
+                               color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 626px at 96% calc(100% + 53px),
+                               color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                               transparent 72%);
+  --gradient-suitable: radial-gradient(117.33% 667px at 0% 531px,
+                       color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 2022px at 96% -1347px,
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 2022px at 0% calc(100% + 950px),
+                       color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                       transparent 72%);
+  --gradient-suitable-desktop: radial-gradient(54.17% 626px at 96% 53px,
+                               color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                               transparent 72%);
+  /* фон секции «Как проходит процедура» (360:543 / 360:1956) — срез общего
+     слоя: десктоп — Background / Procedure (розовый блик справа сверху,
+     голубой слева снизу), мобайл — Background / Hero (фиолетовый слева
+     сверху). Блики привязаны к кромкам в px, чтобы не зависеть от высоты. */
+  --gradient-process: radial-gradient(117.33% 2022px at 0% -320px,
+                     color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                     transparent 72%);
+  --gradient-process-desktop: radial-gradient(54.17% 590px at 94% 393px,
+                              color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                              transparent 72%),
+                              radial-gradient(54.17% 590px at 6% calc(100% + 177px),
+                              color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                              transparent 72%);
+  /* фон секции «Цена» (360:816 / 360:2179) — срез общего слоя
+     Background / Procedure (360:50) и мобильных Background / Masters + Hero.
+     Блики, пересекающие стык с блоком 13, привязаны в px к кромке секции:
+     так шов остаётся бесшовным и при длинной таблице (состояние 15 строк).
+     Нижняя кромка НЕ затухает в surface-shell — в макете затухания нет. */
+  --gradient-price: radial-gradient(117.33% 418px at 100% 286px,
+                    color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                    transparent 72%),
+                    radial-gradient(117.33% 2022px at 100% 280px,
+                    color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                    transparent 72%),
+                    radial-gradient(117.33% 418px at 0% calc(100% - 186px),
+                    color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                    transparent 72%);
+  --gradient-price-desktop: radial-gradient(54.17% 590px at 5% 291px,
+                            color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                            transparent 72%),
+                            radial-gradient(54.17% 590px at 94% calc(100% - 99px),
                             color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                             transparent 72%);
   /* карточка отзыва (360:1069): белый 60 % → linen, вертикально,
@@ -154,56 +214,59 @@
                           var(--color-surface-linen) 100%);
   /* фон секции «Отзывы» (360:1038 / 360:2415) — срез того же общего слоя
      Background / Procedure (мобайл — Background / Masters): блики
-     зафиксированы в px и пересчитаны в проценты высоты секции.
-     Десктоп: голубой (центр 6 % / 6,41 %, 780 × 590) и тёплый
-     (95 % / 115,09 %); мобайл: голубой (100 % / −9,81 %, 440 × 418)
-     и фиолетовый (0 % / 123,25 %) */
+     зафиксированы в px по вертикали и пересчитаны в проценты по ширине.
+     Десктоп: голубой (6 %, центр 51 px от верха) и тёплый
+     (95 %, центр 119 px ниже низа), 780 × 590 px; мобайл: голубой
+     (100 % / −9,81 %, 440 × 418) и фиолетовый (0 % / 123,25 %) */
   --gradient-reviews: radial-gradient(117.33% 50.57% at 100% -9.81%,
                        color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                        transparent 72%),
                        radial-gradient(117.33% 50.57% at 0% 123.25%,
                        color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                        transparent 72%);
-  --gradient-reviews-desktop: radial-gradient(54.17% 74.86% at 6% 6.41%,
+  --gradient-reviews-desktop: radial-gradient(54.17% 590px at 6% 51px,
                                color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                transparent 72%),
-                               radial-gradient(54.17% 74.86% at 95% 115.09%,
+                               radial-gradient(54.17% 590px at 95% calc(100% + 119px),
                                color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
                                transparent 72%);
   /* фон секции «Кто проводит процедуру» (360:1038 / 360:2287) — срез общего
      слоя Background / Procedure (десктоп) и собственный слой со стеклом
-     (мобайл, база surface-dawn). Радиусы в процентах — в макете они
-     масштабируются вместе с высотой секции (700 × 0,49 от высоты) */
+     (мобайл, база surface-dawn). На десктопе блики привязаны в px:
+     розовый — к верхней кромке (центр на 99 px выше стыка с блоком 12),
+     голубой — к нижней (центр на 51 px ниже стыка с блоком 14); так шов
+     не зависит от числа карточек специалистов. */
   --gradient-specialists: radial-gradient(186.67% 48.96% at 95% 95%,
                           color-mix(in srgb, var(--color-glow-azure-soft) 60%, transparent) 0%,
                           transparent 70%),
                           radial-gradient(165.33% 43.08% at 8% 10%,
                           color-mix(in srgb, var(--color-surface) 85%, transparent) 0%,
                           transparent 70%);
-  --gradient-specialists-desktop: radial-gradient(54.17% 96.45% at 94% -16.19%,
+  --gradient-specialists-desktop: radial-gradient(54.17% 590px at 94% -99px,
                                   color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                                   transparent 72%),
-                                  radial-gradient(54.17% 96.45% at 6% 108.26%,
+                                  radial-gradient(54.17% 590px at 6% calc(100% + 51px),
                                   color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                   transparent 72%);
   /* фон секции «Сравнение процедур» (360:1169 / 360:2531) — десктоп: срез
      общего слоя Background / Procedure + Background / FAQ (тёплый блик
-     справа сверху, центр 95 % / 12 %, 780 × 590); мобайл использует
-     --gradient-result — слои совпадают (700 × 500 ≫ 95 % / 95 % и
-     620 × 440 ≫ 8 % / 10 %) */
-  --gradient-comparison-desktop: radial-gradient(54.17% 60% at 95% 12%,
+     справа сверху: центр 95 %, 119 px от верха, 780 × 590 px); мобайл
+     использует --gradient-result — слои совпадают (700 × 500 ≫ 95 % / 95 %
+     и 620 × 440 ≫ 8 % / 10 %) */
+  --gradient-comparison-desktop: radial-gradient(54.17% 590px at 95% 119px,
                                  color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
                                  transparent 72%);
   /* аватар в карточке «Не нашли ответ?» (360:1307 / 360:2658): 155°,
      палитра та же, что у плейсхолдеров фото (scan / photo) */
   --gradient-avatar: linear-gradient(155deg, #F4E9E9 0%, #EEE6EC 50%, #E4EEF2 100%);
   /* фон секции FAQ (360:1232 / 360:2584) — срез слоя Background / FAQ
-     (десктоп, 1440 × 3257): фиолетовый блик слева (центр 5 % / 56,91 %,
-     780 × 660) и розовый справа снизу (94 % / 119,85 %), оба до 72 %.
-     Мобайл складывает четыре блика слоёв Background / Hero + Masters + Map:
-     розовый слева (0 % / 54,6 %, 440 × 2021), персиковый слева
-     (0 % / 41,75 %, 440 × 418), розовый справа (100 % / 27,38 %, 440 × 401)
-     и персиковый слева снизу (0 % / 77,9 %, 440 × 400) */
+     (десктоп, 1440 × 3257): фиолетовый блик слева (5 %, центр 962 px
+     от верха) и розовый справа снизу (94 %, центр 2026 px от верха),
+     оба 780 × 660 px, до 72 %. Мобайл складывает четыре блика слоёв
+     Background / Hero + Masters + Map: розовый слева (0 % / 54,6 %,
+     440 × 2021), персиковый слева (0 % / 41,75 %, 440 × 418), розовый
+     справа (100 % / 27,38 %, 440 × 401) и персиковый слева снизу
+     (0 % / 77,9 %, 440 × 400) */
   --gradient-faq: radial-gradient(117.33% 107.56% at 0% 54.6%,
                   color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                   transparent 72%),
@@ -216,10 +279,10 @@
                   radial-gradient(117.33% 21.31% at 0% 77.9%,
                   color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
                   transparent 72%);
-  --gradient-faq-desktop: radial-gradient(54.17% 39.04% at 5% 56.91%,
+  --gradient-faq-desktop: radial-gradient(54.17% 660px at 5% 962px,
                           color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                           transparent 72%),
-                          radial-gradient(54.17% 39.04% at 94% 119.85%,
+                          radial-gradient(54.17% 660px at 94% 2026px,
                           color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                           transparent 72%);
 

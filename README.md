@@ -26,8 +26,28 @@ npm run dev            # watch CSS + watch HTML + сервер → http://localh
 npm run build          # один раз: dist/css/main.css + dist/js/* + index.html + styleguide.html
 npm run css:build      # только CSS
 npm run js:build       # только JS (копирование src/js → dist/js)
-npm run html:build     # только HTML (src/html/pages → корень)
+npm run html:build     # только HTML (src/html/pages → корень) + версии ?v=<hash>
+npm run cache:bust     # только проставить ?v=<hash> к CSS/JS в собранных HTML
 npm run serve          # только статический сервер (порт 4173)
+```
+
+## Кеш браузера
+
+После записи страниц `tools/build-html.mjs` вызывает `tools/cache-bust.mjs`: ссылки на
+`dist/css/main.css` и `dist/js/*.js` получают `?v=<10 символов sha256>` от содержимого файла.
+
+- пересборка без изменений оставляет версии прежними — лишнего сброса кеша нет;
+- изменился CSS или скрипт — меняется версия, и браузер загружает новую копию;
+- скрипт идемпотентен: существующий `?v=…` заменяется, а не дописывается повторно;
+- шрифты и картинки не версионируются: их URL зашиты в CSS/HTML и меняются редко;
+- `npm run dev` отдаёт файлы с `Cache-Control: no-store`, поэтому версии важны только
+  для продакшена (GitHub Pages).
+
+В собранном HTML это выглядит так:
+
+```html
+<link rel="stylesheet" href="dist/css/main.css?v=71678a862d">
+<script src="dist/js/faq.js?v=6ddd5d011b" defer></script>
 ```
 
 ## Структура
@@ -45,7 +65,7 @@ npm run serve          # только статический сервер (по�
 | `fonts/` | локальные вариативные шрифты Jost и Manrope (woff2, без Google Fonts CDN) |
 | `dist/css/main.css`, `dist/js/` | собранные CSS и JS — **коммитятся**, чтобы страница работала без сборки |
 | `index.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
-| `tools/` | сборка HTML/JS, dev-сервер, выжимка токенов из макета |
+| `tools/` | сборка HTML/JS, кеш-бастинг (`cache-bust.mjs`), dev-сервер, выжимка токенов из макета |
 | `макеты/` | `.fig` и артефакты figlens (артефакты в `.gitignore`) |
 
 `styleguide.html` — dev-витрина основания (типографика, кнопки, чипы, пилюли, карточки, палитра),

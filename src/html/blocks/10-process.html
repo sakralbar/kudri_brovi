@@ -1,6 +1,8 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      Блок 10. «Как проходит процедура» — desktop 360:543 / mobile 360:1956
-     Секция 1440 × 2024,8: padding-block 120 (мобайл 72), фон страницы.
+     Секция 1440 × 2024,8: padding-block 120 (мобайл 72), фон — срез общего слоя
+     Background / Procedure (десктоп) и Background / Hero (мобайл):
+     --gradient-process / --gradient-process-desktop.
      Шапка: H2 48/51,8 (727 px) слева + p.lede 18/30 (473 px) справа,
      на мобайле в стопку (зазор 13).
      Шесть этапов: mobile — одна колонка, фото 335 × 260 (r24), круг-номер 44
@@ -20,7 +22,7 @@
      подпись Manrope 15/19,5 accent, текст 18/26,1 ink.
      Фото — плейсхолдеры из ассетов макета (в макете кадры повторяются).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="pt-18 pb-18 xl:py-section" id="how-it-goes" aria-labelledby="process-title">
+<section class="bg-surface-shell bg-[image:var(--gradient-process)] pt-18 pb-18 xl:bg-[image:var(--gradient-process-desktop)] xl:py-section" id="how-it-goes" aria-labelledby="process-title">
   <div class="container-page">
     <!-- Шапка: H2 + p.lede -->
     <div class="flex flex-col gap-[13px] xl:flex-row xl:items-center xl:justify-between xl:gap-10">

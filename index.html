@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css">
+  <link rel="stylesheet" href="dist/css/main.css?v=16853f158c">
 </head>
 <body>
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
@@ -748,8 +748,10 @@
          Список — 3 пункта с иконками, разделители 1 px surface-mist.
          Фото — плейсхолдер: в макете на его месте «Заглушка / Фото процедуры»
          (360:210), поэтому взят кадр процедуры того же кадра-соотношения.
+         Фон — срез общего слоя Background / Hero: фиолетовый блик слева сверху
+         и голубой снизу слева (--gradient-about / --gradient-about-desktop).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="py-18 xl:py-section" aria-labelledby="about-title">
+    <section class="bg-surface-shell bg-[image:var(--gradient-about)] py-18 xl:bg-[image:var(--gradient-about-desktop)] xl:py-section" aria-labelledby="about-title">
       <div class="container-page">
         <h2 class="h2 h2--lead" id="about-title">Что за процедура HydraFacial</h2>
 
@@ -814,8 +816,10 @@
          Мобайл: одна колонка в порядке макета — H2, фото, «Паспорт», таблица,
          список (зазор 25), карточка скана.
          Модель/стоимость/серийный № — заглушки макета (уточнит студия).
+         Фон — срез Background / Hero: голубой сверху справа, розовый снизу
+         слева (--gradient-apparatus / --gradient-apparatus-desktop).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="pb-18 xl:pb-section" aria-labelledby="apparatus-title">
+    <section class="bg-surface-shell bg-[image:var(--gradient-apparatus)] pb-18 xl:bg-[image:var(--gradient-apparatus-desktop)] xl:pb-section" aria-labelledby="apparatus-title">
       <div class="container-page">
         <div class="flex flex-col gap-3 xl:grid xl:grid-cols-[463px_649px] xl:items-start xl:justify-between xl:gap-x-0 xl:gap-y-2.5">
           <h2 class="h2 xl:col-start-2 xl:row-start-1 xl:text-[44px]/[47.5px]" id="apparatus-title">Оригинальный аппарат HydraFacial</h2>
@@ -932,8 +936,10 @@
          на бесплатную консультацию (градиент --gradient-bar, r28, shadow-float).
          Блик карточки — абсолютный круг radial-gradient 260 × 260 (62:397),
          на мобайле он уходит за правый край и скрыт (как в макете).
+         Фон — срез Background / Hero: розовый сверху слева, персиковый снизу
+         справа (--gradient-includes / --gradient-includes-desktop).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="pb-18 xl:pb-section" id="what-included" aria-labelledby="what-included-title">
+    <section class="bg-surface-shell bg-[image:var(--gradient-includes)] pb-18 xl:bg-[image:var(--gradient-includes-desktop)] xl:pb-section" id="what-included" aria-labelledby="what-included-title">
       <div class="container-page">
         <div class="flex flex-col gap-3 xl:gap-4">
           <h2 class="h2" id="what-included-title">Что входит в процедуру HydraFacial</h2>
@@ -1014,8 +1020,10 @@
          (на десктопе все 8 пунктов видны сразу, кнопки нет; поведение —
          src/js/reveal.js, без JS контент остаётся в DOM). Ниже — плашка
          дисклеймера с иконкой и ссылкой «Уточнить на консультации».
+         Фон — срез Background / Hero: персиковый блик сверху справа
+         (--gradient-suitable / --gradient-suitable-desktop).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="pt-18 pb-18 xl:pt-0 xl:pb-section" aria-labelledby="suitable-title">
+    <section class="bg-surface-shell bg-[image:var(--gradient-suitable)] pt-18 pb-18 xl:bg-[image:var(--gradient-suitable-desktop)] xl:pt-0 xl:pb-section" aria-labelledby="suitable-title">
       <div class="container-page">
         <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between xl:gap-16">
           <h2 class="h2 xl:max-w-[663px]" id="suitable-title">Кому подходит процедура<br>и противопоказания</h2>
@@ -1242,7 +1250,9 @@
     <!-- Блок 10. Как проходит процедура — 360:543 / 360:1956 -->
     <!-- ═══════════════════════════════════════════════════════════════════════
          Блок 10. «Как проходит процедура» — desktop 360:543 / mobile 360:1956
-         Секция 1440 × 2024,8: padding-block 120 (мобайл 72), фон страницы.
+         Секция 1440 × 2024,8: padding-block 120 (мобайл 72), фон — срез общего слоя
+         Background / Procedure (десктоп) и Background / Hero (мобайл):
+         --gradient-process / --gradient-process-desktop.
          Шапка: H2 48/51,8 (727 px) слева + p.lede 18/30 (473 px) справа,
          на мобайле в стопку (зазор 13).
          Шесть этапов: mobile — одна колонка, фото 335 × 260 (r24), круг-номер 44
@@ -1262,7 +1272,7 @@
          подпись Manrope 15/19,5 accent, текст 18/26,1 ink.
          Фото — плейсхолдеры из ассетов макета (в макете кадры повторяются).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="pt-18 pb-18 xl:py-section" id="how-it-goes" aria-labelledby="process-title">
+    <section class="bg-surface-shell bg-[image:var(--gradient-process)] pt-18 pb-18 xl:bg-[image:var(--gradient-process-desktop)] xl:py-section" id="how-it-goes" aria-labelledby="process-title">
       <div class="container-page">
         <!-- Шапка: H2 + p.lede -->
         <div class="flex flex-col gap-[13px] xl:flex-row xl:items-center xl:justify-between xl:gap-10">
@@ -3192,10 +3202,10 @@
 
 
 
-  <script src="dist/js/site-header.js" defer></script>
-  <script src="dist/js/page-nav.js" defer></script>
-  <script src="dist/js/reveal.js" defer></script>
-  <script src="dist/js/result-slider.js" defer></script>
-  <script src="dist/js/faq.js" defer></script>
+  <script src="dist/js/site-header.js?v=04351147d4" defer></script>
+  <script src="dist/js/page-nav.js?v=6b830c0777" defer></script>
+  <script src="dist/js/reveal.js?v=5d1a2fa160" defer></script>
+  <script src="dist/js/result-slider.js?v=b7a3e2d391" defer></script>
+  <script src="dist/js/faq.js?v=6ddd5d011b" defer></script>
 </body>
 </html>

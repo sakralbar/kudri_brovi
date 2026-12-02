@@ -10,6 +10,10 @@
  * Работает рекурсивно, отступ у вставки сохраняется, циклы ловятся.
  * Зависимостей нет.
  *
+ * После записи страниц проставляет к CSS и JS версии из содержимого
+ * (tools/cache-bust.mjs) — ссылки получают ?v=<hash>, и браузер не берёт
+ * старый файл из кеша.
+ *
  *   node tools/build-html.mjs          # собрать один раз
  *   node tools/build-html.mjs --watch  # пересобирать при изменениях
  */
@@ -18,6 +22,8 @@ import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { existsSync, watch } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { bustCache } from './cache-bust.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(root, 'src', 'html');
@@ -73,6 +79,8 @@ async function build() {
     await writeFile(dest, html, 'utf8');
     console.log(`✓ ${name}`);
   }
+
+  await bustCache();
 }
 
 let timer = null;

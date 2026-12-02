@@ -136,7 +136,12 @@
           </div>
         </div>
 
-        <!-- Карта — iframe заказчика (Яндекс-конструктор); поверх — фото входа -->
+        <!-- Карта — iframe заказчика (Яндекс-конструктор); поверх — фото входа.
+             Нижняя серая полоса внутри карты — рекламный слот виджета (banner-view).
+             Штатно отключается только ключом JavaScript API с тарифом «Базовый
+             (без рекламы)»: в src добавляется параметр &jsApiKey=… (регистр важен,
+             для виджета не apikey). Подробности:
+             https://yandex.ru/maps-api/docs/constructor/concept/ads.html -->
         <figure class="relative h-[380px] min-w-0 overflow-hidden rounded-2xl bg-surface-fog xl:h-auto xl:border xl:border-line">
           <iframe class="absolute inset-0 size-full border-0"
                   src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae673f4826dd51dc516c5ddffaf4807dca4226cf78eef825db64a03af8dfb4a75&amp;source=constructor"

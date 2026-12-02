@@ -510,6 +510,9 @@
   .sticky {
     position: sticky;
   }
+  .inset-0 {
+    inset: 0px;
+  }
   .inset-x-0 {
     inset-inline: 0px;
   }
@@ -545,6 +548,9 @@
   }
   .-right-\[38px\] {
     right: calc(38px * -1);
+  }
+  .bottom-3 {
+    bottom: calc(var(--spacing) * 3);
   }
   .bottom-3\.5 {
     bottom: calc(var(--spacing) * 3.5);
@@ -814,6 +820,10 @@
     width: 260px;
     height: 260px;
   }
+  .size-full {
+    width: 100%;
+    height: 100%;
+  }
   .h-2 {
     height: calc(var(--spacing) * 2);
   }
@@ -844,6 +854,9 @@
   .h-\[90px\] {
     height: 90px;
   }
+  .h-\[140px\] {
+    height: 140px;
+  }
   .h-\[199px\] {
     height: 199px;
   }
@@ -858,6 +871,9 @@
   }
   .h-\[320px\] {
     height: 320px;
+  }
+  .h-\[380px\] {
+    height: 380px;
   }
   .h-\[440px\] {
     height: 440px;
@@ -925,6 +941,9 @@
   .w-\[296px\] {
     width: 296px;
   }
+  .w-\[311px\] {
+    width: 311px;
+  }
   .w-\[312px\] {
     width: 312px;
   }
@@ -967,8 +986,14 @@
   .max-w-\[600px\] {
     max-width: 600px;
   }
+  .max-w-\[640px\] {
+    max-width: 640px;
+  }
   .max-w-\[880px\] {
     max-width: 880px;
+  }
+  .max-w-\[calc\(100\%-24px\)\] {
+    max-width: calc(100% - 24px);
   }
   .max-w-\[calc\(var\(--container-page\)\+2\*var\(--spacing-gutter\)\)\] {
     max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
@@ -1096,6 +1121,9 @@
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
@@ -1119,6 +1147,9 @@
   }
   .gap-\[13px\] {
     gap: 13px;
+  }
+  .gap-\[15px\] {
+    gap: 15px;
   }
   .gap-\[18px\] {
     gap: 18px;
@@ -1218,6 +1249,14 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
+  .border-0 {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+  }
+  .border-\[3px\] {
+    border-style: var(--tw-border-style);
+    border-width: 3px;
+  }
   .border-y {
     border-block-style: var(--tw-border-style);
     border-block-width: 1px;
@@ -1285,6 +1324,9 @@
   .border-line-warm {
     border-color: var(--color-line-warm);
   }
+  .border-surface {
+    border-color: var(--color-surface);
+  }
   .border-surface-mist {
     border-color: var(--color-surface-mist);
   }
@@ -1314,6 +1356,9 @@
   }
   .bg-surface-dawn {
     background-color: var(--color-surface-dawn);
+  }
+  .bg-surface-fog {
+    background-color: var(--color-surface-fog);
   }
   .bg-surface-glass {
     background-color: var(--color-surface-glass);
@@ -1576,6 +1621,9 @@
   .pt-8 {
     padding-top: calc(var(--spacing) * 8);
   }
+  .pt-9 {
+    padding-top: calc(var(--spacing) * 9);
+  }
   .pt-12 {
     padding-top: calc(var(--spacing) * 12);
   }
@@ -1672,6 +1720,9 @@
   .pb-18 {
     padding-bottom: calc(var(--spacing) * 18);
   }
+  .pb-36 {
+    padding-bottom: calc(var(--spacing) * 36);
+  }
   .pb-\[3px\] {
     padding-bottom: 3px;
   }
@@ -1746,6 +1797,14 @@
   .text-\[15px\]\/\[20\.49px\] {
     font-size: 15px;
     line-height: 20.49px;
+  }
+  .text-\[15px\]\/\[21\.75px\] {
+    font-size: 15px;
+    line-height: 21.75px;
+  }
+  .text-\[15px\]\/\[22\.5px\] {
+    font-size: 15px;
+    line-height: 22.5px;
   }
   .text-\[16px\]\/\[15px\] {
     font-size: 16px;
@@ -2360,8 +2419,14 @@
     .xl\:-right-\[60px\] {
       right: calc(60px * -1);
     }
+    .xl\:bottom-5 {
+      bottom: calc(var(--spacing) * 5);
+    }
     .xl\:left-3\.5 {
       left: calc(var(--spacing) * 3.5);
+    }
+    .xl\:left-5 {
+      left: calc(var(--spacing) * 5);
     }
     .xl\:left-\[calc\(-50\%_\+_18px\)\] {
       left: calc(-50% + 18px);
@@ -2553,6 +2618,9 @@
       width: 60px;
       height: 60px;
     }
+    .xl\:h-10 {
+      height: calc(var(--spacing) * 10);
+    }
     .xl\:h-12 {
       height: calc(var(--spacing) * 12);
     }
@@ -2561,6 +2629,9 @@
     }
     .xl\:h-\[26px\] {
       height: 26px;
+    }
+    .xl\:h-\[200px\] {
+      height: 200px;
     }
     .xl\:h-\[300px\] {
       height: 300px;
@@ -2586,11 +2657,17 @@
     .xl\:h-\[720px\] {
       height: 720px;
     }
+    .xl\:h-auto {
+      height: auto;
+    }
     .xl\:h-header-lg {
       height: var(--spacing-header-lg);
     }
     .xl\:min-h-0 {
       min-height: 0px;
+    }
+    .xl\:min-h-10 {
+      min-height: calc(var(--spacing) * 10);
     }
     .xl\:min-h-11 {
       min-height: calc(var(--spacing) * 11);
@@ -2713,6 +2790,9 @@
     .xl\:grid-cols-\[470px_658px\] {
       grid-template-columns: 470px 658px;
     }
+    .xl\:grid-cols-\[487px_minmax\(0\,1fr\)\] {
+      grid-template-columns: 487px minmax(0,1fr);
+    }
     .xl\:grid-cols-\[587px_minmax\(0\,1fr\)\] {
       grid-template-columns: 587px minmax(0,1fr);
     }
@@ -2791,14 +2871,23 @@
     .xl\:gap-10 {
       gap: calc(var(--spacing) * 10);
     }
+    .xl\:gap-12 {
+      gap: calc(var(--spacing) * 12);
+    }
     .xl\:gap-16 {
       gap: calc(var(--spacing) * 16);
+    }
+    .xl\:gap-\[4\.5px\] {
+      gap: 4.5px;
     }
     .xl\:gap-\[5px\] {
       gap: 5px;
     }
     .xl\:gap-\[7\.375px\] {
       gap: 7.375px;
+    }
+    .xl\:gap-\[8\.5px\] {
+      gap: 8.5px;
     }
     .xl\:gap-\[11px\] {
       gap: 11px;
@@ -2916,6 +3005,10 @@
     .xl\:border {
       border-style: var(--tw-border-style);
       border-width: 1px;
+    }
+    .xl\:border-4 {
+      border-style: var(--tw-border-style);
+      border-width: 4px;
     }
     .xl\:border-x-0 {
       border-inline-style: var(--tw-border-style);
@@ -3078,6 +3171,9 @@
     }
     .xl\:py-8 {
       padding-block: calc(var(--spacing) * 8);
+    }
+    .xl\:py-9 {
+      padding-block: calc(var(--spacing) * 9);
     }
     .xl\:py-\[5\.5px\] {
       padding-block: 5.5px;
@@ -3294,6 +3390,10 @@
       font-size: 15px;
       line-height: 22.5px;
     }
+    .xl\:text-\[16px\]\/\[21\.86px\] {
+      font-size: 16px;
+      line-height: 21.86px;
+    }
     .xl\:text-\[16px\]\/\[21\.856px\] {
       font-size: 16px;
       line-height: 21.856px;
@@ -3353,6 +3453,10 @@
     .xl\:text-\[18px\]\/\[29\.7px\] {
       font-size: 18px;
       line-height: 29.7px;
+    }
+    .xl\:text-\[18px\]\/\[29px\] {
+      font-size: 18px;
+      line-height: 29px;
     }
     .xl\:text-\[19px\]\/\[25\.65px\] {
       font-size: 19px;
@@ -3598,6 +3702,12 @@
   .\[\&_svg\]\:size-\[18px\] svg {
     width: 18px;
     height: 18px;
+  }
+  @media (width >= 1280px) {
+    .xl\:\[\&_svg\]\:size-5 svg {
+      width: calc(var(--spacing) * 5);
+      height: calc(var(--spacing) * 5);
+    }
   }
   .\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {
     display: none;

@@ -1312,6 +1312,9 @@
   .gap-x-1 {
     column-gap: var(--spacing);
   }
+  .gap-x-2\.5 {
+    column-gap: calc(var(--spacing) * 2.5);
+  }
   .gap-x-3 {
     column-gap: calc(var(--spacing) * 3);
   }
@@ -1335,6 +1338,9 @@
   }
   .gap-y-1\.5 {
     row-gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-y-2 {
+    row-gap: calc(var(--spacing) * 2);
   }
   .gap-y-2\.5 {
     row-gap: calc(var(--spacing) * 2.5);
@@ -2618,6 +2624,16 @@
       letter-spacing: -1.4px;
     }
   }
+  @media (width < 768px) {
+    .max-md\:text-\[24px\]\/\[29px\] {
+      font-size: 24px;
+      line-height: 29px;
+    }
+    .max-md\:tracking-\[-0\.84px\] {
+      --tw-tracking: -0.84px;
+      letter-spacing: -0.84px;
+    }
+  }
   @media (width >= 768px) {
     .md\:mx-0 {
       margin-inline: 0px;
@@ -3011,6 +3027,9 @@
     .xl\:w-\[230px\] {
       width: 230px;
     }
+    .xl\:w-\[300px\] {
+      width: 300px;
+    }
     .xl\:w-\[345px\] {
       width: 345px;
     }
@@ -3215,6 +3234,9 @@
     }
     .xl\:gap-\[12\.8px\] {
       gap: 12.8px;
+    }
+    .xl\:gap-\[21px\] {
+      gap: 21px;
     }
     .xl\:gap-px {
       gap: 1px;
@@ -3990,6 +4012,10 @@
     .xl\:tracking-\[-0\.75px\] {
       --tw-tracking: -0.75px;
       letter-spacing: -0.75px;
+    }
+    .xl\:tracking-\[-0\.84px\] {
+      --tw-tracking: -0.84px;
+      letter-spacing: -0.84px;
     }
     .xl\:tracking-\[-0\.525px\] {
       --tw-tracking: -0.525px;

@@ -1,0 +1,229 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 23s. «Мастера» — desktop 363:8607 / mobile 363:9456
+     Карточки мастеров: на десктопе — 2 в ряд по центру (третья переносится
+     во второй ряд), на мобайле — карусель портретных карточек 300 × 531
+     с точками.
+     Desktop: секция без верхнего паддинга, pb 120 (ритм даёт «Наши
+     работы»), inner 1200 gap 56; H2 48/51,84; карточка 416 × 680,9, r28,
+     белый 88 % + blur 20, обводка line, padding 14 / 14 / 28; фото 386 × 300
+     (r20, --gradient-photo, иконка-человек 44, пилюля «Портрет в едином
+     стиле» 215 × 33 внизу слева); имя Jost 500 26/29,9 + тег роли
+     180 × 27 (surface-soft, 14/16,8 accent); блок «Образование / Стаж»
+     358 × 112,8 (линии accent/14, иконки 20, подписи 14/16,8 muted,
+     плашки surface-peach 16/21,9 accent-warm); описание 16/24,8;
+     кнопка .btn--primary .btn--cta 358 × 60 «Записаться к специалисту».
+     Mobile: padding 64, gap 18, фон surface-dawn + --gradient-specialists;
+     шапка H2 30/33,6 + лид 17/28; карточка 300 × 531, r22, padding 12 / 12 /
+     20, gap 14; фото 276 × 345 (r12) с затемнением снизу 150 px
+     (--gradient-photo-shade) — на нём имя белое 26/30 и роль 175 × 32;
+     статистика 274 × 68 (верхняя линия surface-mist); кнопка 274 × 56
+     «Записаться к мастеру»; точки 8 px (активная 22 × 8, accent) — 3 шт.
+     Данные: 3 мастера (как в мобильном фрейме); на десктопе первые две
+     карточки образуют ряд 856 px по центру, третья переносится во второй
+     ряд (см. п. 10.5 плана) — при двух реальных мастерах блок совпадает
+     с макетом 1:1. Тексты/плашки — заглушки макета.
+     Слайдер и точки — общий src/js/result-slider.js (data-result-*).
+     Семантика: section > h2, карточка — article с h3, статистика — dl,
+     кнопка — заглушка href="#".
+     Расхождения: фон десктопа — этап D (в макете слой общий); роли в
+     макете разные («Косметолог-эстетист» / «Стилист-колорист») — выведены
+     оба варианта с переключением по xl (п. 10.10).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="bg-surface-dawn bg-(image:--gradient-specialists) pb-16 pt-16 xl:bg-surface-shell xl:bg-none xl:pb-section xl:pt-0" id="masters" aria-labelledby="masters-title">
+  <div class="container-page flex flex-col gap-[18px] xl:gap-14">
+    <div class="flex flex-col gap-[13.14px]">
+      <h2 class="h2" id="masters-title">Мастера</h2>
+      <p class="lede xl:hidden">Мастера студии работают с цветом и подбирают технику под ваши волосы.</p>
+    </div>
+
+    <!-- Карусель (мобайл) / сетка 2 в ряд по центру (десктоп) -->
+    <div data-result-slider>
+      <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-1 pb-8 scroll-px-5 [&::-webkit-scrollbar]:hidden xl:mx-0 xl:flex-wrap xl:justify-center xl:gap-6 xl:overflow-visible xl:px-0 xl:pt-0 xl:pb-0 xl:scroll-px-0"
+          tabindex="0" aria-label="Мастера студии" data-result-track>
+        <li class="w-[300px] shrink-0 snap-start xl:w-[416px]">
+          <article class="relative flex h-full flex-col gap-3.5 rounded-[22px] border border-line bg-surface p-3 pb-5 shadow-[0_18px_36px_-12px_rgb(42_38_39_/_0.18)] xl:gap-0 xl:rounded-[28px] xl:bg-surface-veil xl:p-3.5 xl:pb-7 xl:shadow-none xl:backdrop-blur-glass">
+            <figure class="relative flex h-[345px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-(image:--gradient-photo) xl:h-[300px] xl:rounded-[20px]">
+              <span class="absolute left-1/2 top-[101px] -translate-x-1/2 text-avatar-line xl:static xl:translate-x-0 xl:text-line-accent" aria-hidden="true">
+                <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
+              </span>
+
+              <!-- затемнение под именем (мобайл) -->
+              <span class="absolute inset-x-0 bottom-0 h-[150px] bg-(image:--gradient-photo-shade) xl:hidden" aria-hidden="true"></span>
+
+              <span class="absolute bottom-3.5 left-3.5 hidden h-[33px] items-center gap-2 rounded-pill bg-surface pl-[11px] pr-3.5 text-[14px]/[19.12px] font-semibold text-muted xl:inline-flex">
+                <svg class="size-3.5" aria-hidden="true"><use href="#i-camera-14"/></svg>
+                Портрет в едином стиле
+              </span>
+            </figure>
+
+            <!-- имя и роль: на мобайле поверх фото, с xl — под фото -->
+            <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
+              <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
+
+              <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
+                <span class="xl:hidden">Стилист-колорист</span>
+                <span class="hidden xl:inline">Косметолог-эстетист</span>
+              </p>
+            </div>
+
+            <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mx-3.5 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
+              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+
+                <div class="flex min-w-0 flex-col">
+                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
+                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
+                </div>
+              </div>
+
+              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+
+                <div class="flex min-w-0 flex-col">
+                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
+                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
+                </div>
+              </div>
+            </dl>
+
+            <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mx-3.5 xl:mt-[15px] xl:block">
+              Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
+            </p>
+
+            <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
+              <span class="xl:hidden">Записаться к мастеру</span>
+              <span class="hidden xl:inline">Записаться к специалисту</span>
+
+              <span class="btn__icon ms-auto" aria-hidden="true">
+                <svg width="18" height="18"><use href="#i-calendar"/></svg>
+              </span>
+            </a>
+          </article>
+        </li>
+        <li class="w-[300px] shrink-0 snap-start xl:w-[416px]">
+          <article class="relative flex h-full flex-col gap-3.5 rounded-[22px] border border-line bg-surface p-3 pb-5 shadow-[0_18px_36px_-12px_rgb(42_38_39_/_0.18)] xl:gap-0 xl:rounded-[28px] xl:bg-surface-veil xl:p-3.5 xl:pb-7 xl:shadow-none xl:backdrop-blur-glass">
+            <figure class="relative flex h-[345px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-(image:--gradient-photo) xl:h-[300px] xl:rounded-[20px]">
+              <span class="absolute left-1/2 top-[101px] -translate-x-1/2 text-avatar-line xl:static xl:translate-x-0 xl:text-line-accent" aria-hidden="true">
+                <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
+              </span>
+
+              <!-- затемнение под именем (мобайл) -->
+              <span class="absolute inset-x-0 bottom-0 h-[150px] bg-(image:--gradient-photo-shade) xl:hidden" aria-hidden="true"></span>
+
+              <span class="absolute bottom-3.5 left-3.5 hidden h-[33px] items-center gap-2 rounded-pill bg-surface pl-[11px] pr-3.5 text-[14px]/[19.12px] font-semibold text-muted xl:inline-flex">
+                <svg class="size-3.5" aria-hidden="true"><use href="#i-camera-14"/></svg>
+                Портрет в едином стиле
+              </span>
+            </figure>
+
+            <!-- имя и роль: на мобайле поверх фото, с xl — под фото -->
+            <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
+              <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
+
+              <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
+                <span class="xl:hidden">Стилист-колорист</span>
+                <span class="hidden xl:inline">Косметолог-эстетист</span>
+              </p>
+            </div>
+
+            <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mx-3.5 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
+              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+
+                <div class="flex min-w-0 flex-col">
+                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
+                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
+                </div>
+              </div>
+
+              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+
+                <div class="flex min-w-0 flex-col">
+                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
+                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
+                </div>
+              </div>
+            </dl>
+
+            <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mx-3.5 xl:mt-[15px] xl:block">
+              Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
+            </p>
+
+            <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
+              <span class="xl:hidden">Записаться к мастеру</span>
+              <span class="hidden xl:inline">Записаться к специалисту</span>
+
+              <span class="btn__icon ms-auto" aria-hidden="true">
+                <svg width="18" height="18"><use href="#i-calendar"/></svg>
+              </span>
+            </a>
+          </article>
+        </li>
+        <li class="w-[300px] shrink-0 snap-start xl:w-[416px]">
+          <article class="relative flex h-full flex-col gap-3.5 rounded-[22px] border border-line bg-surface p-3 pb-5 shadow-[0_18px_36px_-12px_rgb(42_38_39_/_0.18)] xl:gap-0 xl:rounded-[28px] xl:bg-surface-veil xl:p-3.5 xl:pb-7 xl:shadow-none xl:backdrop-blur-glass">
+            <figure class="relative flex h-[345px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-(image:--gradient-photo) xl:h-[300px] xl:rounded-[20px]">
+              <span class="absolute left-1/2 top-[101px] -translate-x-1/2 text-avatar-line xl:static xl:translate-x-0 xl:text-line-accent" aria-hidden="true">
+                <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
+              </span>
+
+              <!-- затемнение под именем (мобайл) -->
+              <span class="absolute inset-x-0 bottom-0 h-[150px] bg-(image:--gradient-photo-shade) xl:hidden" aria-hidden="true"></span>
+
+              <span class="absolute bottom-3.5 left-3.5 hidden h-[33px] items-center gap-2 rounded-pill bg-surface pl-[11px] pr-3.5 text-[14px]/[19.12px] font-semibold text-muted xl:inline-flex">
+                <svg class="size-3.5" aria-hidden="true"><use href="#i-camera-14"/></svg>
+                Портрет в едином стиле
+              </span>
+            </figure>
+
+            <!-- имя и роль: на мобайле поверх фото, с xl — под фото -->
+            <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
+              <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
+
+              <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
+                <span class="xl:hidden">Стилист-колорист</span>
+                <span class="hidden xl:inline">Косметолог-эстетист</span>
+              </p>
+            </div>
+
+            <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mx-3.5 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
+              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+
+                <div class="flex min-w-0 flex-col">
+                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
+                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
+                </div>
+              </div>
+
+              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+
+                <div class="flex min-w-0 flex-col">
+                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
+                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
+                </div>
+              </div>
+            </dl>
+
+            <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mx-3.5 xl:mt-[15px] xl:block">
+              Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
+            </p>
+
+            <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
+              <span class="xl:hidden">Записаться к мастеру</span>
+              <span class="hidden xl:inline">Записаться к специалисту</span>
+
+              <span class="btn__icon ms-auto" aria-hidden="true">
+                <svg width="18" height="18"><use href="#i-calendar"/></svg>
+              </span>
+            </a>
+          </article>
+        </li>
+      </ul>
+
+      <!-- Точки-пагинация (мобайл): создаются скриптом по числу карточек -->
+      <div class="mt-[18px] flex justify-center gap-2 xl:hidden" role="group" aria-label="Переключение мастеров" data-result-dots-label="мастеру" data-result-dots></div>
+    </div>
+  </div>
+</section>

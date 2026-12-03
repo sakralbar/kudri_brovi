@@ -127,6 +127,9 @@
                       transparent 70%);
     }
     --gradient-photo: linear-gradient(155deg, #F4E9E9 0%, #EEE6EC 50%, #E4EEF2 100%);
+    --gradient-photo-shade: linear-gradient(180deg,
+                          rgb(42 38 39 / 0) 0%,
+                          rgb(42 38 39 / 0.62) 100%);
     --gradient-gift-card: linear-gradient(135deg, #7D5F65 0%, #A4888D 60%, #C9AFB4 100%);
     --gradient-gift-rings: repeating-radial-gradient(circle at 50% 50%,
                          transparent 0 17px,
@@ -653,6 +656,12 @@
   .top-96\.5 {
     top: calc(var(--spacing) * 96.5);
   }
+  .top-\[101px\] {
+    top: 101px;
+  }
+  .top-\[271px\] {
+    top: 271px;
+  }
   .top-full {
     top: 100%;
   }
@@ -671,6 +680,9 @@
   .-right-header {
     right: calc(var(--spacing-header) * -1);
   }
+  .bottom-0 {
+    bottom: 0px;
+  }
   .bottom-3 {
     bottom: calc(var(--spacing) * 3);
   }
@@ -685,6 +697,12 @@
   }
   .left-3 {
     left: calc(var(--spacing) * 3);
+  }
+  .left-3\.5 {
+    left: calc(var(--spacing) * 3.5);
+  }
+  .left-7 {
+    left: calc(var(--spacing) * 7);
   }
   .isolate {
     isolation: isolate;
@@ -802,6 +820,9 @@
   }
   .mt-14 {
     margin-top: calc(var(--spacing) * 14);
+  }
+  .mt-\[18px\] {
+    margin-top: 18px;
   }
   .mt-auto {
     margin-top: auto;
@@ -1009,11 +1030,17 @@
   .h-\[33px\] {
     height: 33px;
   }
+  .h-\[150px\] {
+    height: 150px;
+  }
   .h-\[220\.6px\] {
     height: 220.6px;
   }
   .h-\[220px\] {
     height: 220px;
+  }
+  .h-\[345px\] {
+    height: 345px;
   }
   .h-\[350px\] {
     height: 350px;
@@ -1102,8 +1129,14 @@
   .w-\[113px\] {
     width: 113px;
   }
+  .w-\[175px\] {
+    width: 175px;
+  }
   .w-\[280px\] {
     width: 280px;
+  }
+  .w-\[300px\] {
+    width: 300px;
   }
   .w-\[calc\(100\%-60px\)\] {
     width: calc(100% - 60px);
@@ -1321,6 +1354,12 @@
   .gap-\[13\.4px\] {
     gap: 13.4px;
   }
+  .gap-\[13\.14px\] {
+    gap: 13.14px;
+  }
+  .gap-\[18px\] {
+    gap: 18px;
+  }
   .gap-x-1 {
     column-gap: var(--spacing);
   }
@@ -1405,6 +1444,9 @@
   }
   .rounded-\[8px\] {
     border-radius: 8px;
+  }
+  .rounded-\[12px\] {
+    border-radius: 12px;
   }
   .rounded-\[18px\] {
     border-radius: 18px;
@@ -1653,6 +1695,9 @@
   .bg-\(image\:--gradient-photo\) {
     background-image: var(--gradient-photo);
   }
+  .bg-\(image\:--gradient-photo-shade\) {
+    background-image: var(--gradient-photo-shade);
+  }
   .bg-\(image\:--gradient-price\) {
     background-image: var(--gradient-price);
   }
@@ -1815,6 +1860,9 @@
   .py-18 {
     padding-block: calc(var(--spacing) * 18);
   }
+  .py-\[5px\] {
+    padding-block: 5px;
+  }
   .py-\[26px\] {
     padding-block: 26px;
   }
@@ -1917,6 +1965,9 @@
   .pr-9 {
     padding-right: calc(var(--spacing) * 9);
   }
+  .pr-\[5px\] {
+    padding-right: 5px;
+  }
   .pb-0 {
     padding-bottom: 0px;
   }
@@ -1991,6 +2042,9 @@
   }
   .pl-9 {
     padding-left: calc(var(--spacing) * 9);
+  }
+  .pl-\[11px\] {
+    padding-left: 11px;
   }
   .text-center {
     text-align: center;
@@ -2090,6 +2144,10 @@
   .text-\[16px\]\/\[23\.2px\] {
     font-size: 16px;
     line-height: 23.2px;
+  }
+  .text-\[16px\]\/\[24\.8px\] {
+    font-size: 16px;
+    line-height: 24.8px;
   }
   .text-\[16px\]\/\[24px\] {
     font-size: 16px;
@@ -2397,6 +2455,10 @@
   }
   .opacity-0 {
     opacity: 0%;
+  }
+  .shadow-\[0_18px_36px_-12px_rgb\(42_38_39_\/_0\.18\)\] {
+    --tw-shadow: 0 18px 36px -12px var(--tw-shadow-color, rgb(42 38 39 / 0.18));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-card {
     --tw-shadow: 0 1px 2px var(--tw-shadow-color, rgb(60 40 44 / 0.22)), inset 0 1px 0 var(--tw-shadow-color, rgb(255 255 255 / 0.22));
@@ -2789,6 +2851,9 @@
     .xl\:mx-0 {
       margin-inline: 0px;
     }
+    .xl\:mx-3\.5 {
+      margin-inline: calc(var(--spacing) * 3.5);
+    }
     .xl\:ms-auto {
       margin-inline-start: auto;
     }
@@ -2848,6 +2913,15 @@
     }
     .xl\:mt-18 {
       margin-top: calc(var(--spacing) * 18);
+    }
+    .xl\:mt-\[15px\] {
+      margin-top: 15px;
+    }
+    .xl\:mt-\[18px\] {
+      margin-top: 18px;
+    }
+    .xl\:mt-\[22px\] {
+      margin-top: 22px;
     }
     .xl\:-mr-gutter {
       margin-right: calc(var(--spacing-gutter) * -1);
@@ -2991,6 +3065,9 @@
     .xl\:h-180 {
       height: calc(var(--spacing) * 180);
     }
+    .xl\:h-\[300px\] {
+      height: 300px;
+    }
     .xl\:h-\[352px\] {
       height: 352px;
     }
@@ -3059,6 +3136,9 @@
     }
     .xl\:w-\[360px\] {
       width: 360px;
+    }
+    .xl\:w-\[416px\] {
+      width: 416px;
     }
     .xl\:w-\[calc\(\(100\%-24px\)\/2\)\] {
       width: calc((100% - 24px) / 2);
@@ -3247,6 +3327,9 @@
     .xl\:gap-12 {
       gap: calc(var(--spacing) * 12);
     }
+    .xl\:gap-14 {
+      gap: calc(var(--spacing) * 14);
+    }
     .xl\:gap-16 {
       gap: calc(var(--spacing) * 16);
     }
@@ -3279,6 +3362,9 @@
     }
     .xl\:gap-x-10 {
       column-gap: calc(var(--spacing) * 10);
+    }
+    .xl\:gap-x-\[22px\] {
+      column-gap: 22px;
     }
     .xl\:gap-y-0 {
       row-gap: 0px;
@@ -3322,6 +3408,9 @@
     }
     .xl\:rounded-2xl {
       border-radius: var(--radius-2xl);
+    }
+    .xl\:rounded-\[20px\] {
+      border-radius: 20px;
     }
     .xl\:rounded-\[28px\] {
       border-radius: 28px;
@@ -3385,6 +3474,10 @@
       border-inline-style: var(--tw-border-style);
       border-inline-width: 0px;
     }
+    .xl\:border-y {
+      border-block-style: var(--tw-border-style);
+      border-block-width: 1px;
+    }
     .xl\:border-t {
       border-top-style: var(--tw-border-style);
       border-top-width: 1px;
@@ -3404,6 +3497,14 @@
     .xl\:border-l {
       border-left-style: var(--tw-border-style);
       border-left-width: 1px;
+    }
+    .xl\:border-accent\/14 {
+      border-color: color-mix(in srgb, #7D5F65 14%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .xl\:border-accent\/14 {
+        border-color: color-mix(in oklab, var(--color-accent) 14%, transparent);
+      }
     }
     .xl\:border-accent\/18 {
       border-color: color-mix(in srgb, #7D5F65 18%, transparent);
@@ -3500,8 +3601,14 @@
     .xl\:bg-\(image\:--gradient-suitable-desktop\) {
       background-image: var(--gradient-suitable-desktop);
     }
+    .xl\:bg-none {
+      background-image: none;
+    }
     .xl\:p-0 {
       padding: 0px;
+    }
+    .xl\:p-3\.5 {
+      padding: calc(var(--spacing) * 3.5);
     }
     .xl\:p-4 {
       padding: calc(var(--spacing) * 4);
@@ -3568,6 +3675,9 @@
     }
     .xl\:py-1\.5 {
       padding-block: calc(var(--spacing) * 1.5);
+    }
+    .xl\:py-3\.5 {
+      padding-block: calc(var(--spacing) * 3.5);
     }
     .xl\:py-4\.5 {
       padding-block: calc(var(--spacing) * 4.5);
@@ -3856,6 +3966,10 @@
       font-size: 16px;
       line-height: 27px;
     }
+    .xl\:text-\[17px\]\/\[17px\] {
+      font-size: 17px;
+      line-height: 17px;
+    }
     .xl\:text-\[17px\]\/\[23\.8px\] {
       font-size: 17px;
       line-height: 23.8px;
@@ -4046,6 +4160,10 @@
       --tw-tracking: -0.64px;
       letter-spacing: -0.64px;
     }
+    .xl\:tracking-\[-0\.65px\] {
+      --tw-tracking: -0.65px;
+      letter-spacing: -0.65px;
+    }
     .xl\:tracking-\[-0\.75px\] {
       --tw-tracking: -0.75px;
       letter-spacing: -0.75px;
@@ -4053,6 +4171,10 @@
     .xl\:tracking-\[-0\.84px\] {
       --tw-tracking: -0.84px;
       letter-spacing: -0.84px;
+    }
+    .xl\:tracking-\[-0\.085px\] {
+      --tw-tracking: -0.085px;
+      letter-spacing: -0.085px;
     }
     .xl\:tracking-\[-0\.525px\] {
       --tw-tracking: -0.525px;
@@ -4101,6 +4223,10 @@
     }
     .xl\:shadow-avatar {
       --tw-shadow: 0 10px 24px -12px var(--tw-shadow-color, rgb(125 95 101 / 0.45));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    .xl\:shadow-none {
+      --tw-shadow: 0 0 #0000;
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
     .xl\:ring-0 {

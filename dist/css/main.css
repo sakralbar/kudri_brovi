@@ -18,6 +18,7 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --tracking-tight: -0.025em;
+    --tracking-normal: 0em;
     --leading-normal: 1.5;
     --radius-xs: 6px;
     --radius-sm: 12px;
@@ -667,6 +668,9 @@
   .-right-9\.5 {
     right: calc(var(--spacing) * -9.5);
   }
+  .-right-header {
+    right: calc(var(--spacing-header) * -1);
+  }
   .bottom-3 {
     bottom: calc(var(--spacing) * 3);
   }
@@ -1005,6 +1009,9 @@
   .h-\[33px\] {
     height: 33px;
   }
+  .h-\[220\.6px\] {
+    height: 220.6px;
+  }
   .h-\[220px\] {
     height: 220px;
   }
@@ -1326,6 +1333,9 @@
   .gap-y-0\.5 {
     row-gap: calc(var(--spacing) * 0.5);
   }
+  .gap-y-1\.5 {
+    row-gap: calc(var(--spacing) * 1.5);
+  }
   .gap-y-2\.5 {
     row-gap: calc(var(--spacing) * 2.5);
   }
@@ -1371,6 +1381,9 @@
   }
   .rounded-3xl {
     border-radius: var(--radius-3xl);
+  }
+  .rounded-\[6px\] {
+    border-radius: 6px;
   }
   .rounded-\[8px\] {
     border-radius: 8px;
@@ -1493,6 +1506,12 @@
   .bg-accent {
     background-color: var(--color-accent);
   }
+  .bg-accent\/14 {
+    background-color: color-mix(in srgb, #7D5F65 14%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-accent) 14%, transparent);
+    }
+  }
   .bg-dot-idle {
     background-color: var(--color-dot-idle);
   }
@@ -1570,6 +1589,12 @@
   }
   .bg-warn {
     background-color: var(--color-warn);
+  }
+  .bg-white\/75 {
+    background-color: color-mix(in srgb, #fff 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 75%, transparent);
+    }
   }
   .bg-white\/80 {
     background-color: color-mix(in srgb, #fff 80%, transparent);
@@ -1661,6 +1686,9 @@
   .p-6 {
     padding: calc(var(--spacing) * 6);
   }
+  .p-8 {
+    padding: calc(var(--spacing) * 8);
+  }
   .px-1 {
     padding-inline: var(--spacing);
   }
@@ -1702,6 +1730,15 @@
   }
   .px-8 {
     padding-inline: calc(var(--spacing) * 8);
+  }
+  .px-\[7px\] {
+    padding-inline: 7px;
+  }
+  .px-\[18px\] {
+    padding-inline: 18px;
+  }
+  .px-\[22px\] {
+    padding-inline: 22px;
   }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
@@ -1759,6 +1796,9 @@
   }
   .py-18 {
     padding-block: calc(var(--spacing) * 18);
+  }
+  .py-\[26px\] {
+    padding-block: 26px;
   }
   .pt-0 {
     padding-top: 0px;
@@ -1910,6 +1950,9 @@
   .pb-36 {
     padding-bottom: calc(var(--spacing) * 36);
   }
+  .pb-\[9px\] {
+    padding-bottom: 9px;
+  }
   .pb-\[18px\] {
     padding-bottom: 18px;
   }
@@ -1924,6 +1967,9 @@
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
   }
   .pl-9 {
     padding-left: calc(var(--spacing) * 9);
@@ -1979,6 +2025,10 @@
     font-size: 15px;
     line-height: 20.49px;
   }
+  .text-\[15px\]\/\[20px\] {
+    font-size: 15px;
+    line-height: 20px;
+  }
   .text-\[15px\]\/\[21\.75px\] {
     font-size: 15px;
     line-height: 21.75px;
@@ -2015,6 +2065,10 @@
     font-size: 16px;
     line-height: 22.4px;
   }
+  .text-\[16px\]\/\[22px\] {
+    font-size: 16px;
+    line-height: 22px;
+  }
   .text-\[16px\]\/\[23\.2px\] {
     font-size: 16px;
     line-height: 23.2px;
@@ -2030,6 +2084,10 @@
   .text-\[16px\]\/\[26px\] {
     font-size: 16px;
     line-height: 26px;
+  }
+  .text-\[16px\]\/\[27px\] {
+    font-size: 16px;
+    line-height: 27px;
   }
   .text-\[17px\]\/\[20px\] {
     font-size: 17px;
@@ -2086,6 +2144,14 @@
   .text-\[24px\]\/\[24px\] {
     font-size: 24px;
     line-height: 24px;
+  }
+  .text-\[24px\]\/\[28px\] {
+    font-size: 24px;
+    line-height: 28px;
+  }
+  .text-\[24px\]\/\[29px\] {
+    font-size: 24px;
+    line-height: 29px;
   }
   .text-\[24px\]\/\[34\.68px\] {
     font-size: 24px;
@@ -2791,6 +2857,9 @@
     .xl\:table-cell {
       display: table-cell;
     }
+    .xl\:table-column-group {
+      display: table-column-group;
+    }
     .xl\:table-header-group {
       display: table-header-group;
     }
@@ -2832,6 +2901,10 @@
       width: calc(var(--spacing) * 24);
       height: calc(var(--spacing) * 24);
     }
+    .xl\:size-\[18px\] {
+      width: 18px;
+      height: 18px;
+    }
     .xl\:size-header {
       width: var(--spacing-header);
       height: var(--spacing-header);
@@ -2853,6 +2926,9 @@
     }
     .xl\:h-50 {
       height: calc(var(--spacing) * 50);
+    }
+    .xl\:h-56 {
+      height: calc(var(--spacing) * 56);
     }
     .xl\:h-75 {
       height: calc(var(--spacing) * 75);
@@ -2923,8 +2999,17 @@
     .xl\:w-118\.25 {
       width: calc(var(--spacing) * 118.25);
     }
+    .xl\:w-\[34px\] {
+      width: 34px;
+    }
+    .xl\:w-\[144px\] {
+      width: 144px;
+    }
     .xl\:w-\[228px\] {
       width: 228px;
+    }
+    .xl\:w-\[230px\] {
+      width: 230px;
     }
     .xl\:w-\[345px\] {
       width: 345px;
@@ -3186,6 +3271,9 @@
     .xl\:rounded-2xl {
       border-radius: var(--radius-2xl);
     }
+    .xl\:rounded-\[28px\] {
+      border-radius: 28px;
+    }
     .xl\:rounded-none {
       border-radius: 0;
     }
@@ -3302,6 +3390,9 @@
     .xl\:bg-surface-shell {
       background-color: var(--color-surface-shell);
     }
+    .xl\:bg-surface-soft {
+      background-color: var(--color-surface-soft);
+    }
     .xl\:bg-surface-veil {
       background-color: var(--color-surface-veil);
     }
@@ -3311,6 +3402,14 @@
     @supports (color: color-mix(in lab, red, red)) {
       .xl\:bg-surface\/70 {
         background-color: color-mix(in oklab, var(--color-surface) 70%, transparent);
+      }
+    }
+    .xl\:bg-surface\/88 {
+      background-color: color-mix(in srgb, #FFFFFF 88%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .xl\:bg-surface\/88 {
+        background-color: color-mix(in oklab, var(--color-surface) 88%, transparent);
       }
     }
     .xl\:bg-transparent {
@@ -3358,8 +3457,17 @@
     .xl\:p-6 {
       padding: calc(var(--spacing) * 6);
     }
+    .xl\:p-6\.25 {
+      padding: calc(var(--spacing) * 6.25);
+    }
     .xl\:p-7 {
       padding: calc(var(--spacing) * 7);
+    }
+    .xl\:p-8 {
+      padding: calc(var(--spacing) * 8);
+    }
+    .xl\:p-\[22px\] {
+      padding: 22px;
     }
     .xl\:px-3 {
       padding-inline: calc(var(--spacing) * 3);
@@ -3438,6 +3546,9 @@
     }
     .xl\:py-\[11\.5px\] {
       padding-block: 11.5px;
+    }
+    .xl\:py-\[22px\] {
+      padding-block: 22px;
     }
     .xl\:py-section {
       padding-block: var(--spacing-section);
@@ -3526,6 +3637,9 @@
     .xl\:pr-3 {
       padding-right: calc(var(--spacing) * 3);
     }
+    .xl\:pr-4 {
+      padding-right: calc(var(--spacing) * 4);
+    }
     .xl\:pr-5 {
       padding-right: calc(var(--spacing) * 5);
     }
@@ -3550,6 +3664,9 @@
     .xl\:pb-1 {
       padding-bottom: var(--spacing);
     }
+    .xl\:pb-3 {
+      padding-bottom: calc(var(--spacing) * 3);
+    }
     .xl\:pb-3\.5 {
       padding-bottom: calc(var(--spacing) * 3.5);
     }
@@ -3561,6 +3678,9 @@
     }
     .xl\:pb-5\.5 {
       padding-bottom: calc(var(--spacing) * 5.5);
+    }
+    .xl\:pb-6 {
+      padding-bottom: calc(var(--spacing) * 6);
     }
     .xl\:pb-7 {
       padding-bottom: calc(var(--spacing) * 7);
@@ -3583,6 +3703,9 @@
     .xl\:pb-section-bleed {
       padding-bottom: var(--spacing-section-bleed);
     }
+    .xl\:pl-4 {
+      padding-left: calc(var(--spacing) * 4);
+    }
     .xl\:pl-5 {
       padding-left: calc(var(--spacing) * 5);
     }
@@ -3600,6 +3723,9 @@
     }
     .xl\:pl-11 {
       padding-left: calc(var(--spacing) * 11);
+    }
+    .xl\:pl-\[30px\] {
+      padding-left: 30px;
     }
     .xl\:pl-gutter {
       padding-left: var(--spacing-gutter);
@@ -3667,6 +3793,10 @@
       font-size: 16px;
       line-height: 27.2px;
     }
+    .xl\:text-\[16px\]\/\[27px\] {
+      font-size: 16px;
+      line-height: 27px;
+    }
     .xl\:text-\[17px\]\/\[23\.8px\] {
       font-size: 17px;
       line-height: 23.8px;
@@ -3682,6 +3812,10 @@
     .xl\:text-\[17px\]\/\[26\.35px\] {
       font-size: 17px;
       line-height: 26.35px;
+    }
+    .xl\:text-\[17px\]\/\[26px\] {
+      font-size: 17px;
+      line-height: 26px;
     }
     .xl\:text-\[17px\]\/\[27\.2px\] {
       font-size: 17px;
@@ -3738,6 +3872,10 @@
     .xl\:text-\[24px\]\/\[28\.8px\] {
       font-size: 24px;
       line-height: 28.8px;
+    }
+    .xl\:text-\[24px\]\/\[29px\] {
+      font-size: 24px;
+      line-height: 29px;
     }
     .xl\:text-\[24px\]\/\[34\.8px\] {
       font-size: 24px;
@@ -3857,6 +3995,10 @@
       --tw-tracking: -0.525px;
       letter-spacing: -0.525px;
     }
+    .xl\:tracking-normal {
+      --tw-tracking: var(--tracking-normal);
+      letter-spacing: var(--tracking-normal);
+    }
     .xl\:tracking-tight {
       --tw-tracking: var(--tracking-tight);
       letter-spacing: var(--tracking-tight);
@@ -3872,6 +4014,9 @@
     }
     .xl\:text-ink {
       color: var(--color-ink);
+    }
+    .xl\:text-ink-soft {
+      color: var(--color-ink-soft);
     }
     .xl\:text-ink-strong {
       color: var(--color-ink-strong);

@@ -6,7 +6,9 @@
      соседи смыкаются без дыр (вертикальные отступы только у секции).
      Шапка: H2 48/51,8 (мобайл 30/33,6); секция — якорь `#result` для блока 4.
      Слайдер кейсов «до/после» (scroll-snap, без библиотек): на десктопе
-     видно 2 карточки по 588 (зазор 24, сверху 24), на мобайле — одна 335.
+     видно 2 карточки, которые делят ширину трека (на 1440 — по 588,
+     на 1366 — по 543,5, на 1280 — по 500,5; зазор 24, сверху 24),
+     на мобайле — одна 335.
      Карточка: r28, обводка line, белая, desktop padding 16/16/16/28
      (мобайл 14/28/14/20), зазор 24 (18): пара фото 274 × 400 (мобайл
      148,5 × 210, зазор 6/8) с заливкой --gradient-photo, пилюли «До»
@@ -29,7 +31,7 @@
       <ul class="flex snap-x snap-mandatory gap-4 overflow-x-auto pt-0 [scrollbar-width:none] xl:gap-6 xl:pt-6 [&::-webkit-scrollbar]:hidden"
           tabindex="0" aria-label="Примеры результатов до и после" data-result-track>
         <!-- Кейс 1 -->
-        <li class="w-full shrink-0 snap-start md:w-[calc(50%_-_8px)] xl:w-[588px]">
+        <li class="w-full shrink-0 snap-start md:w-[calc(50%_-_8px)] xl:w-[calc((100%_-_24px)/2)]">
           <div class="flex flex-col gap-[18px] rounded-2xl border border-line bg-surface px-3.5 pb-5 pt-7 xl:gap-6 xl:px-4 xl:pb-7 xl:pt-4">
             <div class="flex gap-2 xl:gap-1.5">
               <div class="flex h-[210px] flex-1 flex-col justify-between overflow-hidden rounded-[18px] bg-[image:var(--gradient-photo)] p-3 xl:h-[400px] xl:rounded-ss-[20px] xl:rounded-se-[6px] xl:rounded-es-[20px] xl:rounded-ee-[6px] xl:p-4">
@@ -42,7 +44,7 @@
               </div>
             </div>
 
-            <dl class="flex flex-col gap-y-0.5 xl:grid xl:w-[530px] xl:grid-cols-[120px_1fr] xl:gap-x-4 xl:gap-y-[13px] xl:self-center">
+            <dl class="flex flex-col gap-y-0.5 xl:grid xl:w-full xl:max-w-[530px] xl:grid-cols-[120px_1fr] xl:gap-x-4 xl:gap-y-[13px] xl:self-center">
               <dt class="text-[16px]/[24px] text-muted xl:text-[15px]/[20px]">Запрос</dt>
               <dd class="pb-2.5 text-[17px]/[23.8px] font-semibold text-ink xl:pb-0 xl:text-[18px]/[25.2px]">Расширенные поры, тусклый тон</dd>
               <dt class="border-t border-surface-mist pt-2.5 text-[16px]/[24px] text-muted xl:border-t-0 xl:pt-0 xl:text-[15px]/[20px]">Что сделали</dt>
@@ -52,7 +54,7 @@
         </li>
 
         <!-- Кейс 2 -->
-        <li class="w-full shrink-0 snap-start md:w-[calc(50%_-_8px)] xl:w-[588px]">
+        <li class="w-full shrink-0 snap-start md:w-[calc(50%_-_8px)] xl:w-[calc((100%_-_24px)/2)]">
           <div class="flex flex-col gap-[18px] rounded-2xl border border-line bg-surface px-3.5 pb-5 pt-7 xl:gap-6 xl:px-4 xl:pb-7 xl:pt-4">
             <div class="flex gap-2 xl:gap-1.5">
               <div class="flex h-[210px] flex-1 flex-col justify-between overflow-hidden rounded-[18px] bg-[image:var(--gradient-photo)] p-3 xl:h-[400px] xl:rounded-ss-[20px] xl:rounded-se-[6px] xl:rounded-es-[20px] xl:rounded-ee-[6px] xl:p-4">
@@ -65,7 +67,7 @@
               </div>
             </div>
 
-            <dl class="flex flex-col gap-y-0.5 xl:grid xl:w-[530px] xl:grid-cols-[120px_1fr] xl:gap-x-4 xl:gap-y-[13px] xl:self-center">
+            <dl class="flex flex-col gap-y-0.5 xl:grid xl:w-full xl:max-w-[530px] xl:grid-cols-[120px_1fr] xl:gap-x-4 xl:gap-y-[13px] xl:self-center">
               <dt class="text-[16px]/[24px] text-muted xl:text-[15px]/[20px]">Запрос</dt>
               <dd class="pb-2.5 text-[17px]/[23.8px] font-semibold text-ink xl:pb-0 xl:text-[18px]/[25.2px]">Обезвоженная кожа, шелушение</dd>
               <dt class="border-t border-surface-mist pt-2.5 text-[16px]/[24px] text-muted xl:border-t-0 xl:pt-0 xl:text-[15px]/[20px]">Что сделали</dt>
@@ -75,7 +77,7 @@
         </li>
 
         <!-- Кейс 3 -->
-        <li class="w-full shrink-0 snap-start md:w-[calc(50%_-_8px)] xl:w-[588px]">
+        <li class="w-full shrink-0 snap-start md:w-[calc(50%_-_8px)] xl:w-[calc((100%_-_24px)/2)]">
           <div class="flex flex-col gap-[18px] rounded-2xl border border-line bg-surface px-3.5 pb-5 pt-7 xl:gap-6 xl:px-4 xl:pb-7 xl:pt-4">
             <div class="flex gap-2 xl:gap-1.5">
               <div class="flex h-[210px] flex-1 flex-col justify-between overflow-hidden rounded-[18px] bg-[image:var(--gradient-photo)] p-3 xl:h-[400px] xl:rounded-ss-[20px] xl:rounded-se-[6px] xl:rounded-es-[20px] xl:rounded-ee-[6px] xl:p-4">
@@ -88,7 +90,7 @@
               </div>
             </div>
 
-            <dl class="flex flex-col gap-y-0.5 xl:grid xl:w-[530px] xl:grid-cols-[120px_1fr] xl:gap-x-4 xl:gap-y-[13px] xl:self-center">
+            <dl class="flex flex-col gap-y-0.5 xl:grid xl:w-full xl:max-w-[530px] xl:grid-cols-[120px_1fr] xl:gap-x-4 xl:gap-y-[13px] xl:self-center">
               <dt class="text-[16px]/[24px] text-muted xl:text-[15px]/[20px]">Запрос</dt>
               <dd class="pb-2.5 text-[17px]/[23.8px] font-semibold text-ink xl:pb-0 xl:text-[18px]/[25.2px]">Обезвоженная кожа, шелушение</dd>
               <dt class="border-t border-surface-mist pt-2.5 text-[16px]/[24px] text-muted xl:border-t-0 xl:pt-0 xl:text-[15px]/[20px]">Что сделали</dt>

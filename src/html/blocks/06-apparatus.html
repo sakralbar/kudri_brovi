@@ -2,8 +2,10 @@
      Блок 6. «Паспорт аппарата» — desktop 360:251 / mobile 360:1696
      СКРЫВАЕМЫЙ блок: в статике отдельный фрагмент — если его не вывести,
      соседи смыкаются (у секции только padding-bottom, ритм держит блок 5).
-     Десктоп: сетка 463 / 649 с зазором 88 (justify-between), левая колонка =
-     фото 463 × 440 + подпись + «Паспорт аппарата» + таблица характеристик,
+     Десктоп: пропорции 463 / 649, зазор 40 на 1280–1439 и 88 с 1440;
+     с 1366 правая колонка не уже 650 px (H2 — в одну строку), левая
+     ужимается. Левая колонка = фото 463 × 440 + подпись + «Паспорт
+     аппарата» + таблица характеристик,
      правая = H2 (44/47.5 — единственная секция с уменьшенным H2) + список
      из 4 пунктов + карточка скана, прижатая к низу колонки (padding-top 84).
      Мобайл: одна колонка в порядке макета — H2, фото, «Паспорт», таблица,
@@ -14,7 +16,7 @@
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="bg-surface-shell bg-[image:var(--gradient-apparatus)] pb-18 xl:bg-[image:var(--gradient-apparatus-desktop)] xl:pb-section" aria-labelledby="apparatus-title">
   <div class="container-page">
-    <div class="flex flex-col gap-3 xl:grid xl:grid-cols-[463px_649px] xl:items-start xl:justify-between xl:gap-x-0 xl:gap-y-2.5">
+    <div class="flex flex-col gap-3 xl:grid xl:grid-cols-[minmax(0,463fr)_minmax(0,649fr)] xl:items-start xl:gap-x-10 xl:gap-y-2.5 min-[1366px]:grid-cols-[minmax(0,463px)_minmax(650px,1fr)] min-[1440px]:gap-x-[88px]">
       <h2 class="h2 xl:col-start-2 xl:row-start-1 xl:text-[44px]/[47.5px]" id="apparatus-title">Оригинальный аппарат HydraFacial</h2>
 
       <!-- Левая колонка: фото аппарата + паспорт -->

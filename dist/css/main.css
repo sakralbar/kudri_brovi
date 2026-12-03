@@ -1015,6 +1015,9 @@
   .h-\[220px\] {
     height: 220px;
   }
+  .h-\[350px\] {
+    height: 350px;
+  }
   .h-\[calc\(100dvh-var\(--spacing-header\)\)\] {
     height: calc(100dvh - var(--spacing-header));
   }
@@ -1075,6 +1078,9 @@
   .w-2 {
     width: calc(var(--spacing) * 2);
   }
+  .w-15 {
+    width: calc(var(--spacing) * 15);
+  }
   .w-18 {
     width: calc(var(--spacing) * 18);
   }
@@ -1095,6 +1101,9 @@
   }
   .w-\[113px\] {
     width: 113px;
+  }
+  .w-\[280px\] {
+    width: 280px;
   }
   .w-\[calc\(100\%-60px\)\] {
     width: calc(100% - 60px);
@@ -1224,6 +1233,9 @@
   }
   .flex-wrap {
     flex-wrap: wrap;
+  }
+  .items-baseline {
+    align-items: baseline;
   }
   .items-center {
     align-items: center;
@@ -2413,6 +2425,9 @@
     --tw-blur: blur(8px);
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
+  .filter {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
   .backdrop-blur {
     --tw-backdrop-blur: blur(8px);
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
@@ -2604,6 +2619,12 @@
     .aria-current\:hover\:bg-ink-strong[aria-current="true"]:hover {
       background-color: var(--color-ink-strong);
     }
+  }
+  .aria-pressed\:bg-ink[aria-pressed="true"] {
+    background-color: var(--color-ink);
+  }
+  .aria-pressed\:text-surface[aria-pressed="true"] {
+    color: var(--color-surface);
   }
   .data-\[open\=true\]\:border-line-accent[data-open="true"] {
     border-color: var(--color-line-accent);
@@ -2970,6 +2991,9 @@
     .xl\:h-180 {
       height: calc(var(--spacing) * 180);
     }
+    .xl\:h-\[352px\] {
+      height: 352px;
+    }
     .xl\:h-auto {
       height: auto;
     }
@@ -3096,6 +3120,9 @@
     .xl\:translate-x-0 {
       --tw-translate-x: 0px;
       translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+    .xl\:scroll-px-0 {
+      scroll-padding-inline: 0px;
     }
     .xl\:auto-rows-\[109\.4px\] {
       grid-auto-rows: 109.4px;
@@ -3270,6 +3297,9 @@
     }
     .xl\:gap-y-5 {
       row-gap: calc(var(--spacing) * 5);
+    }
+    .xl\:gap-y-8 {
+      row-gap: calc(var(--spacing) * 8);
     }
     :where(.xl\:divide-y > :not(:last-child)) {
       --tw-divide-y-reverse: 0;
@@ -3490,6 +3520,9 @@
     }
     .xl\:p-\[22px\] {
       padding: 22px;
+    }
+    .xl\:px-0 {
+      padding-inline: 0px;
     }
     .xl\:px-3 {
       padding-inline: calc(var(--spacing) * 3);
@@ -3798,6 +3831,10 @@
     .xl\:text-\[15px\]\/\[22\.5px\] {
       font-size: 15px;
       line-height: 22.5px;
+    }
+    .xl\:text-\[15px\]\/\[23px\] {
+      font-size: 15px;
+      line-height: 23px;
     }
     .xl\:text-\[16px\]\/\[21\.86px\] {
       font-size: 16px;

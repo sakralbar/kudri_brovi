@@ -1,0 +1,153 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 22s. «Наши работы» — desktop 363:8527 / mobile 363:9385
+     Галерея работ с фильтром по технике окрашивания.
+     Desktop: секция 1440 × 1292 (py 120), inner 1200 gap 32: H2 48/51,84,
+     ряд чипов 44 px (gap 8), сетка 4 × 282 (gap-x 24 / gap-y 32), 2 ряда
+     (8 работ), кнопка «Все работы» 345 × 52 по центру.
+     Mobile: секция 375 × 728 (padding 64), gap 16: H2 30/33,6 (поля 20),
+     чипы 48 px в горизонтальном скролле (gap 8), карусель карточек
+     280 × 386 (gap 12, подглядывает следующая), точки 8 px (активная
+     22 × 8, accent) и кнопка «Все работы» 335 × 52.
+     Карточка: фото 282 × 352 (mobile 280 × 350), r28, --gradient-photo,
+     пилюля «Фото» 60 × 33 по центру внизу (16 px от кромки); подпись 24 px
+     (padding 10, gap 12): услуга 16/24 SemiBold ink, мастер 15/23 muted
+     (mobile 16/24). В макете 8 работ на десктопе и 6 в мобильной
+     карусели (повторы-заглушки) — здесь один набор из 8, поэтому точек
+     на мобайле 8 (см. п. 10.6 плана).
+     Фильтр — src/js/works-filter.js: чипы <button aria-pressed> скрывают
+     карточки по data-service, «Все» сбрасывает; после фильтра скрипт
+     просит result-slider.js пересчитать точки (событие
+     result-slider:refresh). Без JS видны все карточки, чипы неактивны.
+     Лайтбокса нет: состояния просмотра есть только в v1 (не берём).
+     Семантика: ul → li → figure + figcaption; фото — div role="img".
+     Фон секции (--gradient-works) — этап D, как у блоков 19–21.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="py-16 xl:py-section" id="works" aria-labelledby="works-title">
+  <div class="container-page flex flex-col gap-4 xl:gap-8">
+    <h2 class="h2" id="works-title">Наши работы</h2>
+
+    <!-- Фильтр: чипы-кнопки, на мобайле горизонтальный скролл -->
+    <div class="-mx-5 flex gap-2 overflow-x-auto px-5 scroll-px-5 [&::-webkit-scrollbar]:hidden xl:mx-0 xl:overflow-visible xl:px-0"
+         role="group" aria-label="Фильтр работ" data-works-filter>
+      <button class="chip min-h-12 shrink-0 text-accent-deep aria-pressed:bg-ink aria-pressed:text-surface xl:min-h-11" type="button" aria-pressed="true" data-work-filter="all">Все</button>
+      <button class="chip min-h-12 shrink-0 text-accent-deep aria-pressed:bg-ink aria-pressed:text-surface xl:min-h-11" type="button" aria-pressed="false" data-work-filter="airtouch">AirTouch</button>
+      <button class="chip min-h-12 shrink-0 text-accent-deep aria-pressed:bg-ink aria-pressed:text-surface xl:min-h-11" type="button" aria-pressed="false" data-work-filter="balayage">Балаяж</button>
+      <button class="chip min-h-12 shrink-0 text-accent-deep aria-pressed:bg-ink aria-pressed:text-surface xl:min-h-11" type="button" aria-pressed="false" data-work-filter="blond">Блонд</button>
+      <button class="chip min-h-12 shrink-0 text-accent-deep aria-pressed:bg-ink aria-pressed:text-surface xl:min-h-11" type="button" aria-pressed="false" data-work-filter="tonirovanie">Тонирование</button>
+      <button class="chip min-h-12 shrink-0 text-accent-deep aria-pressed:bg-ink aria-pressed:text-surface xl:min-h-11" type="button" aria-pressed="false" data-work-filter="shatush">Шатуш</button>
+      <button class="chip min-h-12 shrink-0 text-accent-deep aria-pressed:bg-ink aria-pressed:text-surface xl:min-h-11" type="button" aria-pressed="false" data-work-filter="ombre">Омбре</button>
+    </div>
+
+    <!-- Слайдер/сетка работ: на мобайле карусель с точками, с xl — сетка 4 × 2 -->
+    <div data-result-slider>
+      <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 scroll-px-5 [&::-webkit-scrollbar]:hidden xl:mx-0 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:gap-y-8 xl:overflow-visible xl:px-0 xl:scroll-px-0"
+          tabindex="0" aria-label="Работы студии" data-result-track data-works-list>
+
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="airtouch">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: AirTouch, мастер Мария К. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">AirTouch</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Мария К.</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="balayage">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: Балаяж, мастер Елена С. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">Балаяж</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Елена С.</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="blond">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: Блонд, мастер Мария К. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">Блонд</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Мария К.</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="tonirovanie">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: Тонирование, мастер Анна Л. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">Тонирование</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Анна Л.</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="shatush">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: Шатуш, мастер Елена С. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">Шатуш</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Елена С.</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="ombre">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: Омбре, мастер Анна Л. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">Омбре</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Анна Л.</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <!-- 7–8: повторы-заглушки второй строки десктопной сетки (как в макете) -->
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="blond">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: Блонд, мастер Елена С. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">Блонд</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Елена С.</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="w-[280px] shrink-0 snap-start xl:w-auto" data-service="airtouch">
+          <figure class="flex flex-col gap-3">
+            <div class="flex h-[350px] items-end justify-center rounded-[28px] bg-(image:--gradient-photo) pb-4 xl:h-[352px]" role="img" aria-label="Фото работы: AirTouch, мастер Анна Л. (заглушка)">
+              <span class="inline-flex h-[33px] w-15 items-center justify-center rounded-pill bg-surface text-[14px]/[19.12px] font-semibold text-muted">Фото</span>
+            </div>
+            <figcaption class="flex items-baseline justify-between gap-3 px-2.5">
+              <span class="text-[16px]/[24px] font-semibold text-ink">AirTouch</span>
+              <span class="text-[16px]/[24px] text-muted xl:text-[15px]/[23px]">Анна Л.</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+
+      <!-- Точки-пагинация (мобайл): создаются скриптом по числу видимых карточек -->
+      <div class="mt-4 flex justify-center gap-2 xl:hidden" role="group" aria-label="Переключение работ" data-result-dots-label="работе" data-result-dots></div>
+    </div>
+
+    <div class="flex justify-center pt-2 xl:pt-0">
+      <a class="inline-flex h-13 w-full items-center justify-center rounded-pill border border-accent bg-surface font-body text-[16px]/[15px] font-semibold tracking-[-0.08px] text-shadow-tint transition-colors hover:border-accent-deep hover:bg-surface-soft xl:w-[345px]" href="#">Все работы</a>
+    </div>
+  </div>
+</section>
+

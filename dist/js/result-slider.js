@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
-   Блоки 11, 13 и 14. Один скрипт на все слайдеры страницы:
-   «Результат: фото до и после» (11), «Кто проводит процедуру» (13)
-   и «Отзывы о HydraFacial» (14).
+   Блоки 11, 13, 14 и 22. Один скрипт на все слайдеры страницы:
+   «Результат: фото до и после» (11), «Кто проводит процедуру» (13),
+   «Отзывы о HydraFacial» (14) и «Наши работы» (22).
    Разметка: любой контейнер [data-result-slider] (их может быть
    несколько), внутри — трек [data-result-track] (обычный
    scroll-snap-контейнер), кнопки [data-result-prev] /
@@ -11,6 +11,9 @@
    обновляет подпись «1–2 из N», включает/выключает стрелки на краях
    и подсвечивает активную точку (сами точки создаются по числу
    карточек, если контейнер [data-result-dots] есть в разметке).
+   Фильтр работ (src/js/works-filter.js) присылает событие
+   result-slider:refresh: точки пересобираются по видимым карточкам
+   (hidden), обработчики повторно не навешиваются.
    Без JS трек скроллится пальцем/колесом и клавиатурой (tabindex).
    ═══════════════════════════════════════════════════════════════ */
 (() => {
@@ -20,54 +23,67 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const behavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
 
-  for (const root of roots) {
+  const init = (root) => {
     const track = root.querySelector('[data-result-track]');
-    const slides = track ? Array.from(track.children) : [];
-    if (!track || slides.length < 2) continue;
+    if (!track) return;
+
+    const state =
+      root.__resultSlider ||
+      (root.__resultSlider = { bound: false, dots: [], frame: 0 });
 
     const prev = root.querySelector('[data-result-prev]');
     const next = root.querySelector('[data-result-next]');
     const counter = root.querySelector('[data-result-counter]');
     const dotsBox = root.querySelector('[data-result-dots]');
-    const dots = [];
 
-    let frame = 0;
+    // после фильтра часть карточек скрыта (hidden) — считаем только видимые
+    state.slides = Array.from(track.children).filter((slide) => !slide.hidden);
+    if (!state.slides.length) return;
 
     const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-    const step = () => slides[0].getBoundingClientRect().width + gap();
-    const perView = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
+    const step = () => state.slides[0].getBoundingClientRect().width + gap();
+    const perView = () =>
+      Math.max(1, Math.round((track.clientWidth + gap()) / step()));
     const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
     const index = () =>
-      Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / step())));
+      Math.min(
+        state.slides.length - 1,
+        Math.max(0, Math.round(track.scrollLeft / step())),
+      );
 
-    const goTo = (i) => {
+    state.goTo = (i) => {
       track.scrollTo({ left: i * step(), behavior: behavior() });
     };
 
-    const go = (direction) => {
-      track.scrollBy({ left: direction * perView() * step(), behavior: behavior() });
+    state.go = (direction) => {
+      track.scrollBy({
+        left: direction * perView() * step(),
+        behavior: behavior(),
+      });
     };
 
-    const update = () => {
-      frame = 0;
+    state.update = () => {
+      state.frame = 0;
 
-      const first = Math.min(slides.length, Math.round(track.scrollLeft / step()) + 1);
-      const last = Math.min(slides.length, first + perView() - 1);
+      const total = state.slides.length;
+      const size = step() || 1;
+      const first = Math.min(total, Math.round(track.scrollLeft / size) + 1);
+      const last = Math.min(total, first + perView() - 1);
 
       if (counter) {
         counter.textContent =
           last > first
-            ? `${first}–${last} из ${slides.length}`
-            : `${first} из ${slides.length}`;
+            ? `${first}–${last} из ${total}`
+            : `${first} из ${total}`;
       }
 
       if (prev) prev.disabled = track.scrollLeft <= 1;
       if (next) next.disabled = track.scrollLeft >= maxScroll() - 1;
 
-      if (dots.length) {
+      if (state.dots.length) {
         const active = index();
 
-        dots.forEach((dot, i) => {
+        state.dots.forEach((dot, i) => {
           const isActive = i === active;
 
           dot.classList.toggle('w-[22px]', isActive);
@@ -81,32 +97,66 @@
       }
     };
 
-    const scheduleUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    state.scheduleUpdate = () => {
+      if (!state.frame) {
+        state.frame = requestAnimationFrame(() => state.update());
+      }
     };
 
     if (dotsBox) {
+      dotsBox.replaceChildren();
+      state.dots = [];
+
       const label = dotsBox.dataset.resultDotsLabel || 'элементу';
 
-      slides.forEach((slide, i) => {
+      state.slides.forEach((slide, i) => {
         const dot = document.createElement('button');
 
         dot.type = 'button';
-        dot.className = 'h-2 w-2 rounded-pill bg-dot-idle transition-[width,background-color]';
+        dot.className =
+          'h-2 w-2 rounded-pill bg-dot-idle transition-[width,background-color]';
         dot.setAttribute('aria-label', `Перейти к ${label} ${i + 1}`);
-        dot.addEventListener('click', () => goTo(i));
+        dot.addEventListener('click', () =>
+          root.__resultSlider?.goTo(i),
+        );
 
         dotsBox.append(dot);
-        dots.push(dot);
+        state.dots.push(dot);
       });
     }
 
-    prev?.addEventListener('click', () => go(-1));
-    next?.addEventListener('click', () => go(1));
+    if (!state.bound) {
+      state.bound = true;
 
-    track.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
+      prev?.addEventListener('click', () => root.__resultSlider?.go(-1));
+      next?.addEventListener('click', () => root.__resultSlider?.go(1));
 
-    update();
-  }
+      track.addEventListener(
+        'scroll',
+        () => root.__resultSlider?.scheduleUpdate(),
+        { passive: true },
+      );
+      window.addEventListener('resize', () =>
+        root.__resultSlider?.scheduleUpdate(),
+      );
+    }
+
+    state.update();
+  };
+
+  // пересчёт после фильтра работ: точки пересобираются по видимым карточкам
+  document.addEventListener('result-slider:refresh', (event) => {
+    const root =
+      event.target instanceof Element
+        ? event.target.closest('[data-result-slider]')
+        : null;
+    if (!root) return;
+
+    const track = root.querySelector('[data-result-track]');
+    if (track) track.scrollLeft = 0;
+
+    init(root);
+  });
+
+  roots.forEach(init);
 })();

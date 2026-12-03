@@ -13,71 +13,71 @@
      CTA во всю ширину; текст CTA и часть формулировок — как в мобильном
      фрейме (в DOM обе подписи кнопки, показ по брейкпоинту).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="bg-surface-dawn bg-[image:var(--gradient-consult)] py-16 xl:py-section-bleed" aria-labelledby="consultation-title">
+<section class="bg-surface-dawn bg-(image:--gradient-consult) py-16 xl:py-section-bleed" aria-labelledby="consultation-title">
   <div class="container-page">
-    <div class="grid gap-3.5 xl:grid-cols-[minmax(0,470fr)_minmax(0,658fr)] xl:items-start xl:gap-8 min-[1440px]:gap-[72px]">
-      <img class="h-[280px] w-full rounded-2xl object-cover object-center xl:h-[708px]"
+    <div class="grid gap-3.5 xl:grid-cols-[minmax(0,470fr)_minmax(0,658fr)] xl:items-start xl:gap-8 min-[1440px]:gap-18">
+      <img class="h-70 w-full rounded-2xl object-cover object-center xl:h-177"
            src="assets/consultation-waiting.jpg" width="786" height="1320" loading="lazy"
            alt="Зона ожидания студии Kudri Brovi">
 
       <div class="flex flex-col gap-3.5 xl:gap-0">
         <h2 class="h2 pt-3.5 xl:pt-0" id="consultation-title">Бесплатная консультация<br>косметолога</h2>
 
-        <p class="max-w-[600px] text-[16px]/[26.4px] text-ink-soft xl:mt-[23px] xl:text-[17px]/[28.9px]">
+        <p class="max-w-150 text-[16px]/[26.4px] text-ink-soft xl:mt-5.75 xl:text-[17px]/[28.9px]">
           Если сомневаетесь, подойдёт ли вам HydraFacial, начните с консультации. Косметолог посмотрит кожу,
           расскажет, какой результат реально получить, и подберёт уход. Решение о процедуре вы принимаете сами.
         </p>
 
         <div class="flex flex-wrap gap-2 pt-1.5 xl:mt-6 xl:gap-2.5 xl:pt-0">
-          <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-[18px]">
+          <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-4.5">
             <svg width="20" height="20" class="text-accent" aria-hidden="true"><use href="#i-chip-clock-20"/></svg>
             15–30 минут
           </span>
 
-          <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-[18px]">
+          <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-4.5">
             <svg width="20" height="20" class="text-accent" aria-hidden="true"><use href="#i-chip-free-20"/></svg>
             Бесплатно
           </span>
 
-          <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-[18px]">
+          <span class="chip border-line bg-surface/75 px-3.5 [&_svg]:size-5 xl:px-4.5">
             <svg width="20" height="20" class="text-accent" aria-hidden="true"><use href="#i-chip-day-20"/></svg>
             В день процедуры или отдельно
           </span>
         </div>
 
-        <h3 class="pt-[15px] font-body text-[19px]/[25.6px] font-bold text-ink xl:mt-8 xl:pt-0">На консультации косметолог</h3>
+        <h3 class="pt-3.75 font-body text-[19px]/[25.6px] font-bold text-ink xl:mt-8 xl:pt-0">На консультации косметолог</h3>
 
         <ul class="grid gap-2.5 pb-2.5 xl:mt-3.5 xl:auto-rows-[109.4px] xl:grid-cols-2 xl:gap-3.5 xl:pb-0">
-          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-4.5 xl:pt-4.25">
             <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
-              <svg class="size-6 xl:size-[26px]"><use href="#i-consult-skin"/></svg>
+              <svg class="size-6 xl:size-6.5"><use href="#i-consult-skin"/></svg>
             </span>
             <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Осмотрит кожу и определит её тип и состояние</p>
           </li>
 
-          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-4.5 xl:pt-4.25">
             <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
-              <svg class="size-6 xl:size-[26px]"><use href="#i-consult-contra"/></svg>
+              <svg class="size-6 xl:size-6.5"><use href="#i-consult-contra"/></svg>
             </span>
             <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Уточнит противопоказания</p>
           </li>
 
-          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-4.5 xl:pt-4.25">
             <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
-              <svg class="size-6 xl:size-[26px]"><use href="#i-consult-program"/></svg>
+              <svg class="size-6 xl:size-6.5"><use href="#i-consult-program"/></svg>
             </span>
             <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Подберёт уход HydraFacial под вашу задачу</p>
           </li>
 
-          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-[18px] xl:pt-[17px]">
+          <li class="flex items-center gap-3.5 rounded-lg border border-line bg-surface/80 py-3 pl-3 pr-3.5 xl:gap-4 xl:border-surface/95 xl:bg-surface/70 xl:px-5 xl:pb-4.5 xl:pt-4.25">
             <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
-              <svg class="size-6 xl:size-[26px]"><use href="#i-consult-answers"/></svg>
+              <svg class="size-6 xl:size-6.5"><use href="#i-consult-answers"/></svg>
             </span>
             <p class="text-[16px]/[22.4px] font-medium text-ink xl:text-[17px]/[23.8px] xl:font-normal xl:text-ink-strong">Ответит на вопросы о процедуре и уходе после</p>
           </li>
         </ul>
 
-        <a class="btn btn--secondary w-full px-6 xl:mt-8 xl:w-[409px] xl:px-[30px] xl:[--btn-h:60px]" href="#">
+        <a class="btn btn--secondary w-full px-6 xl:mt-8 xl:w-102.25 xl:px-7.5 xl:[--btn-h:60px]" href="#">
           <span class="xl:hidden">Бесплатная консультация</span>
           <span class="hidden xl:inline">Записаться на бесплатную консультацию</span>
         </a>

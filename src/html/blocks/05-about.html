@@ -12,11 +12,11 @@
      Фон — срез общего слоя Background / Hero: фиолетовый блик слева сверху
      и голубой снизу слева (--gradient-about / --gradient-about-desktop).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="bg-surface-shell bg-[image:var(--gradient-about)] py-18 xl:bg-[image:var(--gradient-about-desktop)] xl:py-section" aria-labelledby="about-title">
+<section class="bg-surface-shell bg-(image:--gradient-about) py-18 xl:bg-(image:--gradient-about-desktop) xl:py-section" aria-labelledby="about-title">
   <div class="container-page">
     <h2 class="h2 h2--lead" id="about-title">Что за процедура HydraFacial</h2>
 
-    <div class="mt-4 grid gap-4 xl:mt-14 xl:-ml-gutter xl:grid-cols-[minmax(0,676fr)_minmax(0,556fr)] xl:gap-x-10 xl:gap-y-5 min-[1440px]:gap-x-[88px]">
+    <div class="mt-4 grid gap-4 xl:mt-14 xl:-ml-gutter xl:grid-cols-[minmax(0,676fr)_minmax(0,556fr)] xl:gap-x-10 xl:gap-y-5 min-[1440px]:gap-x-22">
       <p class="font-body text-[18px]/[1.55] text-ink xl:col-start-2 xl:row-start-1 xl:text-[24px]/[34.8px]">
         Многоэтапная аппаратная процедура для глубокого очищения, увлажнения и обновления кожи.
         HydraFacial сочетает очищение пор, мягкое отшелушивание и насыщение кожи активными компонентами.
@@ -24,7 +24,7 @@
 
       <!-- placeholder: в макете здесь «Заглушка / Фото процедуры» 676 × 640 -->
       <figure class="xl:col-start-1 xl:row-span-3 xl:row-start-1">
-        <img class="h-[320px] w-full rounded-xl object-cover xl:h-[640px] xl:rounded-l-none xl:rounded-r-3xl"
+        <img class="h-80 w-full rounded-xl object-cover xl:h-160 xl:rounded-l-none xl:rounded-r-3xl"
              src="assets/hydrafacial-procedure.jpg" width="934" height="1400" loading="lazy"
              alt="Косметолог проводит процедуру HydraFacial в кабинете студии Kudri Brovi">
       </figure>
@@ -35,25 +35,25 @@
         выглядит более свежим, гладким и ухоженным.
       </p>
 
-      <ul class="divide-y divide-surface-mist border-y border-surface-mist xl:col-start-2 xl:row-start-3 xl:pt-[17px]">
-        <li class="flex items-start gap-4 py-[18px] xl:gap-5 xl:py-5">
-          <svg class="size-[30px] shrink-0 text-accent" aria-hidden="true"><use href="#i-about-pores"/></svg>
+      <ul class="divide-y divide-surface-mist border-y border-surface-mist xl:col-start-2 xl:row-start-3 xl:pt-4.25">
+        <li class="flex items-start gap-4 py-4.5 xl:gap-5 xl:py-5">
+          <svg class="size-7.5 shrink-0 text-accent" aria-hidden="true"><use href="#i-about-pores"/></svg>
           <div class="flex flex-col gap-1">
             <h3 class="font-body text-[18px]/[1.35] font-bold text-ink xl:text-[19px]/[25.65px]">Чистые поры</h3>
             <p class="text-[16px]/[26.4px] text-ink-soft xl:leading-[27.2px]">Вакуум бережно вытягивает загрязнения и излишки себума</p>
           </div>
         </li>
 
-        <li class="flex items-start gap-4 py-[18px] xl:gap-5 xl:py-5">
-          <svg class="size-[30px] shrink-0 text-accent" aria-hidden="true"><use href="#i-about-glow"/></svg>
+        <li class="flex items-start gap-4 py-4.5 xl:gap-5 xl:py-5">
+          <svg class="size-7.5 shrink-0 text-accent" aria-hidden="true"><use href="#i-about-glow"/></svg>
           <div class="flex flex-col gap-1">
             <h3 class="font-body text-[18px]/[1.35] font-bold text-ink xl:text-[19px]/[25.65px]">Гладкая кожа</h3>
             <p class="text-[16px]/[26.4px] text-ink-soft xl:leading-[27.2px]">Насадка снимает ороговевшие клетки без агрессивных кислот</p>
           </div>
         </li>
 
-        <li class="flex items-start gap-4 py-[18px] xl:gap-5 xl:py-5">
-          <svg class="size-[30px] shrink-0 text-accent" aria-hidden="true"><use href="#i-about-moisture"/></svg>
+        <li class="flex items-start gap-4 py-4.5 xl:gap-5 xl:py-5">
+          <svg class="size-7.5 shrink-0 text-accent" aria-hidden="true"><use href="#i-about-moisture"/></svg>
           <div class="flex flex-col gap-1">
             <h3 class="font-body text-[18px]/[1.35] font-bold text-ink xl:text-[19px]/[25.65px]">Увлажнение</h3>
             <p class="text-[16px]/[26.4px] text-ink-soft xl:leading-[27.2px]">Активные компоненты попадают в кожу сразу после очищения</p>

@@ -5,6 +5,7 @@
 `макеты/maket_kudri-brovi.fig` (фреймы с пометкой **v2**).
 
 Подробный план вёрстки, токены, состав блоков и прогресс — в **[PLAN-hydrafacial.md](PLAN-hydrafacial.md)**.
+План страницы раздела «Окрашивание волос» (переиспользование блоков и новые секции) — в **[PLAN-okrashivanie-volos.md](PLAN-okrashivanie-volos.md)**.
 
 ## Правила вёрстки (коротко)
 

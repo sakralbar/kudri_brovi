@@ -7,10 +7,12 @@
        • два и больше (363:1043) — сетка 3 × 2 из вертикальных карточек
          384 × 744,9 (фото 354 × 300 сверху); на мобайле (363:1356) —
          слайдер из карточек 312 с точками-пагинацией.
-     Переключение сделано по числу карточек (`:only-child` / `:has()`),
-     без класса-модификатора: количество приходит из данных, и блок сам
-     выбирает раскладку. В статике свёрстаны 3 карточки (как в блоках 7/12:
-     база + рабочая прокрутка), состояние «6» проверено клонированием.
+     Переключение без класса-модификатора и без скриптов: до 1280 — карусель
+     из макета (карточки 312, точки), с 1280 — автозаполнение по ширине
+     (три карточки делят ряд поровну, две встают по 416 по центру), а одинокая
+     карточка (единственная или последняя в неполном ряду) становится широкой
+     856 в горизонтальном виде — см. [data-cards] в main.css.
+     В статике свёрстаны 3 карточки, состояние «6» проверено клонированием.
      Секция: мобайл — surface-dawn + два блика (gradient-specialists),
      padding 64/64; десктоп — срез общего слоя Background / Procedure
      (gradient-specialists-desktop), padding сверху 0 (ритм даёт нижний
@@ -34,12 +36,12 @@
     </p>
 
     <div class="mt-4.5 xl:mt-14" data-result-slider>
-      <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 pt-2.5 scroll-px-5 scrollbar-none md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-0 md:scroll-px-0 xl:grid-cols-3 xl:has-[>li:only-child]:flex xl:has-[>li:only-child]:justify-center [&::-webkit-scrollbar]:hidden"
-          data-specialists tabindex="0" aria-label="Специалисты студии" data-result-track>
+      <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 pt-2.5 scroll-px-5 scrollbar-none md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-0 md:scroll-px-0 xl:flex xl:flex-wrap xl:justify-center [&::-webkit-scrollbar]:hidden"
+          data-cards data-specialists tabindex="0" aria-label="Специалисты студии" data-result-track>
         <!-- Специалист 1 — заглушка макета, данные придут из CMS -->
-        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:only:w-214">
-          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass [li:only-child_&]:xl:flex-row [li:only-child_&]:xl:p-3.5">
-            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75 [li:only-child_&]:xl:h-auto [li:only-child_&]:xl:w-100 [li:only-child_&]:xl:self-stretch">
+        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
+          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass">
+            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75">
               <span class="text-accent/55" aria-hidden="true">
                 <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
               </span>
@@ -49,7 +51,7 @@
               </span>
             </figure>
 
-            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5 [li:only-child_&]:xl:flex-1 [li:only-child_&]:xl:pl-7 [li:only-child_&]:xl:pt-3.5">
+            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5" data-card-body>
               <div class="flex flex-wrap items-center justify-between gap-x-5.5 gap-y-2.5">
                 <h3 class="font-display text-[26px]/[29.9px] font-medium tracking-[-0.65px] text-ink">Имя Фамилия</h3>
                 <p class="w-fit rounded-pill bg-surface-soft px-3.5 py-1.25 text-[15px]/[20.5px] font-semibold text-accent-deep xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
@@ -93,9 +95,9 @@
         </li>
 
         <!-- Специалист 2 — заглушка макета, данные придут из CMS -->
-        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:only:w-214">
-          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass [li:only-child_&]:xl:flex-row [li:only-child_&]:xl:p-3.5">
-            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75 [li:only-child_&]:xl:h-auto [li:only-child_&]:xl:w-100 [li:only-child_&]:xl:self-stretch">
+        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
+          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass">
+            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75">
               <span class="text-accent/55" aria-hidden="true">
                 <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
               </span>
@@ -105,7 +107,7 @@
               </span>
             </figure>
 
-            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5 [li:only-child_&]:xl:flex-1 [li:only-child_&]:xl:pl-7 [li:only-child_&]:xl:pt-3.5">
+            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5" data-card-body>
               <div class="flex flex-wrap items-center justify-between gap-x-5.5 gap-y-2.5">
                 <h3 class="font-display text-[26px]/[29.9px] font-medium tracking-[-0.65px] text-ink">Имя Фамилия</h3>
                 <p class="w-fit rounded-pill bg-surface-soft px-3.5 py-1.25 text-[15px]/[20.5px] font-semibold text-accent-deep xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
@@ -149,9 +151,9 @@
         </li>
 
         <!-- Специалист 3 — заглушка макета, данные придут из CMS -->
-        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:only:w-214">
-          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass [li:only-child_&]:xl:flex-row [li:only-child_&]:xl:p-3.5">
-            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75 [li:only-child_&]:xl:h-auto [li:only-child_&]:xl:w-100 [li:only-child_&]:xl:self-stretch">
+        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
+          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass">
+            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75">
               <span class="text-accent/55" aria-hidden="true">
                 <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
               </span>
@@ -161,7 +163,7 @@
               </span>
             </figure>
 
-            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5 [li:only-child_&]:xl:flex-1 [li:only-child_&]:xl:pl-7 [li:only-child_&]:xl:pt-3.5">
+            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5" data-card-body>
               <div class="flex flex-wrap items-center justify-between gap-x-5.5 gap-y-2.5">
                 <h3 class="font-display text-[26px]/[29.9px] font-medium tracking-[-0.65px] text-ink">Имя Фамилия</h3>
                 <p class="w-fit rounded-pill bg-surface-soft px-3.5 py-1.25 text-[15px]/[20.5px] font-semibold text-accent-deep xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">

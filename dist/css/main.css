@@ -2851,9 +2851,6 @@
     .xl\:mx-0 {
       margin-inline: 0px;
     }
-    .xl\:mx-3\.5 {
-      margin-inline: calc(var(--spacing) * 3.5);
-    }
     .xl\:ms-auto {
       margin-inline-start: auto;
     }
@@ -3137,9 +3134,6 @@
     .xl\:w-\[360px\] {
       width: 360px;
     }
-    .xl\:w-\[416px\] {
-      width: 416px;
-    }
     .xl\:w-\[calc\(\(100\%-24px\)\/2\)\] {
       width: calc((100% - 24px) / 2);
     }
@@ -3176,11 +3170,17 @@
     .xl\:max-w-165\.75 {
       max-width: calc(var(--spacing) * 165.75);
     }
+    .xl\:max-w-\[416px\] {
+      max-width: 416px;
+    }
     .xl\:max-w-none {
       max-width: none;
     }
     .xl\:min-w-0 {
       min-width: 0px;
+    }
+    .xl\:min-w-\[min\(100\%\,280px\)\] {
+      min-width: min(100%, 280px);
     }
     .xl\:flex-1 {
       flex: 1;
@@ -3190,6 +3190,12 @@
     }
     .xl\:shrink-0 {
       flex-shrink: 0;
+    }
+    .xl\:grow {
+      flex-grow: 1;
+    }
+    .xl\:basis-70 {
+      flex-basis: calc(var(--spacing) * 70);
     }
     .xl\:table-fixed {
       table-layout: fixed;
@@ -4253,15 +4259,6 @@
     .xl\:\[--btn-px\:30px\] {
       --btn-px: 30px;
     }
-    .xl\:only\:w-214:only-child {
-      width: calc(var(--spacing) * 214);
-    }
-    .xl\:has-\[\>li\:only-child\]\:flex:has( > li:only-child) {
-      display: flex;
-    }
-    .xl\:has-\[\>li\:only-child\]\:justify-center:has( > li:only-child) {
-      justify-content: center;
-    }
   }
   @media (width >= 1366px) {
     .min-\[1366px\]\:w-\[calc\(\(100\%-48px\)\/3\)\] {
@@ -4360,32 +4357,6 @@
   }
   .\[\&\>li\:nth-child\(-n\+2\)\:nth-last-child\(n\+3\)\]\:col-span-2 > li:nth-child(-n+2):nth-last-child(n+3) {
     grid-column: span 2 / span 2;
-  }
-  @media (width >= 1280px) {
-    li:only-child .\[li\:only-child_\&\]\:xl\:h-auto {
-      height: auto;
-    }
-    li:only-child .\[li\:only-child_\&\]\:xl\:w-100 {
-      width: calc(var(--spacing) * 100);
-    }
-    li:only-child .\[li\:only-child_\&\]\:xl\:flex-1 {
-      flex: 1;
-    }
-    li:only-child .\[li\:only-child_\&\]\:xl\:flex-row {
-      flex-direction: row;
-    }
-    li:only-child .\[li\:only-child_\&\]\:xl\:self-stretch {
-      align-self: stretch;
-    }
-    li:only-child .\[li\:only-child_\&\]\:xl\:p-3\.5 {
-      padding: calc(var(--spacing) * 3.5);
-    }
-    li:only-child .\[li\:only-child_\&\]\:xl\:pt-3\.5 {
-      padding-top: calc(var(--spacing) * 3.5);
-    }
-    li:only-child .\[li\:only-child_\&\]\:xl\:pl-7 {
-      padding-left: calc(var(--spacing) * 7);
-    }
   }
 }
 @font-face {
@@ -4926,6 +4897,32 @@
       height: 480px;
       transform: none;
       border-radius: 265px;
+    }
+  }
+}
+@layer utilities {
+  @media (min-width: 80rem) {
+    [data-cards] > li:last-child:nth-child(3n + 1) {
+      flex: 0 1 856px;
+      max-width: 856px;
+    }
+    [data-cards] > li:last-child:nth-child(3n + 1) > article {
+      flex-direction: row;
+      padding: 14px;
+    }
+    [data-cards] > li:last-child:nth-child(3n + 1) > article > figure {
+      width: 400px;
+      height: auto;
+      align-self: stretch;
+    }
+    [data-cards] > li:last-child:nth-child(3n + 1) [data-card-body] {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 14px;
+      padding-left: 28px;
+    }
+    [data-cards] > li:last-child:nth-child(3n + 1) [data-card-body] > :first-child {
+      margin-top: 0;
     }
   }
 }

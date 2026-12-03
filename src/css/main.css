@@ -1006,3 +1006,47 @@
     }
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Сетка карточек мастеров (блок 23) и специалистов (блок 13).
+   До 1280 — карусель из макета: её раскладка и поведение заданы
+   утилитами в разметке и src/js/result-slider.js, здесь не меняются.
+   С 1280 карточки делят ширину ряда поровну (280…416 px), свободное
+   место центрируется (justify-center + grow + max-w в разметке).
+   Если в последнем ряду остаётся одна карточка (единственная в списке
+   или 4-я, 7-я…), она становится широкой 856 px и переходит
+   в горизонтальный вид — как в макете HydraFacial (360:936).
+   При трёх колонках :last-child:nth-child(3n + 1) точно выделяет
+   такие случаи, поэтому скрипт и :has() не нужны.
+   ═══════════════════════════════════════════════════════════════ */
+@layer utilities {
+  @media (min-width: 80rem) {
+    [data-cards] > li:last-child:nth-child(3n + 1) {
+      flex: 0 1 856px;
+      max-width: 856px;
+    }
+
+    [data-cards] > li:last-child:nth-child(3n + 1) > article {
+      flex-direction: row;
+      padding: 14px;
+    }
+
+    [data-cards] > li:last-child:nth-child(3n + 1) > article > figure {
+      width: 400px;
+      height: auto;
+      align-self: stretch;
+    }
+
+    [data-cards] > li:last-child:nth-child(3n + 1) [data-card-body] {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 14px;
+      padding-left: 28px;
+    }
+
+    [data-cards] > li:last-child:nth-child(3n + 1) [data-card-body] > :first-child {
+      margin-top: 0;
+    }
+  }
+}
+

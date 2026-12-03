@@ -1,8 +1,10 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      Блок 23s. «Мастера» — desktop 363:8607 / mobile 363:9456
-     Карточки мастеров: на десктопе — 2 в ряд по центру (третья переносится
-     во второй ряд), на мобайле — карусель портретных карточек 300 × 531
-     с точками.
+     Карточки мастеров: на мобайле — карусель портретных карточек 300 × 531
+     с точками (как в макете, src/js/result-slider.js); с 1280 — автозаполнение
+     по ширине: три карточки делят ряд поровну, две встают по 416 по центру,
+     одинокая (единственная или последняя в неполном ряду) — широкая 856
+     в горизонтальном виде, как в макете HydraFacial (main.css, [data-cards]).
      Desktop: секция без верхнего паддинга, pb 120 (ритм даёт «Наши
      работы»), inner 1200 gap 56; H2 48/51,84; карточка 416 × 680,9, r28,
      белый 88 % + blur 20, обводка line, padding 14 / 14 / 28; фото 386 × 300
@@ -18,10 +20,10 @@
      (--gradient-photo-shade) — на нём имя белое 26/30 и роль 175 × 32;
      статистика 274 × 68 (верхняя линия surface-mist); кнопка 274 × 56
      «Записаться к мастеру»; точки 8 px (активная 22 × 8, accent) — 3 шт.
-     Данные: 3 мастера (как в мобильном фрейме); на десктопе первые две
-     карточки образуют ряд 856 px по центру, третья переносится во второй
-     ряд (см. п. 10.5 плана) — при двух реальных мастерах блок совпадает
-     с макетом 1:1. Тексты/плашки — заглушки макета.
+     Данные: 3 мастера (как в мобильном фрейме): на десктопе это ряд из трёх
+     карточек по 384 (сетка 1200), второй ряд не появляется (п. 10.5 плана
+     обновлён). При двух мастерах ряд 856 по центру совпадает с макетом 1:1.
+     Тексты/плашки — заглушки макета.
      Слайдер и точки — общий src/js/result-slider.js (data-result-*).
      Семантика: section > h2, карточка — article с h3, статистика — dl,
      кнопка — заглушка href="#".
@@ -39,8 +41,8 @@
     <!-- Карусель (мобайл) / сетка 2 в ряд по центру (десктоп) -->
     <div data-result-slider>
       <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-1 pb-8 scroll-px-5 [&::-webkit-scrollbar]:hidden xl:mx-0 xl:flex-wrap xl:justify-center xl:gap-6 xl:overflow-visible xl:px-0 xl:pt-0 xl:pb-0 xl:scroll-px-0"
-          tabindex="0" aria-label="Мастера студии" data-result-track>
-        <li class="w-[300px] shrink-0 snap-start xl:w-[416px]">
+          data-cards tabindex="0" aria-label="Мастера студии" data-result-track>
+        <li class="w-[300px] shrink-0 snap-start xl:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
           <article class="relative flex h-full flex-col gap-3.5 rounded-[22px] border border-line bg-surface p-3 pb-5 shadow-[0_18px_36px_-12px_rgb(42_38_39_/_0.18)] xl:gap-0 xl:rounded-[28px] xl:bg-surface-veil xl:p-3.5 xl:pb-7 xl:shadow-none xl:backdrop-blur-glass">
             <figure class="relative flex h-[345px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-(image:--gradient-photo) xl:h-[300px] xl:rounded-[20px]">
               <span class="absolute left-1/2 top-[101px] -translate-x-1/2 text-avatar-line xl:static xl:translate-x-0 xl:text-line-accent" aria-hidden="true">
@@ -57,50 +59,52 @@
             </figure>
 
             <!-- имя и роль: на мобайле поверх фото, с xl — под фото -->
-            <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
-              <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
+            <div class="flex flex-1 flex-col gap-3.5 xl:gap-0 xl:px-3.5" data-card-body>
+              <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
+                <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
 
-              <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
-                <span class="xl:hidden">Стилист-колорист</span>
-                <span class="hidden xl:inline">Косметолог-эстетист</span>
+                <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
+                  <span class="xl:hidden">Стилист-колорист</span>
+                  <span class="hidden xl:inline">Косметолог-эстетист</span>
+                </p>
+              </div>
+
+              <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
+                <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                  <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
+                    <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
+                  </div>
+                </div>
+
+                <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                  <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
+                    <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
+                  </div>
+                </div>
+              </dl>
+
+              <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mt-[15px] xl:block">
+                Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
               </p>
+
+              <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
+                <span class="xl:hidden">Записаться к мастеру</span>
+                <span class="hidden xl:inline">Записаться к специалисту</span>
+
+                <span class="btn__icon ms-auto" aria-hidden="true">
+                  <svg width="18" height="18"><use href="#i-calendar"/></svg>
+                </span>
+              </a>
             </div>
-
-            <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mx-3.5 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
-              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
-
-                <div class="flex min-w-0 flex-col">
-                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
-                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
-                </div>
-              </div>
-
-              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
-
-                <div class="flex min-w-0 flex-col">
-                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
-                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
-                </div>
-              </div>
-            </dl>
-
-            <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mx-3.5 xl:mt-[15px] xl:block">
-              Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
-            </p>
-
-            <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
-              <span class="xl:hidden">Записаться к мастеру</span>
-              <span class="hidden xl:inline">Записаться к специалисту</span>
-
-              <span class="btn__icon ms-auto" aria-hidden="true">
-                <svg width="18" height="18"><use href="#i-calendar"/></svg>
-              </span>
-            </a>
           </article>
         </li>
-        <li class="w-[300px] shrink-0 snap-start xl:w-[416px]">
+        <li class="w-[300px] shrink-0 snap-start xl:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
           <article class="relative flex h-full flex-col gap-3.5 rounded-[22px] border border-line bg-surface p-3 pb-5 shadow-[0_18px_36px_-12px_rgb(42_38_39_/_0.18)] xl:gap-0 xl:rounded-[28px] xl:bg-surface-veil xl:p-3.5 xl:pb-7 xl:shadow-none xl:backdrop-blur-glass">
             <figure class="relative flex h-[345px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-(image:--gradient-photo) xl:h-[300px] xl:rounded-[20px]">
               <span class="absolute left-1/2 top-[101px] -translate-x-1/2 text-avatar-line xl:static xl:translate-x-0 xl:text-line-accent" aria-hidden="true">
@@ -117,50 +121,52 @@
             </figure>
 
             <!-- имя и роль: на мобайле поверх фото, с xl — под фото -->
-            <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
-              <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
+            <div class="flex flex-1 flex-col gap-3.5 xl:gap-0 xl:px-3.5" data-card-body>
+              <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
+                <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
 
-              <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
-                <span class="xl:hidden">Стилист-колорист</span>
-                <span class="hidden xl:inline">Косметолог-эстетист</span>
+                <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
+                  <span class="xl:hidden">Стилист-колорист</span>
+                  <span class="hidden xl:inline">Косметолог-эстетист</span>
+                </p>
+              </div>
+
+              <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
+                <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                  <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
+                    <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
+                  </div>
+                </div>
+
+                <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                  <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
+                    <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
+                  </div>
+                </div>
+              </dl>
+
+              <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mt-[15px] xl:block">
+                Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
               </p>
+
+              <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
+                <span class="xl:hidden">Записаться к мастеру</span>
+                <span class="hidden xl:inline">Записаться к специалисту</span>
+
+                <span class="btn__icon ms-auto" aria-hidden="true">
+                  <svg width="18" height="18"><use href="#i-calendar"/></svg>
+                </span>
+              </a>
             </div>
-
-            <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mx-3.5 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
-              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
-
-                <div class="flex min-w-0 flex-col">
-                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
-                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
-                </div>
-              </div>
-
-              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
-
-                <div class="flex min-w-0 flex-col">
-                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
-                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
-                </div>
-              </div>
-            </dl>
-
-            <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mx-3.5 xl:mt-[15px] xl:block">
-              Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
-            </p>
-
-            <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
-              <span class="xl:hidden">Записаться к мастеру</span>
-              <span class="hidden xl:inline">Записаться к специалисту</span>
-
-              <span class="btn__icon ms-auto" aria-hidden="true">
-                <svg width="18" height="18"><use href="#i-calendar"/></svg>
-              </span>
-            </a>
           </article>
         </li>
-        <li class="w-[300px] shrink-0 snap-start xl:w-[416px]">
+        <li class="w-[300px] shrink-0 snap-start xl:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
           <article class="relative flex h-full flex-col gap-3.5 rounded-[22px] border border-line bg-surface p-3 pb-5 shadow-[0_18px_36px_-12px_rgb(42_38_39_/_0.18)] xl:gap-0 xl:rounded-[28px] xl:bg-surface-veil xl:p-3.5 xl:pb-7 xl:shadow-none xl:backdrop-blur-glass">
             <figure class="relative flex h-[345px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-(image:--gradient-photo) xl:h-[300px] xl:rounded-[20px]">
               <span class="absolute left-1/2 top-[101px] -translate-x-1/2 text-avatar-line xl:static xl:translate-x-0 xl:text-line-accent" aria-hidden="true">
@@ -177,47 +183,49 @@
             </figure>
 
             <!-- имя и роль: на мобайле поверх фото, с xl — под фото -->
-            <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
-              <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
+            <div class="flex flex-1 flex-col gap-3.5 xl:gap-0 xl:px-3.5" data-card-body>
+              <div class="absolute left-7 top-[271px] flex w-[175px] flex-col gap-2 xl:static xl:mt-[22px] xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-[22px] xl:gap-y-2.5">
+                <h3 class="font-display text-[26px]/[30px] font-medium text-surface xl:text-[26px]/[29.9px] xl:tracking-[-0.65px] xl:text-ink">Имя Фамилия</h3>
 
-              <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
-                <span class="xl:hidden">Стилист-колорист</span>
-                <span class="hidden xl:inline">Косметолог-эстетист</span>
+                <p class="w-fit rounded-pill bg-surface px-3.5 py-[5px] text-[16px]/[21.856px] font-semibold text-accent-deep xl:bg-surface-soft xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
+                  <span class="xl:hidden">Стилист-колорист</span>
+                  <span class="hidden xl:inline">Косметолог-эстетист</span>
+                </p>
+              </div>
+
+              <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
+                <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                  <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
+                    <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
+                  </div>
+                </div>
+
+                <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
+                  <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+
+                  <div class="flex min-w-0 flex-col">
+                    <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
+                    <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
+                  </div>
+                </div>
+              </dl>
+
+              <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mt-[15px] xl:block">
+                Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
               </p>
+
+              <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
+                <span class="xl:hidden">Записаться к мастеру</span>
+                <span class="hidden xl:inline">Записаться к специалисту</span>
+
+                <span class="btn__icon ms-auto" aria-hidden="true">
+                  <svg width="18" height="18"><use href="#i-calendar"/></svg>
+                </span>
+              </a>
             </div>
-
-            <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mx-3.5 xl:mt-[18px] xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
-              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
-
-                <div class="flex min-w-0 flex-col">
-                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
-                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
-                </div>
-              </div>
-
-              <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                <svg class="hidden size-5 shrink-0 xl:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
-
-                <div class="flex min-w-0 flex-col">
-                  <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
-                  <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-[7px] text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
-                </div>
-              </div>
-            </dl>
-
-            <p class="hidden text-[16px]/[24.8px] text-ink-soft xl:mx-3.5 xl:mt-[15px] xl:block">
-              Описание специалиста пришлёт студия: опыт в окрашивании, любимые техники, подход к подбору цвета.
-            </p>
-
-            <a class="btn btn--primary btn--cta w-full gap-2 pl-5 pr-[5px] text-[16px]/[16px] tracking-[-0.08px] [--btn-icon:40px] xl:mx-3.5 xl:mt-[22px] xl:w-auto xl:gap-4 xl:pl-[30px] xl:pr-2 xl:text-[17px]/[17px] xl:tracking-[-0.085px] xl:[--btn-h:60px] xl:[--btn-icon:44px]" href="#">
-              <span class="xl:hidden">Записаться к мастеру</span>
-              <span class="hidden xl:inline">Записаться к специалисту</span>
-
-              <span class="btn__icon ms-auto" aria-hidden="true">
-                <svg width="18" height="18"><use href="#i-calendar"/></svg>
-              </span>
-            </a>
           </article>
         </li>
       </ul>

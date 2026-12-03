@@ -14,6 +14,19 @@
   const header = document.querySelector('[data-site-header]');
   if (!header) return;
 
+  /* ═══ Текущий раздел: body[data-current-section] → aria-current ═
+     Пилюли «Услуги» размечены data-section; без JS остаётся состояние
+     по умолчанию (страница услуги — «Косметология»). */
+  const currentSection = document.body.dataset.currentSection;
+  if (currentSection) {
+    const pills = [...header.querySelectorAll('[data-section]')];
+    const matches = pills.filter((pill) => pill.dataset.section === currentSection);
+    if (matches.length) {
+      pills.forEach((pill) => matches.includes(pill) || pill.removeAttribute('aria-current'));
+      matches.forEach((pill) => pill.setAttribute('aria-current', 'true'));
+    }
+  }
+
   const DESKTOP = '(min-width: 1280px)';
   const HOVER_NONE = '(hover: none)';
 

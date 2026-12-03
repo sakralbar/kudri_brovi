@@ -13,7 +13,7 @@
 
   <link rel="stylesheet" href="dist/css/main.css">
 </head>
-<body>
+<body data-current-section="volosy">
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
   <!-- include: ../includes/icons-sprite.svg -->
   <a class="absolute left-3 top-3 z-100 translate-y-[-200%] rounded-pill bg-ink px-5 py-3 text-small font-semibold text-surface transition-transform focus-visible:translate-y-0 focus-visible:outline-surface" href="#content">К содержанию</a>
@@ -23,11 +23,15 @@
 
   <main id="content">
     <!--
-      Заготовка страницы раздела (шаблон раздела): пока только шапка и подвал.
-      Содержимое блоков появится отдельными задачами по макету
+      Страница раздела (шаблон раздела). Сейчас подключены общие блоки этапа B.
+      Остальные секции появятся отдельными задачами по макету
       «Раздел — Окрашивание волос» v2 — 363:8183 (desktop) / 363:9122 (mobile);
       слои с названием HydraFacial уже свёрстаны на index.html и здесь не повторяются.
     -->
+    <!-- Блок 2s. Breadcrumbs — 363:8235 / 363:9152 -->
+    <!-- include: ../blocks/02-breadcrumbs-section.html -->
+    <!-- Блок 3s. Hero — 363:8247 / 363:9159 -->
+    <!-- include: ../blocks/03-hero-section.html -->
   </main>
 
   <!-- Блок 18. Footer + Legal — 360:1411 / 360:2762, 360:1498 -->

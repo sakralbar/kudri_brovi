@@ -6,6 +6,10 @@
      «неудобные» эффекты: полоса второго уровня (::after + :has), появление
      панели с allow-discrete, морфинг бургера, выезд мобильного меню.
      Кнопки записи — заглушки href="#" (YClients подключается позже).
+     Текущий раздел: у пилюль «Услуги» есть data-section, а у <body> —
+     data-current-section (например, «volosy»). site-header.js переносит
+     aria-current на совпавшую пилюлю; без совпадения остаётся разметка
+     по умолчанию — «Косметология» (страница услуги HydraFacial).
      ═══════════════════════════════════════════════════════════════════════ -->
 <header class="sticky top-0 z-50 h-header bg-surface-header backdrop-blur-glass xl:h-header-lg" data-site-header>
   <div class="relative mx-auto flex h-full w-full max-w-[calc(var(--container-page)+2*var(--spacing-gutter))] items-center gap-0.5 pl-5 pr-2 xl:gap-8 xl:pl-gutter xl:pr-gutter">
@@ -24,15 +28,16 @@
           </a>
           <div id="nav-uslugi" data-nav-menu>
             <ul class="flex gap-1">
-              <!-- состояние макета: текущий раздел — «Косметология» -->
-              <li><a class="pill h-9 min-h-9 bg-surface-soft px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#" aria-current="true">Косметология</a></li>
-              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Перманентный макияж</a></li>
-              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Волосы</a></li>
-              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Брови</a></li>
-              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Ресницы</a></li>
-              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Макияж</a></li>
-              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Ногтевой сервис</a></li>
-              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft" href="#">Массаж и SPA</a></li>
+              <!-- по умолчанию (страница услуги HydraFacial) текущий раздел — «Косметология»;
+                   на странице раздела подсветку переносит site-header.js по data-current-section -->
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="kosmetologiya" aria-current="true">Косметология</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="permanentnyy-makiyazh">Перманентный макияж</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="volosy">Волосы</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="brovi">Брови</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="resnicy">Ресницы</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="makiyazh">Макияж</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="nogtevoy-servis">Ногтевой сервис</a></li>
+              <li><a class="pill h-9 min-h-9 px-3.5 text-small font-medium text-ink hover:bg-surface-soft aria-current:bg-surface-soft" href="#" data-section="massazh-i-spa">Массаж и SPA</a></li>
             </ul>
           </div>
         </li>
@@ -101,16 +106,16 @@
             <div class="grid grid-rows-[0fr] transition-[grid-template-rows] group-data-open:grid-rows-[1fr]" id="mm-uslugi">
               <div class="overflow-hidden">
                 <ul class="grid grid-cols-2 gap-2 pb-4 opacity-0 -translate-y-1 transition-[opacity,translate] group-data-open:translate-y-0 group-data-open:opacity-100 [&>li:nth-child(-n+2):nth-last-child(n+3)]:col-span-2">
-                  <!-- состояние макета: текущий раздел — «Косметология» -->
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" aria-current="true">Косметология</a></li>
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#">Перманентный макияж</a></li>
+                  <!-- текущий раздел переносит site-header.js по data-current-section у <body> -->
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="kosmetologiya" aria-current="true">Косметология</a></li>
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="permanentnyy-makiyazh">Перманентный макияж</a></li>
 
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#">Волосы</a></li>
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#">Брови</a></li>
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#">Ресницы</a></li>
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#">Макияж</a></li>
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#">Ногтевой сервис</a></li>
-                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#">Массаж и SPA</a></li>
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="volosy">Волосы</a></li>
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="brovi">Брови</a></li>
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="resnicy">Ресницы</a></li>
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="makiyazh">Макияж</a></li>
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="nogtevoy-servis">Ногтевой сервис</a></li>
+                  <li><a class="pill flex w-full min-h-11 border border-line bg-surface px-3 text-body-s font-semibold leading-5.5 text-ink hover:border-chip-line aria-current:border-ink aria-current:bg-ink aria-current:text-surface aria-current:hover:border-ink-strong aria-current:hover:bg-ink-strong" href="#" data-section="massazh-i-spa">Массаж и SPA</a></li>
                 </ul>
               </div>
             </div>

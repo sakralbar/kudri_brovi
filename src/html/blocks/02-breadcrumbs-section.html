@@ -1,0 +1,30 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 2s. Breadcrumbs страницы раздела — desktop 363:8235 / mobile 363:9152
+     Вариант блока 2 (02-breadcrumbs.html) для страницы «Окрашивание волос»:
+     два уровня — «Главная» → «Окрашивание волос», без раздела «Аппаратная
+     косметология» (в макете слой 363:8241 скрыт, visible=false).
+     Desktop: полоса 60 px (min-h-header), контейнер 1200, Manrope 400 15/20
+     (text-small), зазоры 10, шеврон 14×14 — как в блоке 2.
+     Mobile: в макете полоса 22 px, но в базе блок скрыт до 1024 px
+     (hidden lg:block) — сохраняем это решение (PLAN-okrashivanie-volos, п. 10.3).
+     Текущая страница — не ссылка, aria-current="page"; разделитель —
+     svg-шеврон (декоративный, aria-hidden). Микроразметка BreadcrumbList.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<nav class="hidden lg:block" aria-label="Хлебные крошки">
+  <div class="container-page">
+    <ol class="flex min-h-header flex-wrap items-center gap-2.5" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li class="flex min-w-0 items-center gap-2.5" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a class="text-small font-normal text-muted transition-colors hover:text-accent-deep" href="index.html" itemprop="item">
+          <span itemprop="name">Главная</span>
+        </a>
+        <meta itemprop="position" content="1">
+      </li>
+
+      <li class="flex min-w-0 items-center gap-2.5" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <svg class="size-3.5 shrink-0 text-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        <span class="text-small font-normal text-ink" itemprop="name" aria-current="page">Окрашивание волос</span>
+        <meta itemprop="position" content="2">
+      </li>
+    </ol>
+  </div>
+</nav>

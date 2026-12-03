@@ -1031,6 +1031,9 @@
   .min-h-15\.5 {
     min-height: calc(var(--spacing) * 15.5);
   }
+  .min-h-18 {
+    min-height: calc(var(--spacing) * 18);
+  }
   .min-h-19\.5 {
     min-height: calc(var(--spacing) * 19.5);
   }

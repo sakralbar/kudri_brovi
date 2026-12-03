@@ -11,7 +11,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=e8e6e7de59">
+  <link rel="stylesheet" href="dist/css/main.css?v=7959dbe4e4">
 </head>
 <body data-current-section="volosy">
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
@@ -716,6 +716,33 @@
     </section>
 
 
+    <!-- Блок 4s. Page nav — 363:8358 / 363:9246 -->
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 4s. Page nav страницы раздела — desktop 363:8358 / mobile 363:9246
+         Копия блока 4 (04-page-nav.html): липкая навигация по секциям.
+         5 пилюль: Услуги (активная) / Цены / Работы / Мастера / Вопросы →
+         #services, #price, #works, #masters, #faq (секции появятся с блоками
+         19, 12s, 22, 23, 16s; до этого page-nav.js ничего не меняет).
+         Desktop: полоса 74 px = 1 px обводка + min-h-18 (72), контейнер 1200,
+         пилюли 44 px (padding 20, gap 6); mobile: 64 px = min-h-15.5 (62) + 2,
+         пилюли 44 px (padding 16, gap 8), горизонтальный скролл без полосы.
+         sticky: top-header (60) → xl:top-header-lg (84), z-40, белый 62 % +
+         blur 36, обводка line-nav. Активный пункт — по aria-current
+         (выставляет src/js/page-nav.js через IntersectionObserver); без JS
+         якоря работают, первый пункт остаётся активным.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <nav class="sticky top-header z-40 border-y border-line-nav bg-surface-nav backdrop-blur-sheet xl:top-header-lg" aria-label="Навигация по странице" data-page-nav>
+      <div class="container-page flex items-center px-3.5 xl:px-gutter">
+        <ul class="flex min-h-15.5 w-full items-center gap-2 overflow-x-auto pr-3.5 -mr-3.5 scrollbar-none [&::-webkit-scrollbar]:hidden xl:mr-0 xl:min-h-18 xl:gap-1.5 xl:overflow-visible xl:pr-0">
+          <li><a class="pill px-4 font-medium text-ink aria-current:bg-ink aria-current:font-semibold aria-current:text-surface xl:px-5" href="#services" aria-current="true" data-page-nav-link>Услуги</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-current:bg-ink aria-current:font-semibold aria-current:text-surface xl:px-5" href="#price" data-page-nav-link>Цены</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-current:bg-ink aria-current:font-semibold aria-current:text-surface xl:px-5" href="#works" data-page-nav-link>Работы</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-current:bg-ink aria-current:font-semibold aria-current:text-surface xl:px-5" href="#masters" data-page-nav-link>Мастера</a></li>
+          <li><a class="pill px-4 font-medium text-ink aria-current:bg-ink aria-current:font-semibold aria-current:text-surface xl:px-5" href="#faq" data-page-nav-link>Вопросы</a></li>
+        </ul>
+      </div>
+    </nav>
+
   </main>
 
   <!-- Блок 18. Footer + Legal — 360:1411 / 360:2762, 360:1498 -->
@@ -816,5 +843,6 @@
 
 
   <script src="dist/js/site-header.js?v=c2daec6fbc" defer></script>
+  <script src="dist/js/page-nav.js?v=6b830c0777" defer></script>
 </body>
 </html>

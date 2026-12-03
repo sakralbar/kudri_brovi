@@ -2305,6 +2305,9 @@
   .underline {
     text-decoration-line: underline;
   }
+  .decoration-1 {
+    text-decoration-thickness: 1px;
+  }
   .underline-offset-\[3px\] {
     text-underline-offset: 3px;
   }
@@ -2926,6 +2929,9 @@
     .xl\:w-\[345px\] {
       width: 345px;
     }
+    .xl\:w-\[360px\] {
+      width: 360px;
+    }
     .xl\:w-\[calc\(\(100\%-24px\)\/2\)\] {
       width: calc((100% - 24px) / 2);
     }
@@ -3424,6 +3430,9 @@
     .xl\:py-9 {
       padding-block: calc(var(--spacing) * 9);
     }
+    .xl\:py-10 {
+      padding-block: calc(var(--spacing) * 10);
+    }
     .xl\:py-\[5\.5px\] {
       padding-block: 5.5px;
     }
@@ -3495,6 +3504,9 @@
     }
     .xl\:pt-20 {
       padding-top: calc(var(--spacing) * 20);
+    }
+    .xl\:pt-24 {
+      padding-top: calc(var(--spacing) * 24);
     }
     .xl\:pt-\[7\.2px\] {
       padding-top: 7.2px;

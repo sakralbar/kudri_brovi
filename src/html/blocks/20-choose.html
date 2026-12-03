@@ -1,0 +1,38 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 20s. «Не знаете, что выбрать?» — desktop 363:8384 / mobile 363:9270
+     Одна широкая карточка с 4 сценариями подбора техники окрашивания.
+     Desktop: секция padding-top 96 / bottom 0 (ритм даёт блок 12s), карточка
+     1200 × 359, r22, border-line, белая, padding 40 / 48, gap 16.
+     Mobile: секция padding 64 / 20 / 64 / 20, карточка 335 × 409, padding
+     24 / 20 / 20 / 20, gap 14.
+     Заголовок карточки — Jost 500 24/34,68 (h3); строки — Manrope 16/24
+     muted, названия процедур — подчёркнутые SemiBold accent; кнопка
+     «Консультация и тест-прядь» 360 × 56 (mobile 293 × 56, во всю ширину).
+     Иерархия: у секции визуально скрытый h2 «Подбор техники окрашивания»,
+     видимый H3 — у карточки (в макете секция без H2). Ссылки — заглушки.
+     Тень: в макете мягкая внешняя тень 18/25 % на обёртке Inner —
+     приближена токеном shadow-card (отдельного токена план не вводит).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="pb-16 pt-16 xl:pb-0 xl:pt-24" aria-labelledby="choose-title">
+  <div class="container-page">
+    <h2 class="sr-only" id="choose-title">Подбор техники окрашивания</h2>
+
+    <div class="flex flex-col gap-3.5 rounded-[22px] border border-line bg-surface px-5 pb-5 pt-6 shadow-card xl:gap-4 xl:px-12 xl:py-10">
+      <h3 class="font-display text-[24px]/[34.68px] font-medium tracking-[-0.6px] text-ink">Не знаете, что выбрать?</h3>
+
+      <!-- 4 сценария: ссылки — только названия процедур (планы href="#") -->
+      <ul class="flex flex-col gap-3.5 text-[16px]/[24px] text-muted xl:gap-4">
+        <li>Хочу осветлить пряди без резкой границы → <a class="font-semibold text-accent underline underline-offset-[3px] decoration-1 transition-colors hover:text-accent-deep" href="#">AirTouch</a> или <a class="font-semibold text-accent underline underline-offset-[3px] decoration-1 transition-colors hover:text-accent-deep" href="#">балаяж</a></li>
+        <!-- первое «блонд» в макете имеет оверрайд, совпадающий с базовым текстом (400 / muted), поэтому не ссылка -->
+        <li>Нужен чистый блонд без желтизны → <a class="font-semibold text-accent underline underline-offset-[3px] decoration-1 transition-colors hover:text-accent-deep" href="#">блонд</a> или <a class="font-semibold text-accent underline underline-offset-[3px] decoration-1 transition-colors hover:text-accent-deep" href="#">тонирование</a></li>
+        <li>Хочу плавный переход цвета по длине → <a class="font-semibold text-accent underline underline-offset-[3px] decoration-1 transition-colors hover:text-accent-deep" href="#">шатуш</a> или <a class="font-semibold text-accent underline underline-offset-[3px] decoration-1 transition-colors hover:text-accent-deep" href="#">омбре</a></li>
+        <li>Отросли корни, нужно обновить цвет → <a class="font-semibold text-accent underline underline-offset-[3px] decoration-1 transition-colors hover:text-accent-deep" href="#">окрашивание корней</a></li>
+      </ul>
+
+      <!-- обёртка с верхним отступом 10 px — как в макете (Button frame) -->
+      <div class="pt-2.5">
+        <a class="btn btn--secondary w-full xl:w-[360px]" href="#">Консультация и тест-прядь</a>
+      </div>
+    </div>
+  </div>
+</section>

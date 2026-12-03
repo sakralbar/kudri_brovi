@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Окрашивание волос в Екатеринбурге — студия Kudri Brovi</title>
+  <meta name="description" content="Окрашивание волос в студии Kudri Brovi, Екатеринбург: раздел услуг студии (страница в разработке).">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- локальные шрифты: предзагрузка критичных сабсетов (woff2, без CDN) -->
+  <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="dist/css/main.css">
+</head>
+<body>
+  <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
+  <!-- include: ../includes/icons-sprite.svg -->
+  <a class="absolute left-3 top-3 z-100 translate-y-[-200%] rounded-pill bg-ink px-5 py-3 text-small font-semibold text-surface transition-transform focus-visible:translate-y-0 focus-visible:outline-surface" href="#content">К содержанию</a>
+
+  <!-- Блок 1. Header — 360:51 / 360:1514 (+ дропдауны 361:372, 379:318; меню 361:541, 379:496) -->
+  <!-- include: ../blocks/01-header.html -->
+
+  <main id="content">
+    <!--
+      Заготовка страницы раздела (шаблон раздела): пока только шапка и подвал.
+      Содержимое блоков появится отдельными задачами по макету
+      «Раздел — Окрашивание волос» v2 — 363:8183 (desktop) / 363:9122 (mobile);
+      слои с названием HydraFacial уже свёрстаны на index.html и здесь не повторяются.
+    -->
+  </main>
+
+  <!-- Блок 18. Footer + Legal — 360:1411 / 360:2762, 360:1498 -->
+  <!-- include: ../blocks/18-footer.html -->
+
+  <script src="dist/js/site-header.js" defer></script>
+</body>
+</html>

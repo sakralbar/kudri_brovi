@@ -24,6 +24,7 @@
 - [x] Шрифты — **01.12.2026**: локальные woff2 в `fonts/` (Jost: cyrillic/latin-ext/latin; Manrope: cyrillic-ext/cyrillic/latin-ext/latin — 111 КБ всего), `@font-face` в `src/css/fonts.css`; проверено в браузере: `document.fonts.check()` для Jost 400/500 и Manrope 400/600/700 → `true`, метрики совпадают с макетом
 - [x] Общие компоненты — **01.12.2026**: `.container-page`, `.h1/.h2/.h3/.h4`, `.lead/.lede/.p/.p--s/.small/.price`, `.btn` (+`.btn--primary/--secondary/--ghost/--icon`, `--sm/--lg/--cta`, `.btn__icon`), `.chip`, `.pill`; `.section`, `.card`, `.link`, `.skip-link` и `.pill--active` заменены утилитами Tailwind при рефакторинге (см. Этап B); витрина для проверки — `styleguide.html`
 - [x] Заготовка страницы — **01.12.2026**: `index.html` собирается из `src/html/pages/index.html`, открывается в браузере (проверено: контейнер 1200 px при 1440, жёлоб 120, фон `surface-shell`, шрифты подключены, ошибок в консоли нет)
+- [x] Заготовка страницы раздела — **03.12.2026**: `okrashivanie-volos.html` собирается из `src/html/pages/okrashivanie-volos.html`; пока только шапка (блок 1) и подвал (блок 18) через `<!-- include -->`, `<main>` пустой (в нём комментарий-напоминание). Ссылка «Аппаратная косметология» в крошках `index.html` ведёт на эту страницу. Наполнение — отдельными задачами по макету «Раздел — Окрашивание волос» v2 (`363:8183` desktop / `363:9122` mobile), слои HydraFacial не дублируем
 
 ### Этап B. Общие блоки
 
@@ -675,7 +676,7 @@ kudri_brovi/
 │   │   ├── result-slider.js    # блоки 11, 13, 14: слайдеры (скролл, счётчик, стрелки, точки)
 │   │   └── faq.js              # блок 16: аккордеон (data-faq-item / aria-expanded / aria-hidden)
 │   └── html/
-│       ├── pages/              # страницы-источники: index.html, styleguide.html
+│       ├── pages/              # страницы-источники: index.html (услуга), okrashivanie-volos.html (раздел), styleguide.html
 │       ├── blocks/             # блоки по одному: 01-header.html, 02-breadcrumbs.html, 03-hero.html, 04-page-nav.html, 05-about.html, 06-apparatus.html, 07-includes.html, 08-suitable.html, 09-consultation.html, 10-process.html, 11-result.html, 12-price.html, 13-specialists.html, 14-reviews.html, 15-comparison.html, 16-faq.html, 17-map.html, 18-footer.html
 │       └── includes/           # icons-sprite.svg — спрайт иконок из макета (инлайн в странице)
 ├── dist/
@@ -698,7 +699,7 @@ kudri_brovi/
 **Как запускать:**
 
 ```bash
-npm run build      # css + js + html один раз (dist/css/main.css, dist/js/*, index.html, styleguide.html)
+npm run build      # css + js + html один раз (dist/css/main.css, dist/js/*, index.html, okrashivanie-volos.html, styleguide.html)
 npm run dev        # watch CSS + watch JS + watch HTML + сервер → http://localhost:4173
 npm run serve      # только сервер (если сборка уже сделана)
 ```

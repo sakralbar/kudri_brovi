@@ -23,7 +23,7 @@ npm run dev            # watch CSS + watch HTML + сервер → http://localh
 Другие команды:
 
 ```bash
-npm run build          # один раз: dist/css/main.css + dist/js/* + index.html + styleguide.html
+npm run build          # один раз: dist/css/main.css + dist/js/* + страницы (index, okrashivanie-volos, styleguide)
 npm run css:build      # только CSS
 npm run js:build       # только JS (копирование src/js → dist/js)
 npm run html:build     # только HTML (src/html/pages → корень) + версии ?v=<hash>
@@ -57,14 +57,14 @@ npm run serve          # только статический сервер (по�
 | `src/css/main.css` | токены `@theme static` + `@layer base` + примитивы (`.container-page`, типографика, `.btn`, `.chip`, `.pill`) + CSS-хуки сложных эффектов на `data-*` |
 | `src/css/fonts.css` | `@font-face` для локальных woff2 |
 | `src/js/` | ванильные скрипты блоков (`site-header.js` — блок 1, `page-nav.js` — блок 4, `reveal.js` — «Показать ещё» в блоке 8, `result-slider.js` — слайдеры блоков 11/13/14, `faq.js` — аккордеон блока 16) |
-| `src/html/pages/` | страницы-источники (`index.html`, `styleguide.html`) |
+| `src/html/pages/` | страницы-источники (`index.html` — услуга HydraFacial, `okrashivanie-volos.html` — заготовка раздела, `styleguide.html`) |
 | `src/html/blocks/` | блоки по одному, подключаются через `<!-- include: ../blocks/03-hero.html -->` |
 | `assets/` | статичные картинки вёрстки (`logo.svg` собран из векторных слоёв макета) |
 | `assets/icons/` | 86 иконок страницы, выгруженных **из `.fig`** (`tools/figma-icons.py`): `currentColor`, `viewBox` без сдвига, без `width/height` |
 | `src/html/includes/icons-sprite.svg` | спрайт `<symbol id="i-…">` из тех же иконок; вставляется в страницу один раз (`<!-- include: … -->`), чтобы `<use href="#i-…">` работал и по `file://` |
 | `fonts/` | локальные вариативные шрифты Jost и Manrope (woff2, без Google Fonts CDN) |
 | `dist/css/main.css`, `dist/js/` | собранные CSS и JS — **коммитятся**, чтобы страница работала без сборки |
-| `index.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
+| `index.html`, `okrashivanie-volos.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
 | `tools/` | сборка HTML/JS, кеш-бастинг (`cache-bust.mjs`), dev-сервер, выжимка токенов из макета |
 | `макеты/` | `.fig` и артефакты figlens (артефакты в `.gitignore`) |
 

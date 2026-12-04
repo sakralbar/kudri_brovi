@@ -1,0 +1,483 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 14. «Отзывы о HydraFacial» — desktop 360:1038 / mobile 360:2415
+     Скрываемый блок: при `hidden` соседи смыкаются без дыр — вертикальные
+     отступы только у секции (мобайл 72/72; десктоп сверху 0, снизу 96 —
+     в макете верхний отступ даёт padding-bottom предыдущей секции,
+     а нижний задан во фрейме). Фон — срез общего слоя Background / Procedure
+     (gradient-reviews / gradient-reviews-desktop) поверх surface-shell.
+     Шапка блока:
+       • мобайл — карточка r24 (padding 20): «4,9» Jost 60/51 слева,
+         справа пилюля «Яндекс Карты» (34 px, #FFDB4D), звёзды 18 и
+         «464 оценки» 16/19,2; ниже кнопка «Все отзывы на Яндекс Картах»
+         56 px во всю ширину;
+       • десктоп — полоса 1200 × 90, r28: пилюля 38 px, разделитель 1 × 40,
+         «4,9» Jost 52/52 + звёзды 18 и «464 оценки» 15/18, справа кнопка
+         52 px (обводка accent);
+       • разметка шапки продублирована для двух раскладок (`xl:hidden` /
+         `hidden xl:flex`): в макете у них разный порядок и иерархия.
+     Слайдер отзывов — тот же скрипт, что у блока 11 (src/js/result-slider.js):
+     трек `scroll-snap` + стрелки 52 px на десктопе + точки-пагинация
+     на мобайле (создаются скриптом по числу карточек).
+     Карточка: мобайл 296 × ~364 (r28, белая, обводка line, padding 20/22,
+     gap 6): аватар 56, имя 18/21,6, звёзды 14, дата 15/18, услуга 15/20,5
+     accent отдельной строкой, плашка «Текст отзыва пришлёт студия.»
+     (#F3E3E1, r6) и текст 16/26,4 (5 строк), ссылка «Читать полностью» 16;
+     десктоп (gradient white 60 % → linen, backdrop-blur 20, padding 28,
+     gap 0): на 1366+ 3 карточки делят трек (на 1440 — по 384), на
+     1280–1365 — 2 (по 500,5), на 768–1279 — 2 по ширине трека;
+     аватар 60, имя 18/21,6, звёзды 14
+     + дата 14 в одну строку, услуга в колонке справа, текст 17/28
+     (6 строк), «Читать полностью» 15/20,5 и нижний отступ 8.
+     В блоке 9 карточек — три отзыва из макета, продублированные трижды
+     (нужно для прокрутки слайдера). Тексты — заглушки макета.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="bg-surface-shell bg-(image:--gradient-reviews) pb-18 pt-18 xl:bg-(image:--gradient-reviews-desktop) xl:pb-24 xl:pt-0" id="reviews" aria-labelledby="reviews-title">
+  <div class="container-page">
+    <h2 class="h2" id="reviews-title">Отзывы о HydraFacial</h2>
+
+    <!-- Шапка, мобайл: рейтинг слева, Яндекс справа, кнопка во всю ширину -->
+    <div class="mt-7 grid grid-cols-[105px_1fr] items-start gap-x-5 gap-y-4.75 rounded-xl border border-line bg-surface p-5 xl:hidden">
+      <p class="font-display text-[60px]/[51px] tracking-[-1.5px] text-ink">4,9</p>
+
+      <div class="flex flex-col gap-1.5">
+        <span class="inline-flex h-8.5 w-fit items-center gap-2 rounded-pill border border-yandex-line bg-warn pl-2.5 pr-3.5 text-yandex">
+          <svg class="size-4" aria-hidden="true"><use href="#i-yandex-pill-logo-16"/></svg>
+          <span class="text-[15px]/[20.5px] font-bold text-ink">Яндекс Карты</span>
+        </span>
+
+        <span class="flex gap-2 text-gold" role="img" aria-label="Оценка 4,9 из 5">
+          <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+          <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+          <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+          <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+          <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+        </span>
+
+        <p class="text-[16px]/[19.2px] text-muted">464 оценки</p>
+      </div>
+
+      <a class="btn btn--ghost col-span-2 h-14 border-accent px-5 text-accent-deep" href="#">Все отзывы на Яндекс Картах</a>
+    </div>
+
+    <!-- Шапка, десктоп: пилюля │ 4,9 + звёзды │ кнопка -->
+    <div class="mt-14 hidden h-22.5 items-center rounded-2xl border border-surface-mist bg-surface px-6 xl:flex">
+      <span class="inline-flex h-9.5 w-fit items-center gap-2 rounded-pill border border-yandex-line bg-warn pl-3 pr-4 text-yandex">
+        <svg class="size-4.5" aria-hidden="true"><use href="#i-yandex-pill-logo"/></svg>
+        <span class="text-[16px]/[16px] font-bold text-ink">Яндекс Карты</span>
+      </span>
+
+      <span class="ml-7 h-10 w-px shrink-0 bg-surface-sand" aria-hidden="true"></span>
+
+      <div class="ml-7 flex items-center gap-4">
+        <p class="font-display text-[52px]/[52px] tracking-[-1.56px] text-ink">4,9</p>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="flex gap-0.75 text-gold" role="img" aria-label="Оценка 4,9 из 5">
+            <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+            <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+            <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+            <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+            <svg class="size-4.5" aria-hidden="true"><use href="#i-star-18"/></svg>
+          </span>
+          <p class="text-[15px]/[18px] text-ink-soft">464 оценки</p>
+        </div>
+      </div>
+
+      <a class="btn btn--ghost ml-auto border-accent text-[16px]/[15px] text-shadow-tint [--btn-h:52px] [--btn-px:28px]" href="#">Все отзывы на Яндекс Картах</a>
+    </div>
+
+    <!-- Слайдер отзывов: 9 карточек (3 отзыва × 3), скрипт — src/js/result-slider.js -->
+    <div class="mt-0 xl:mt-6" data-result-slider>
+      <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-5 scroll-px-5 scrollbar-none lg:mx-0 lg:px-0 lg:scroll-px-0 xl:gap-6 xl:pt-0 [&::-webkit-scrollbar]:hidden"
+          tabindex="0" aria-label="Отзывы клиентов о HydraFacial" data-result-track>
+
+        <!-- Отзыв 1 — Анастасия К. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">АК</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-10-12">12 октября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">HydraFacial</p>
+              </div>
+            </div>
+
+            <!-- услуга на мобайле — отдельной строкой во всю ширину карточки -->
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">HydraFacial</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+
+        <!-- Отзыв 2 — Виктория Л. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ВЛ</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-10-03">3 октября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">HydraFacial + Dermadrop</p>
+              </div>
+            </div>
+
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">HydraFacial + Dermadrop</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+
+        <!-- Отзыв 3 — Екатерина М. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ЕМ</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-09-28">28 сентября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">Лечение проблемной кожи</p>
+              </div>
+            </div>
+
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">Лечение проблемной кожи</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+
+        <!-- Отзыв 4 — Анастасия К. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">АК</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-10-12">12 октября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">HydraFacial</p>
+              </div>
+            </div>
+
+            <!-- услуга на мобайле — отдельной строкой во всю ширину карточки -->
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">HydraFacial</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+
+        <!-- Отзыв 5 — Виктория Л. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ВЛ</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-10-03">3 октября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">HydraFacial + Dermadrop</p>
+              </div>
+            </div>
+
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">HydraFacial + Dermadrop</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+
+        <!-- Отзыв 6 — Екатерина М. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ЕМ</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-09-28">28 сентября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">Лечение проблемной кожи</p>
+              </div>
+            </div>
+
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">Лечение проблемной кожи</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+        <!-- Отзыв 7 — Анастасия К. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">АК</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-10-12">12 октября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">HydraFacial</p>
+              </div>
+            </div>
+
+            <!-- услуга на мобайле — отдельной строкой во всю ширину карточки -->
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">HydraFacial</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+
+        <!-- Отзыв 8 — Виктория Л. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ВЛ</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-10-03">3 октября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">HydraFacial + Dermadrop</p>
+              </div>
+            </div>
+
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">HydraFacial + Dermadrop</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+
+        <!-- Отзыв 9 — Екатерина М. -->
+        <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
+          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+            <div class="flex items-center gap-3.5 xl:gap-4">
+              <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ЕМ</span>
+
+              <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
+                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</h3>
+
+                <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
+                  <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                    <svg class="size-3.5" aria-hidden="true"><use href="#i-star-14"/></svg>
+                  </span>
+                  <time class="text-[15px]/[18px] text-muted xl:text-[14px]/[21px]" datetime="2026-09-28">28 сентября 2026</time>
+                </div>
+
+                <p class="hidden text-[15px]/[19.5px] font-semibold text-accent xl:block">Лечение проблемной кожи</p>
+              </div>
+            </div>
+
+            <p class="pt-1.5 text-[15px]/[20.5px] font-semibold text-accent xl:hidden">Лечение проблемной кожи</p>
+
+            <div class="pt-0.5 xl:pt-5.5">
+              <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+                Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
+              </p>
+            </div>
+
+            <div class="mt-auto pt-0 xl:pt-3">
+              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+            </div>
+
+            <span class="hidden h-2 xl:block" aria-hidden="true"></span>
+          </article>
+        </li>
+      </ul>
+
+      <!-- Точки-пагинация (мобайл): создаются скриптом по числу карточек -->
+      <div class="mt-5.5 flex justify-center gap-2 xl:hidden" role="group" aria-label="Переключение отзывов" data-result-dots-label="отзыву" data-result-dots></div>
+
+      <!-- Стрелки (десктоп): листают трек на страницу -->
+      <div class="mt-6 hidden items-center justify-end gap-3 pt-2 xl:flex">
+        <button class="flex size-13 items-center justify-center rounded-pill border border-ink text-ink transition-colors hover:bg-ink hover:text-surface disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink"
+                type="button" aria-label="Предыдущие отзывы" data-result-prev>
+          <svg class="size-5" aria-hidden="true"><use href="#i-arrow-prev-reviews"/></svg>
+        </button>
+        <button class="flex size-13 items-center justify-center rounded-pill border border-ink text-ink transition-colors hover:bg-ink hover:text-surface disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-ink"
+                type="button" aria-label="Следующие отзывы" data-result-next>
+          <svg class="size-5" aria-hidden="true"><use href="#i-arrow-next-reviews"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+

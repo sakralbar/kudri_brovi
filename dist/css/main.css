@@ -404,6 +404,220 @@
                           color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                           transparent 72%);
     }
+    --gradient-services: radial-gradient(117.33% 666.5px at 0% 1810px,
+                       color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 2023.2px at 96% 3445px,
+                       color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                       transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-services: radial-gradient(117.33% 666.5px at 0% 1810px,
+                       color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 2023.2px at 96% 3445px,
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%);
+    }
+    --gradient-services-desktop: radial-gradient(54.17% 639px at 6% 294px,
+                               color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(62.5% 721.5px at 94% calc(100% + 9px),
+                               color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                               transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-services-desktop: radial-gradient(54.17% 639px at 6% 294px,
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(62.5% 721.5px at 94% calc(100% + 9px),
+                               color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                               transparent 72%);
+    }
+    --gradient-choose: radial-gradient(117.33% 666.5px at 100% calc(100% + 207px),
+                     color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                     transparent 72%),
+                     radial-gradient(117.33% 2023.2px at 96% 625px,
+                     color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                     transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-choose: radial-gradient(117.33% 666.5px at 100% calc(100% + 207px),
+                     color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                     transparent 72%),
+                     radial-gradient(117.33% 2023.2px at 96% 625px,
+                     color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                     transparent 72%);
+    }
+    --gradient-choose-desktop: radial-gradient(62.5% 721.5px at 94% 9px,
+                             color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                             transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-choose-desktop: radial-gradient(62.5% 721.5px at 94% 9px,
+                             color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                             transparent 72%);
+    }
+    --gradient-price-section: radial-gradient(117.33% 666.5px at 100% 207px,
+                           color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                           transparent 72%),
+                           radial-gradient(117.33% 666.5px at 0% calc(100% - 369px),
+                           color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                           transparent 72%),
+                           radial-gradient(117.33% 2023.2px at 96% 88px,
+                           color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                           transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-price-section: radial-gradient(117.33% 666.5px at 100% 207px,
+                           color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                           transparent 72%),
+                           radial-gradient(117.33% 666.5px at 0% calc(100% - 369px),
+                           color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                           transparent 72%),
+                           radial-gradient(117.33% 2023.2px at 96% 88px,
+                           color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                           transparent 72%);
+    }
+    --gradient-price-section-desktop: radial-gradient(62.5% 721.5px at 94% -446px,
+                                   color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                                   transparent 72%),
+                                   radial-gradient(54.17% 639px at 4% 533px,
+                                   color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                                   transparent 72%),
+                                   radial-gradient(54.17% 639px at 96% calc(100% - 62px),
+                                   color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                   transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-price-section-desktop: radial-gradient(62.5% 721.5px at 94% -446px,
+                                   color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                   transparent 72%),
+                                   radial-gradient(54.17% 639px at 4% 533px,
+                                   color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                   transparent 72%),
+                                   radial-gradient(54.17% 639px at 96% calc(100% - 62px),
+                                   color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                   transparent 72%);
+    }
+    --gradient-short: radial-gradient(117.33% 666.5px at 0% -369px,
+                    color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                    transparent 72%),
+                    radial-gradient(117.33% 2023.2px at 0% 1485px,
+                    color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                    transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-short: radial-gradient(117.33% 666.5px at 0% -369px,
+                    color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                    transparent 72%),
+                    radial-gradient(117.33% 2023.2px at 0% 1485px,
+                    color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                    transparent 72%);
+    }
+    --gradient-short-desktop: radial-gradient(54.17% 639px at 96% -62px,
+                            color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                            transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-short-desktop: radial-gradient(54.17% 639px at 96% -62px,
+                            color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                            transparent 72%);
+    }
+    --gradient-works: radial-gradient(117.33% 2023.2px at 0% 302px,
+                    color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                    transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-works: radial-gradient(117.33% 2023.2px at 0% 302px,
+                    color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                    transparent 72%);
+    }
+    --gradient-masters-desktop: linear-gradient(180deg,
+                              var(--color-surface-shell) 0,
+                              rgb(251 248 247 / 0) 320px),
+                              radial-gradient(54.17% 620px at 94% 127px,
+                              color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                              transparent 72%),
+                              radial-gradient(54.17% 620px at 6% calc(100% - 4px),
+                              color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                              transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-masters-desktop: linear-gradient(180deg,
+                              var(--color-surface-shell) 0,
+                              rgb(251 248 247 / 0) 320px),
+                              radial-gradient(54.17% 620px at 94% 127px,
+                              color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                              transparent 72%),
+                              radial-gradient(54.17% 620px at 6% calc(100% - 4px),
+                              color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                              transparent 72%);
+    }
+    --gradient-reviews-section: radial-gradient(117.33% 419.2px at 0% 702px,
+                              color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                              transparent 72%),
+                              radial-gradient(117.33% 2023.2px at 0% -1268px,
+                              color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                              transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-reviews-section: radial-gradient(117.33% 419.2px at 0% 702px,
+                              color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                              transparent 72%),
+                              radial-gradient(117.33% 2023.2px at 0% -1268px,
+                              color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                              transparent 72%);
+    }
+    --gradient-reviews-section-desktop: radial-gradient(54.17% 620px at 6% -4px,
+                                      color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                                      transparent 72%),
+                                      radial-gradient(54.17% 620px at 95% calc(100% + 107px),
+                                      color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                      transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-reviews-section-desktop: radial-gradient(54.17% 620px at 6% -4px,
+                                      color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                      transparent 72%),
+                                      radial-gradient(54.17% 620px at 95% calc(100% + 107px),
+                                      color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                      transparent 72%);
+    }
+    --gradient-faq-section: radial-gradient(117.33% 400.5px at 100% 514px,
+                          color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 400.5px at 0% 1463px,
+                          color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 0% -124px,
+                          color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 100% 979px,
+                          color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 0% calc(100% + 203px),
+                          color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                          transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-faq-section: radial-gradient(117.33% 400.5px at 100% 514px,
+                          color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 400.5px at 0% 1463px,
+                          color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 0% -124px,
+                          color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 100% 979px,
+                          color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 0% calc(100% + 203px),
+                          color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                          transparent 72%);
+    }
+    --gradient-faq-section-desktop: radial-gradient(54.17% 660px at 5% 962px,
+                                  color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                                  transparent 72%),
+                                  radial-gradient(54.17% 660px at 94% calc(100% + 375px),
+                                  color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                                  transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-faq-section-desktop: radial-gradient(54.17% 660px at 5% 962px,
+                                  color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                                  transparent 72%),
+                                  radial-gradient(54.17% 660px at 94% calc(100% + 375px),
+                                  color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                  transparent 72%);
+    }
     --font-display: "Jost", system-ui, sans-serif;
     --font-body: "Manrope", system-ui, sans-serif;
     --text-h1: 72px;
@@ -1674,11 +1888,17 @@
   .bg-\(image\:--gradient-bar\) {
     background-image: var(--gradient-bar);
   }
+  .bg-\(image\:--gradient-choose\) {
+    background-image: var(--gradient-choose);
+  }
   .bg-\(image\:--gradient-consult\) {
     background-image: var(--gradient-consult);
   }
   .bg-\(image\:--gradient-faq\) {
     background-image: var(--gradient-faq);
+  }
+  .bg-\(image\:--gradient-faq-section\) {
+    background-image: var(--gradient-faq-section);
   }
   .bg-\(image\:--gradient-gift-card\) {
     background-image: var(--gradient-gift-card);
@@ -1701,6 +1921,9 @@
   .bg-\(image\:--gradient-price\) {
     background-image: var(--gradient-price);
   }
+  .bg-\(image\:--gradient-price-section\) {
+    background-image: var(--gradient-price-section);
+  }
   .bg-\(image\:--gradient-process\) {
     background-image: var(--gradient-process);
   }
@@ -1710,14 +1933,26 @@
   .bg-\(image\:--gradient-reviews\) {
     background-image: var(--gradient-reviews);
   }
+  .bg-\(image\:--gradient-reviews-section\) {
+    background-image: var(--gradient-reviews-section);
+  }
   .bg-\(image\:--gradient-scan\) {
     background-image: var(--gradient-scan);
+  }
+  .bg-\(image\:--gradient-services\) {
+    background-image: var(--gradient-services);
+  }
+  .bg-\(image\:--gradient-short\) {
+    background-image: var(--gradient-short);
   }
   .bg-\(image\:--gradient-specialists\) {
     background-image: var(--gradient-specialists);
   }
   .bg-\(image\:--gradient-suitable\) {
     background-image: var(--gradient-suitable);
+  }
+  .bg-\(image\:--gradient-works\) {
+    background-image: var(--gradient-works);
   }
   .bg-\[repeating-linear-gradient\(to_bottom\,var\(--color-chip-line\)_0_8px\,transparent_8px_13px\)\] {
     background-image: repeating-linear-gradient(to bottom,var(--color-chip-line) 0 8px,transparent 8px 13px);
@@ -3580,17 +3815,29 @@
     .xl\:bg-\(image\:--gradient-apparatus-desktop\) {
       background-image: var(--gradient-apparatus-desktop);
     }
+    .xl\:bg-\(image\:--gradient-choose-desktop\) {
+      background-image: var(--gradient-choose-desktop);
+    }
     .xl\:bg-\(image\:--gradient-comparison-desktop\) {
       background-image: var(--gradient-comparison-desktop);
     }
     .xl\:bg-\(image\:--gradient-faq-desktop\) {
       background-image: var(--gradient-faq-desktop);
     }
+    .xl\:bg-\(image\:--gradient-faq-section-desktop\) {
+      background-image: var(--gradient-faq-section-desktop);
+    }
     .xl\:bg-\(image\:--gradient-includes-desktop\) {
       background-image: var(--gradient-includes-desktop);
     }
+    .xl\:bg-\(image\:--gradient-masters-desktop\) {
+      background-image: var(--gradient-masters-desktop);
+    }
     .xl\:bg-\(image\:--gradient-price-desktop\) {
       background-image: var(--gradient-price-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-price-section-desktop\) {
+      background-image: var(--gradient-price-section-desktop);
     }
     .xl\:bg-\(image\:--gradient-process-desktop\) {
       background-image: var(--gradient-process-desktop);
@@ -3600,6 +3847,15 @@
     }
     .xl\:bg-\(image\:--gradient-reviews-desktop\) {
       background-image: var(--gradient-reviews-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-reviews-section-desktop\) {
+      background-image: var(--gradient-reviews-section-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-services-desktop\) {
+      background-image: var(--gradient-services-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-short-desktop\) {
+      background-image: var(--gradient-short-desktop);
     }
     .xl\:bg-\(image\:--gradient-specialists-desktop\) {
       background-image: var(--gradient-specialists-desktop);

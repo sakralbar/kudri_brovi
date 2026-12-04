@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Окрашивание волос в Екатеринбурге — студия Kudri Brovi</title>
   <meta name="description"
-    content="Окрашивание волос в студии Kudri Brovi, Екатеринбург: раздел услуг студии (страница в разработке).">
+    content="Окрашивание волос в студии Kudri Brovi, Екатеринбург: AirTouch, балаяж, блонд, шатуш и уход. Цены, работы мастеров и запись онлайн.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- локальные шрифты: предзагрузка критичных сабсетов (woff2, без CDN) -->
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=284482aae1">
+  <link rel="stylesheet" href="dist/css/main.css?v=a194ee1ae8">
 </head>
 
 <body data-current-section="volosy">
@@ -570,10 +570,10 @@
 
   <main id="content">
     <!--
-      Страница раздела (шаблон раздела). Сейчас подключены общие блоки этапа B.
-      Остальные секции появятся отдельными задачами по макету
-      «Раздел — Окрашивание волос» v2 — 363:8183 (desktop) / 363:9122 (mobile);
-      слои с названием HydraFacial уже свёрстаны на index.html и здесь не повторяются.
+      Страница раздела «Окрашивание волос» по макету v2 —
+      363:8183 (desktop) / 363:9122 (mobile). Все секции подключены
+      include-блоками в порядке макета; скрипты — в конце страницы.
+      Фоны секций — срезы общих слоёв макета (--gradient-*-section в main.css).
     -->
     <!-- Блок 2s. Breadcrumbs — 363:8235 / 363:9152 -->
     <!-- ═══════════════════════════════════════════════════════════════════════
@@ -760,8 +760,10 @@
          Карточка 384 × 460 (mobile 335 × 416): r22, border-line, белая,
          фото-плейсхолдер 382 × 220 (mobile 333 × 176) с пилюлей «Фото работы»,
          тело 8 / 20 / 20 / 20 gap 6. Кнопки записи — заглушки href="#".
+         Фон — --gradient-services / -desktop (фиолетовый блик сверху слева,
+         голубой — у нижней кромки, продолжается в блоке 20s).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="pb-16 pt-16 xl:pb-0 xl:pt-section" id="services" aria-labelledby="services-title">
+    <section class="bg-surface-shell bg-(image:--gradient-services) pb-16 pt-16 xl:bg-(image:--gradient-services-desktop) xl:pb-0 xl:pt-section" id="services" aria-labelledby="services-title">
       <div class="container-page flex flex-col gap-4 xl:gap-12">
         <h2 class="h2" id="services-title">Услуги</h2>
 
@@ -1082,10 +1084,12 @@
          «Консультация и тест-прядь» 360 × 56 (mobile 293 × 56, во всю ширину).
          Иерархия: у секции визуально скрытый h2 «Подбор техники окрашивания»,
          видимый H3 — у карточки (в макете секция без H2). Ссылки — заглушки.
+         Фон — --gradient-choose / -desktop (голубой блик с кромки «Услуг»,
+         на мобайле добавляется розовый у нижней кромки).
          Тень: в макете мягкая внешняя тень 18/25 % на обёртке Inner —
          приближена токеном shadow-card (отдельного токена план не вводит).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="pb-16 pt-16 xl:pb-0 xl:pt-24" aria-labelledby="choose-title">
+    <section class="bg-surface-shell bg-(image:--gradient-choose) pb-16 pt-16 xl:bg-(image:--gradient-choose-desktop) xl:pb-0 xl:pt-24" aria-labelledby="choose-title">
       <div class="container-page">
         <h2 class="sr-only" id="choose-title">Подбор техники окрашивания</h2>
 
@@ -1136,9 +1140,10 @@
          Заголовки колонок выровнены по строкам таблицы: в макете колонки
          шапки смещены на 24–40 px относительно строк — это «шум» макета.
          Цены/«ТОП-ВИП» — данные-заглушки, кнопки — <a href="#">.
-         Фон секции (--gradient-price-section) — этап D, как у блоков 19/20.
+         Фон секции — --gradient-price-section / -desktop (срез слоёв макета
+         раздела: голубой «хвост» сверху, розовый слева, персиковый снизу).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="bg-surface-shell py-16 xl:py-section" id="price" aria-labelledby="price-title">
+    <section class="bg-surface-shell bg-(image:--gradient-price-section) py-16 xl:bg-(image:--gradient-price-section-desktop) xl:py-section" id="price" aria-labelledby="price-title">
       <div class="container-page">
         <h2 class="h2" id="price-title">Цены на окрашивание волос</h2>
 
@@ -1477,9 +1482,10 @@
          Иерархия: у секции визуально скрытый h2 «Частые услуги по окрашиванию»,
          видимый H3 — у каждой карточки. Кнопки — заглушки href="#".
          Тень карточки приближена токеном shadow-card (в макете DROP_SHADOW
-         36 / y 18 / 18 %); фон секции (--gradient-short) — этап D.
+         36 / y 18 / 18 %); фон секции — --gradient-short / -desktop
+         (персиковый блик сверху справа, на мобайле ещё фиолетовый слева).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="py-16 xl:py-0" aria-labelledby="short-title">
+    <section class="bg-surface-shell bg-(image:--gradient-short) py-16 xl:bg-(image:--gradient-short-desktop) xl:py-0" aria-labelledby="short-title">
       <div class="container-page">
         <h2 class="sr-only" id="short-title">Частые услуги по окрашиванию</h2>
 
@@ -1555,9 +1561,10 @@
          result-slider:refresh). Без JS видны все карточки, чипы неактивны.
          Лайтбокса нет: состояния просмотра есть только в v1 (не берём).
          Семантика: ul → li → figure + figcaption; фото — div role="img".
-         Фон секции (--gradient-works) — этап D, как у блоков 19–21.
+         Фон секции: на мобайле --gradient-works (фиолетовый блик слева),
+         на десктопе — плоский surface-shell (в макете между бликами слоя Hero).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="py-16 xl:py-section" id="works" aria-labelledby="works-title">
+    <section class="bg-surface-shell bg-(image:--gradient-works) py-16 xl:bg-none xl:py-section" id="works" aria-labelledby="works-title">
       <div class="container-page flex flex-col gap-4 xl:gap-8">
         <h2 class="h2" id="works-title">Наши работы</h2>
 
@@ -1717,11 +1724,14 @@
          Слайдер и точки — общий src/js/result-slider.js (data-result-*).
          Семантика: section > h2, карточка — article с h3, статистика — dl,
          кнопка — заглушка href="#".
-         Расхождения: фон десктопа — этап D (в макете слой общий); роли в
+         Фон: мобайл — surface-dawn + --gradient-specialists; десктоп —
+         --gradient-masters-desktop (розовый блик сверху с гашением первых
+         320 px слоя Procedure + голубой у нижней кромки).
+         Расхождения: роли в
          макете разные («Косметолог-эстетист» / «Стилист-колорист») — выведены
          оба варианта с переключением по xl (п. 10.10).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="bg-surface-dawn bg-(image:--gradient-specialists) pb-16 pt-16 xl:bg-surface-shell xl:bg-none xl:pb-section xl:pt-0" id="masters" aria-labelledby="masters-title">
+    <section class="bg-surface-dawn bg-(image:--gradient-specialists) pb-16 pt-16 xl:bg-surface-shell xl:bg-(image:--gradient-masters-desktop) xl:pb-section xl:pt-0" id="masters" aria-labelledby="masters-title">
       <div class="container-page flex flex-col gap-[18px] xl:gap-14">
         <div class="flex flex-col gap-[13.14px]">
           <h2 class="h2" id="masters-title">Мастера</h2>
@@ -1926,14 +1936,19 @@
       </div>
     </section>
 
-    <!-- Блок 14s. Отзывы — 363:8714 / 363:9690 (переиспользуем 14-reviews.html) -->
+    <!-- Блок 14s. Отзывы — 363:8714 / 363:9690 (копия 14-reviews.html: свой фон секции) -->
     <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 14s. «Отзывы» на странице раздела — desktop 363:8714 / mobile 363:9690
+         Копия блока 14: разметка, карточки и скрипт те же, отличается только
+         фон секции — срез общих слоёв макета раздела (--gradient-reviews-section
+         / --gradient-reviews-section-desktop), поэтому исходный 14-reviews.html
+         не меняется.
          Блок 14. «Отзывы о HydraFacial» — desktop 360:1038 / mobile 360:2415
          Скрываемый блок: при `hidden` соседи смыкаются без дыр — вертикальные
          отступы только у секции (мобайл 72/72; десктоп сверху 0, снизу 96 —
          в макете верхний отступ даёт padding-bottom предыдущей секции,
-         а нижний задан во фрейме). Фон — срез общего слоя Background / Procedure
-         (gradient-reviews / gradient-reviews-desktop) поверх surface-shell.
+         а нижний задан во фрейме). Фон — срез слоёв макета раздела
+         (--gradient-reviews-section / -desktop) поверх surface-shell.
          Шапка блока:
            • мобайл — карточка r24 (padding 20): «4,9» Jost 60/51 слева,
              справа пилюля «Яндекс Карты» (34 px, #FFDB4D), звёзды 18 и
@@ -1960,7 +1975,7 @@
          В блоке 9 карточек — три отзыва из макета, продублированные трижды
          (нужно для прокрутки слайдера). Тексты — заглушки макета.
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="bg-surface-shell bg-(image:--gradient-reviews) pb-18 pt-18 xl:bg-(image:--gradient-reviews-desktop) xl:pb-24 xl:pt-0" id="reviews" aria-labelledby="reviews-title">
+    <section class="bg-surface-shell bg-(image:--gradient-reviews-section) pb-18 pt-18 xl:bg-(image:--gradient-reviews-section-desktop) xl:pb-24 xl:pt-0" id="reviews" aria-labelledby="reviews-title">
       <div class="container-page">
         <h2 class="h2" id="reviews-title">Отзывы о HydraFacial</h2>
 
@@ -2411,13 +2426,20 @@
     </section>
 
 
-    <!-- Блок 16. Вопросы и ответы — 360:1232 / 360:2584 (переиспользуем блок с главной) -->
+    <!-- Блок 16s. Вопросы и ответы — 363:8845 / 363:9806 (копия 16-faq.html: свой фон секции) -->
     <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 16s. «Вопросы и ответы» на странице раздела —
+         desktop 363:8845 / mobile 363:9806
+         Копия блока 16: разметка, 11 вопросов, CTA и скрипт faq.js те же,
+         отличается только фон секции — срез слоёв макета раздела
+         (--gradient-faq-section / --gradient-faq-section-desktop),
+         поэтому исходный 16-faq.html не меняется.
          Блок 16. «Вопросы и ответы» — desktop 360:1232 / mobile 360:2584
-         Секция: мобайл — surface-shell + четыре блика (токен gradient-faq),
-         padding 72/72; десктоп — surface-shell + срез Background / FAQ
-         (токен gradient-faq-desktop: фиолетовый блик слева, розовый справа снизу),
-         сверху 0 (ритм даёт нижний отступ блока 15), снизу 120.
+         Секция: мобайл — surface-shell + пять бликов слоёв Masters и Map
+         (токен --gradient-faq-section), padding 72/72; десктоп — surface-shell
+         + срез Background / FAQ (--gradient-faq-section-desktop: фиолетовый
+         слева, розовый у нижней кромки), сверху 0 (ритм даёт нижний отступ
+         блока 15), снизу 120.
          Контент — колонка 880 по центру контейнера 1200.
          Аккордеон из 11 вопросов (в плане было «10» — по фрейму их 11):
          карточка r24, обводка line (открытая — line-accent, фон linen);
@@ -2434,7 +2456,7 @@
          обводка line, padding 22/20, gap 10): строка «аватар 64 + заголовок
          26/28,6», текст 16/26,4, кнопка 56, чипы 141,5 × 38.
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="bg-surface-shell bg-(image:--gradient-faq) py-18 xl:bg-(image:--gradient-faq-desktop) xl:pb-section xl:pt-0" id="faq" aria-labelledby="faq-title">
+    <section class="bg-surface-shell bg-(image:--gradient-faq-section) py-18 xl:bg-(image:--gradient-faq-section-desktop) xl:pb-section xl:pt-0" id="faq" aria-labelledby="faq-title">
       <div class="container-page">
         <h2 class="h2" id="faq-title">Вопросы и ответы</h2>
 
@@ -2696,8 +2718,13 @@
       </div>
     </section>
 
-    <!-- Блок 17. Как записаться и где находится студия — 360:1329 / 360:2679 (переиспользуем блок с главной) -->
+    <!-- Блок 17s. Как записаться и где находится студия — 363:8942 / 363:9901 (подпись 2-й кнопки) -->
     <!-- ═══════════════════════════════════════════════════════════════════════
+         Блок 17s. «Как записаться и где находится студия» на странице раздела —
+         desktop 363:8942 / mobile 363:9901
+         Копия блока 17: фон, разметка и поведение совпадают (surface-dawn +
+         --gradient-result, слои макета совпадают с блоком 17), отличается
+         только подпись второй кнопки — «Консультация и тест-прядь».
          Блок 17. «Как записаться и где находится студия» —
          desktop 360:1329 / mobile 360:2679
          Секция: surface-dawn + те же два блика, что у блоков 9/11
@@ -2812,7 +2839,7 @@
                   </span>
                 </a>
 
-                <a class="btn btn--secondary w-full xl:[--btn-h:60px]" href="#">Бесплатная консультация</a>
+                <a class="btn btn--secondary w-full xl:[--btn-h:60px]" href="#">Консультация и тест-прядь</a>
               </div>
             </div>
 

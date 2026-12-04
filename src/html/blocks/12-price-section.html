@@ -24,9 +24,10 @@
      Заголовки колонок выровнены по строкам таблицы: в макете колонки
      шапки смещены на 24–40 px относительно строк — это «шум» макета.
      Цены/«ТОП-ВИП» — данные-заглушки, кнопки — <a href="#">.
-     Фон секции (--gradient-price-section) — этап D, как у блоков 19/20.
+     Фон секции — --gradient-price-section / -desktop (срез слоёв макета
+     раздела: голубой «хвост» сверху, розовый слева, персиковый снизу).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="bg-surface-shell py-16 xl:py-section" id="price" aria-labelledby="price-title">
+<section class="bg-surface-shell bg-(image:--gradient-price-section) py-16 xl:bg-(image:--gradient-price-section-desktop) xl:py-section" id="price" aria-labelledby="price-title">
   <div class="container-page">
     <h2 class="h2" id="price-title">Цены на окрашивание волос</h2>
 

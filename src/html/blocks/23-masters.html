@@ -27,11 +27,14 @@
      Слайдер и точки — общий src/js/result-slider.js (data-result-*).
      Семантика: section > h2, карточка — article с h3, статистика — dl,
      кнопка — заглушка href="#".
-     Расхождения: фон десктопа — этап D (в макете слой общий); роли в
+     Фон: мобайл — surface-dawn + --gradient-specialists; десктоп —
+     --gradient-masters-desktop (розовый блик сверху с гашением первых
+     320 px слоя Procedure + голубой у нижней кромки).
+     Расхождения: роли в
      макете разные («Косметолог-эстетист» / «Стилист-колорист») — выведены
      оба варианта с переключением по xl (п. 10.10).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="bg-surface-dawn bg-(image:--gradient-specialists) pb-16 pt-16 xl:bg-surface-shell xl:bg-none xl:pb-section xl:pt-0" id="masters" aria-labelledby="masters-title">
+<section class="bg-surface-dawn bg-(image:--gradient-specialists) pb-16 pt-16 xl:bg-surface-shell xl:bg-(image:--gradient-masters-desktop) xl:pb-section xl:pt-0" id="masters" aria-labelledby="masters-title">
   <div class="container-page flex flex-col gap-[18px] xl:gap-14">
     <div class="flex flex-col gap-[13.14px]">
       <h2 class="h2" id="masters-title">Мастера</h2>

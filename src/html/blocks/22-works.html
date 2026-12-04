@@ -20,9 +20,10 @@
      result-slider:refresh). Без JS видны все карточки, чипы неактивны.
      Лайтбокса нет: состояния просмотра есть только в v1 (не берём).
      Семантика: ul → li → figure + figcaption; фото — div role="img".
-     Фон секции (--gradient-works) — этап D, как у блоков 19–21.
+     Фон секции: на мобайле --gradient-works (фиолетовый блик слева),
+     на десктопе — плоский surface-shell (в макете между бликами слоя Hero).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="py-16 xl:py-section" id="works" aria-labelledby="works-title">
+<section class="bg-surface-shell bg-(image:--gradient-works) py-16 xl:bg-none xl:py-section" id="works" aria-labelledby="works-title">
   <div class="container-page flex flex-col gap-4 xl:gap-8">
     <h2 class="h2" id="works-title">Наши работы</h2>
 

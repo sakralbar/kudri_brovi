@@ -291,6 +291,141 @@
                           color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                           transparent 72%);
 
+  /* ── Фоны страницы раздела «Окрашивание волос» ─────────────
+     Срезы общих слоёв макета 363:8183 (desktop) / 363:9122 (mobile).
+     Значения сняты с gradientHandlePositions: центр x — % ширины,
+     радиус rx — % ширины, ry — px, гашение на 72 % (как у общих
+     токенов выше). Блики привязаны в px к верхней/нижней кромке
+     секции — тогда шов не зависит от числа карточек и длины таблицы.
+     Слои: desktop — Background / Hero (0…6000), / Procedure
+     (6000…7719,4) и / FAQ (7719,4…10390,7); mobile — Background / Hero,
+     / Indications (0…8944,4) и / Masters (8944,4…13748,7). */
+
+  /* Блок 19s «Услуги» (363:8370 / 363:9257): фиолетовый блик сверху
+     слева; голубой — у нижней кромки (центр на 9 px ниже стыка
+     с блоком 20s). */
+  --gradient-services: radial-gradient(117.33% 666.5px at 0% 1810px,
+                       color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 2023.2px at 96% 3445px,
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%);
+  --gradient-services-desktop: radial-gradient(54.17% 639px at 6% 294px,
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(62.5% 721.5px at 94% calc(100% + 9px),
+                               color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                               transparent 72%);
+  /* Блок 20s «Не знаете, что выбрать?» (363:8384 / 363:9270):
+     продолжение голубого блика с нижней кромки «Услуг» (центр 9 px
+     от верха) и розового — на мобайле (низ карточки +207 px). */
+  --gradient-choose: radial-gradient(117.33% 666.5px at 100% calc(100% + 207px),
+                     color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                     transparent 72%),
+                     radial-gradient(117.33% 2023.2px at 96% 625px,
+                     color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                     transparent 72%);
+  --gradient-choose-desktop: radial-gradient(62.5% 721.5px at 94% 9px,
+                             color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                             transparent 72%);
+  /* Блок 12s «Цены» (363:8397 / 363:9282): голубой «хвост» сверху
+     (центр на 446 px выше кромки), розовый слева (533 px) и
+     персиковый у низа (центр на 62 px выше кромки). */
+  --gradient-price-section: radial-gradient(117.33% 666.5px at 100% 207px,
+                           color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                           transparent 72%),
+                           radial-gradient(117.33% 666.5px at 0% calc(100% - 369px),
+                           color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                           transparent 72%),
+                           radial-gradient(117.33% 2023.2px at 96% 88px,
+                           color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                           transparent 72%);
+  --gradient-price-section-desktop: radial-gradient(62.5% 721.5px at 94% -446px,
+                                   color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                   transparent 72%),
+                                   radial-gradient(54.17% 639px at 4% 533px,
+                                   color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                   transparent 72%),
+                                   radial-gradient(54.17% 639px at 96% calc(100% - 62px),
+                                   color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                   transparent 72%);
+
+  /* Блок 21s «Короткие блоки услуг» (363:8485 / 363:9345): персиковый
+     блик сверху справа (центр на 62 px выше кромки) и фиолетовый
+     на мобайле. */
+  --gradient-short: radial-gradient(117.33% 666.5px at 0% -369px,
+                    color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                    transparent 72%),
+                    radial-gradient(117.33% 2023.2px at 0% 1485px,
+                    color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                    transparent 72%);
+  --gradient-short-desktop: radial-gradient(54.17% 639px at 96% -62px,
+                            color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                            transparent 72%);
+  /* Блок 22s «Наши работы» (363:8527 / 363:9385): на десктопе фон
+     плоский (между бликами слоя Hero), на мобайле — фиолетовый
+     блик слева. */
+  --gradient-works: radial-gradient(117.33% 2023.2px at 0% 302px,
+                    color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                    transparent 72%);
+  /* Блок 23s «Мастера» (363:8607 desktop): розовый блик у верхней
+     кромки слоя Procedure + гашение первых 320 px (Fade mask 363:8190,
+     0 → 1 на 18,61 % высоты 1719,4) и голубой у нижней кромки
+     (центр на 4 px выше стыка с «Отзывами»). Мобайл использует
+     готовый --gradient-specialists. */
+  --gradient-masters-desktop: linear-gradient(180deg,
+                              var(--color-surface-shell) 0,
+                              rgb(251 248 247 / 0) 320px),
+                              radial-gradient(54.17% 620px at 94% 127px,
+                              color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                              transparent 72%),
+                              radial-gradient(54.17% 620px at 6% calc(100% - 4px),
+                              color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                              transparent 72%);
+  /* Блок 14s «Отзывы» (363:8714 / 363:9690): голубой блик сверху
+     (центр на 4 px выше кромки) и персиковый снизу (центр на 107 px
+     ниже кромки); на мобайле — фиолетовый сверху слева и персиковый
+     слева в нижней половине. */
+  --gradient-reviews-section: radial-gradient(117.33% 419.2px at 0% 702px,
+                              color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                              transparent 72%),
+                              radial-gradient(117.33% 2023.2px at 0% -1268px,
+                              color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                              transparent 72%);
+  --gradient-reviews-section-desktop: radial-gradient(54.17% 620px at 6% -4px,
+                                      color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                      transparent 72%),
+                                      radial-gradient(54.17% 620px at 95% calc(100% + 107px),
+                                      color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                      transparent 72%);
+  /* Блок 16s «Вопросы и ответы» (363:8845 / 363:9806): десктоп —
+     фиолетовый слева (962 px от верха) и розовый у нижней кромки
+     (центр на 375 px ниже); мобайл складывает блики слоёв Masters
+     и Map: персиковый слева (центр на 124 px выше кромки), розовый
+     справа (514 px), голубой справа (979 px), персиковый слева
+     (1463 px) и фиолетовый слева (хвост: центр на 203 px ниже кромки). */
+  --gradient-faq-section: radial-gradient(117.33% 400.5px at 100% 514px,
+                          color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 400.5px at 0% 1463px,
+                          color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 0% -124px,
+                          color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 100% 979px,
+                          color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                          transparent 72%),
+                          radial-gradient(117.33% 419.2px at 0% calc(100% + 203px),
+                          color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                          transparent 72%);
+  --gradient-faq-section-desktop: radial-gradient(54.17% 660px at 5% 962px,
+                                  color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                                  transparent 72%),
+                                  radial-gradient(54.17% 660px at 94% calc(100% + 375px),
+                                  color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                  transparent 72%);
+
   /* ── Шрифты ──────────────────────────────────────────────── */
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */
   --font-body:    "Manrope", system-ui, sans-serif; /* Manrope */

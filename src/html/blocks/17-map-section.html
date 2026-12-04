@@ -1,0 +1,149 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 17s. «Как записаться и где находится студия» на странице раздела —
+     desktop 363:8942 / mobile 363:9901
+     Копия блока 17: фон, разметка и поведение совпадают (surface-dawn +
+     --gradient-result, слои макета совпадают с блоком 17), отличается
+     только подпись второй кнопки — «Консультация и тест-прядь».
+     Блок 17. «Как записаться и где находится студия» —
+     desktop 360:1329 / mobile 360:2679
+     Секция: surface-dawn + те же два блика, что у блоков 9/11
+     (токен gradient-result): белый 620 × 440 сверху слева (8 % / 10 %)
+     и голубой 700 × 500 снизу справа (95 % / 95 %) — в макете у секции
+     собственный слой Background с теми же радиусами (на мобайле высоты
+     бликов 475 / 418 вместо 500 / 440 — расхождение ≤1/255).
+     Ритм: десктоп 112/112; мобайл 64 сверху и 144 снизу (в макете
+     видимая часть нижнего отступа 144,75 — фрейм фиксированной высоты).
+     Десктоп: H2 48/51,8 + лид 18/29,7 (640), зазор 15, до сетки 48;
+     сетка 487 / 681 с зазором 32: карточка r28 (белая, обводка line,
+     padding 36/40) — строки «Адрес / Часы работы / Телефон / Мессенджеры»
+     с иконками 44, разделители 1 px surface-mist (у первой строки снизу 20,
+     у следующих 20/20, у мессенджеров 20/32), подписи 15/22,5 muted,
+     значения 18/27 ink, два телефона 18/28,8 SemiBold, чипы 40 px
+     (padding 16, иконка 20, текст 16/21,86); ниже кнопки 60 px —
+     primary с календарём в белом круге 44 и secondary.
+     Карта — iframe заказчика (Яндекс-конструктор) в рамке r28 с обводкой
+     line; поверх карты внизу слева — карточка фото входа 300 × 200
+     (r20, белая обводка 4 px, плейсхолдер-градиент) с пилюлей
+     «Фото входа с ул. Хохрякова» (14/19,12 muted).
+     Мобайл: H2 30/33,6 (лида нет — как в макете), карточка 335 × ~564
+     (r22, padding 36/20/24/20, gap 20, без разделителей): иконки прижаты
+     к верху строк, телефоны 17/24,65, чипы 38 px; блок кнопок отделён
+     линией surface-mist (padding-top 20), кнопки 56 px; карта 335 × 380,
+     фото входа 311 × 140 (обводка 3 px, отступ 12 px от края).
+     Служебные слои макета не выводим: пилюля «Здесь будет Яндекс Карта»,
+     стеклянная подпись «Kudri Brovi, Радищева, 31» и пин — их заменяет
+     сам виджет карты. Кнопки — заглушки href="#".
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="bg-surface-dawn bg-(image:--gradient-result) pb-36 pt-16 xl:py-section-bleed" id="contacts" aria-labelledby="contacts-title">
+  <div class="container-page">
+    <div class="flex flex-col gap-4 xl:gap-12">
+      <div class="flex flex-col gap-3.75">
+        <h2 class="h2" id="contacts-title">Как записаться и где находится студия</h2>
+        <p class="lede hidden max-w-160 xl:block">
+          Запишитесь онлайн или напишите нам — ответим в течение рабочего дня.
+        </p>
+      </div>
+
+      <div class="grid gap-4 xl:grid-cols-[487px_minmax(0,1fr)] xl:gap-8">
+        <!-- Контактная карточка -->
+        <div class="flex min-w-0 flex-col gap-5 rounded-[22px] border border-line bg-surface px-5 pb-6 pt-9 xl:gap-0 xl:rounded-2xl xl:px-10 xl:py-9">
+          <ul class="flex flex-col gap-5 xl:gap-0">
+            <!-- Адрес -->
+            <li class="flex items-start gap-3.5 xl:items-center xl:gap-4 xl:pb-5">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                <svg class="size-5.5"><use href="#i-map-pin-22"/></svg>
+              </span>
+
+              <div class="flex flex-col gap-1">
+                <p class="text-[15px]/[22.5px] text-muted">Адрес</p>
+                <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[27px]">Екатеринбург, Радищева, 31, 1 этаж, вход с ул. Хохрякова</p>
+              </div>
+            </li>
+
+            <!-- Часы работы -->
+            <li class="flex items-start gap-3.5 border-surface-mist xl:items-center xl:gap-4 xl:border-t xl:py-5">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                <svg class="size-5.5"><use href="#i-map-clock-22"/></svg>
+              </span>
+
+              <div class="flex flex-col gap-1">
+                <p class="text-[15px]/[22.5px] text-muted">Часы работы</p>
+                <p class="text-[17px]/[24.65px] text-ink xl:text-[18px]/[27px]">Ежедневно, 09:00–21:00</p>
+              </div>
+            </li>
+
+            <!-- Телефон -->
+            <li class="flex items-start gap-3.5 border-surface-mist xl:items-center xl:gap-4 xl:border-t xl:py-5">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                <svg class="size-5.5"><use href="#i-map-phone-22"/></svg>
+              </span>
+
+              <div class="flex flex-col gap-1 xl:gap-[4.5px]">
+                <p class="text-[15px]/[22.5px] text-muted">Телефон</p>
+                <p class="flex flex-col">
+                  <a class="w-fit py-1 text-[17px]/[24.65px] font-semibold text-ink transition-colors hover:text-accent-deep xl:py-0 xl:text-[18px]/[29px]" href="tel:+73433022151">+7 (343) 302-21-51</a>
+                  <a class="w-fit py-1 text-[17px]/[24.65px] font-semibold text-ink transition-colors hover:text-accent-deep xl:py-0 xl:text-[18px]/[29px]" href="tel:+79221689692">+7 (922) 168-96-92</a>
+                </p>
+              </div>
+            </li>
+
+            <!-- Мессенджеры -->
+            <li class="flex items-start gap-3.5 xl:items-center xl:gap-4 xl:border-t xl:border-surface-mist xl:pb-8 xl:pt-5">
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent" aria-hidden="true">
+                <svg class="size-5.5"><use href="#i-map-chat-22"/></svg>
+              </span>
+
+              <div class="flex flex-col gap-1.5 xl:gap-[8.5px]">
+                <p class="text-[15px]/[22.5px] text-muted">Мессенджеры</p>
+                <p class="flex gap-2 xl:gap-2.5">
+                  <a class="chip h-9.5 min-h-9.5 gap-1.5 border-dot-idle px-2.5 text-[15px]/[21.75px] text-accent-deep [&_svg]:size-4.5 xl:h-10 xl:min-h-10 xl:gap-2 xl:px-4 xl:text-[16px]/[21.86px] xl:[&_svg]:size-5" href="#">
+                    <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp-20-map"/></svg>
+                    WhatsApp
+                  </a>
+                  <a class="chip h-9.5 min-h-9.5 gap-1.5 border-dot-idle px-2.5 text-[15px]/[21.75px] text-accent-deep [&_svg]:size-4.5 xl:h-10 xl:min-h-10 xl:gap-2 xl:px-4 xl:text-[16px]/[21.86px] xl:[&_svg]:size-5" href="#">
+                    <svg width="20" height="20" aria-hidden="true"><use href="#i-telegram-20-map"/></svg>
+                    Telegram
+                  </a>
+                </p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Кнопки: на мобайле отделены линией, на десктопе — сразу под строками -->
+          <div class="flex flex-col gap-2.5 border-t border-surface-mist pt-5 xl:gap-3 xl:border-t-0 xl:pt-0">
+            <a class="btn btn--primary btn--cta w-full xl:pl-7.5 xl:pr-2 xl:[--btn-h:60px]" href="#">
+              <span class="flex-1 text-left">Записаться онлайн</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg width="18" height="18"><use href="#i-calendar"/></svg>
+              </span>
+            </a>
+
+            <a class="btn btn--secondary w-full xl:[--btn-h:60px]" href="#">Консультация и тест-прядь</a>
+          </div>
+        </div>
+
+        <!-- Карта — iframe заказчика (Яндекс-конструктор); поверх — фото входа.
+             Нижняя серая полоса внутри карты — рекламный слот виджета (banner-view).
+             Штатно отключается только ключом JavaScript API с тарифом «Базовый
+             (без рекламы)»: в src добавляется параметр &jsApiKey=… (регистр важен,
+             для виджета не apikey). Подробности:
+             https://yandex.ru/maps-api/docs/constructor/concept/ads.html -->
+        <figure class="relative h-95 min-w-0 overflow-hidden rounded-2xl bg-surface-fog xl:h-auto xl:border xl:border-line">
+          <iframe class="absolute inset-0 size-full border-0"
+                  src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae673f4826dd51dc516c5ddffaf4807dca4226cf78eef825db64a03af8dfb4a75&amp;source=constructor"
+                  width="680" height="650"
+                  title="Студия Kudri Brovi на карте: Екатеринбург, Радищева, 31"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <!-- placeholder: фото входа с ул. Хохрякова (в макете — заглушка-градиент) -->
+          <div class="absolute bottom-3 left-3 z-10 flex h-35 w-77.75 max-w-[calc(100%-24px)] items-end rounded-lg border-[3px] border-surface bg-(image:--gradient-photo) p-4 xl:bottom-5 xl:left-5 xl:h-50 xl:w-75 xl:border-4">
+            <span class="inline-flex items-center gap-2 rounded-pill bg-surface/80 py-1.75 pl-2.75 pr-3.5 text-[14px]/[19.12px] font-semibold text-muted">
+              <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="#i-camera-18"/></svg>
+              Фото входа с ул. Хохрякова
+            </span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

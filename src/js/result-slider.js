@@ -86,7 +86,7 @@
         state.dots.forEach((dot, i) => {
           const isActive = i === active;
 
-          dot.classList.toggle('w-[22px]', isActive);
+          dot.classList.toggle('w-5.5', isActive);
           dot.classList.toggle('bg-accent', isActive);
           dot.classList.toggle('w-2', !isActive);
           dot.classList.toggle('bg-dot-idle', !isActive);

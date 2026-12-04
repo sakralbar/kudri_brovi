@@ -132,6 +132,7 @@
   - в `<main>` подключены все блоки в порядке макета: 02s, 03s, 04s, 19, 20, 12s, 21, 22, 23, 14s, 16s, 17s; шапка и подвал — как были; комментарии include обновлены;
   - скрипты подключены и собираются: `site-header.js`, `page-nav.js`, `services.js`, `works-filter.js`, `result-slider.js`, `faq.js`; `<body data-current-section="volosy">` подсвечивает «Волосы» в шапке;
   - `<title>` и `description` обновлены (страница больше не «в разработке»); `npm run build` собирает `okrashivanie-volos.html` без ошибок; все 16 запросов страницы — 200, консоль пустая;
+  - классы приведены к каноническому виду Tailwind (`canonicalizeCandidates`, rem 16 — та же логика, что у Tailwind IntelliSense): `rounded-[28px]` → `rounded-2xl`, `rounded-[20px]` → `rounded-lg`, `rounded-[12px]` → `rounded-sm`, `rounded-[6px]` → `rounded-xs`, `h-[33px]` → `h-8.25`, `w-[300px]` → `w-75`, `h-[220px]` → `h-55` и т. п.; в `dist/css/main.css` больше нет правил `.rounded-\[28px\]`; повторный прогон канонизации — 0 замен;
   - `PLAN` и `README` обновлены (переиспользование 14s/16s, новые файлы, статус)
 
 ### Этап D. Финал

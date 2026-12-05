@@ -68,12 +68,6 @@
       "note": "стрелка ссылки-подарка (18×18)"
     },
     {
-      "name": "whatsapp-20",
-      "node": "360:145",
-      "section": "hero",
-      "note": "WhatsApp в чипе hero (20×20)"
-    },
-    {
       "name": "telegram-20",
       "node": "360:149",
       "section": "hero",
@@ -446,12 +440,6 @@
       "note": "заглушка аватара в карточке «Не нашли ответ?» (40×40)"
     },
     {
-      "name": "whatsapp-18",
-      "node": "360:1321",
-      "section": "faq",
-      "note": "WhatsApp в чипе FAQ (18×18)"
-    },
-    {
       "name": "telegram-18",
       "node": "360:1325",
       "section": "faq",
@@ -482,12 +470,6 @@
       "note": "«Мессенджеры» (22×22)"
     },
     {
-      "name": "whatsapp-20-map",
-      "node": "360:1375",
-      "section": "map",
-      "note": "WhatsApp в чипе блока карты (20×20)"
-    },
-    {
       "name": "telegram-20-map",
       "node": "360:1379",
       "section": "map",
@@ -504,12 +486,6 @@
       "node": "360:1492",
       "section": "footer",
       "note": "Telegram в футере (20×20)"
-    },
-    {
-      "name": "whatsapp-20-footer",
-      "node": "360:1496",
-      "section": "footer",
-      "note": "WhatsApp в футере (20×20)"
     },
     {
       "name": "yandex-pill-logo-16",

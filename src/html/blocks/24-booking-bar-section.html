@@ -1,0 +1,23 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Панель записи на телефоне — Правки.pdf, п. 1.1 (страница раздела)
+     Копия 24-booking-bar.html: «Окрашивание волос · от 4 900 ₽» и одна
+     кнопка «Записаться». Поведение — src/js/booking-bar.js.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<aside class="fixed inset-x-0 bottom-0 z-[45] xl:hidden" data-booking-bar aria-label="Быстрая запись" hidden>
+  <div class="border-t border-line bg-surface/92 shadow-float backdrop-blur-sheet">
+    <div class="container-page pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5">
+      <p class="truncate text-[15px]/[20px]">
+        <span class="font-semibold text-ink">Окрашивание волос</span>
+        <span class="text-muted"> · </span>
+        <span class="font-semibold text-ink">от&nbsp;4&nbsp;900&nbsp;₽</span>
+      </p>
+
+      <a class="btn btn--primary btn--sm btn--cta mt-1 w-full" href="#">
+        <span class="flex-1 text-left">Записаться</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg width="18" height="18"><use href="#i-calendar"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</aside>

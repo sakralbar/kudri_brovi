@@ -1,0 +1,29 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Панель записи на телефоне — Правки.pdf, п. 1.1 (HydraFacial)
+     Закреплена внизу экрана, появляется после первого экрана и исчезает
+     у блока «Как записаться и где находится студия» (src/js/booking-bar.js).
+     На десктопе скрыта (xl:hidden), кнопки — заглушки YClients.
+     Высота панели попадает в --booking-bar-h — от неё считается низ
+     плашки cookies (25-cookies.html).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<aside class="fixed inset-x-0 bottom-0 z-[45] xl:hidden" data-booking-bar aria-label="Быстрая запись" hidden>
+  <div class="border-t border-line bg-surface/92 shadow-float backdrop-blur-sheet">
+    <div class="container-page pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <p class="min-w-0 truncate text-[15px]/[20px]">
+          <span class="font-semibold text-ink">HydraFacial</span>
+          <span class="text-muted"> · </span>
+          <span class="font-semibold text-ink">7&nbsp;200&nbsp;₽</span>
+        </p>
+        <a class="inline-flex min-h-11 shrink-0 items-center text-[14px]/[18px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep" href="#">Консультация бесплатно</a>
+      </div>
+
+      <a class="btn btn--primary btn--sm btn--cta mt-1 w-full" href="#">
+        <span class="flex-1 text-left">Записаться</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg width="18" height="18"><use href="#i-calendar"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</aside>

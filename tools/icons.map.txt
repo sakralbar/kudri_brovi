@@ -16,7 +16,6 @@
 03-hero.html:41 leaf-22
 03-hero.html:60 calendar
 03-hero.html:76 arrow-right-18
-03-hero.html:86 whatsapp-20
 03-hero.html:93 telegram-20
 03-hero.html:113 shield-check
 03-hero.html:135 yandex-pin-22
@@ -125,19 +124,16 @@
 16-faq.html:233 plus-26
 16-faq.html:255 plus-26
 16-faq.html:279 person-40
-16-faq.html:297 whatsapp-18
 16-faq.html:303 telegram-18
 17-map.html:49 map-pin-22
 17-map.html:64 map-clock-22
 17-map.html:79 map-phone-22
 17-map.html:96 map-chat-22
-17-map.html:105 whatsapp-20-map
 17-map.html:111 telegram-20-map
 17-map.html:127 calendar
 17-map.html:155 camera-18
 18-footer.html:18 calendar
 18-footer.html:72 telegram-20-footer
-18-footer.html:80 whatsapp-20-footer
 14-reviews.html:109 star-14
 14-reviews.html:110 star-14
 14-reviews.html:111 star-14
@@ -185,5 +181,4 @@
 14-reviews.html:443 star-14
 styleguide.html:90 calendar
 styleguide.html:99 chevron-right
-styleguide.html:117 whatsapp-20
 styleguide.html:123 telegram-20

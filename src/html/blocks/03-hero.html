@@ -8,7 +8,7 @@
          primary остаётся на месте (flex-строка не смещается).
      Кнопки записи — заглушки href="#" (YClients подключается позже).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="pb-16 pt-3.5 xl:pb-section xl:pt-10" aria-labelledby="hero-title">
+<section class="pb-16 pt-3.5 xl:pb-section xl:pt-10" aria-labelledby="hero-title" data-booking-start>
   <div class="container-page grid xl:grid-cols-[587px_minmax(0,1fr)] xl:items-center">
     <div>
       <h1 class="h1" id="hero-title">HydraFacial<br>в&nbsp;Екатеринбурге</h1>
@@ -62,9 +62,10 @@
       <div class="pt-4.5 leading-[1.37] xl:flex xl:items-center xl:gap-3 xl:pt-5">
         <span class="text-body-s leading-[1.37] text-ink-soft">Задать вопрос:</span>
         <div class="mt-2.5 flex gap-2.5 xl:mt-0 xl:gap-3">
+          <!-- ЗАГЛУШКА: второй мессенджер (название, значок и ссылка придут позже) -->
           <a class="chip min-h-12 flex-1 text-accent-deep xl:min-h-11 xl:flex-none" href="#">
-            <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp-20"/></svg>
-            WhatsApp
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-map-chat-22"/></svg>
+            Мессенджер
           </a>
           <a class="chip min-h-12 flex-1 text-accent-deep xl:min-h-11 xl:flex-none" href="#">
             <svg width="20" height="20" aria-hidden="true"><use href="#i-telegram-20"/></svg>
@@ -118,7 +119,7 @@
     <!-- Фото выходит в правый жёлоб: 653 × 720 на десктопе, 335 × 440 на мобиле -->
     <figure class="relative mt-6 xl:mt-0 xl:ml-20 xl:-mr-gutter" data-hero-media>
       <img class="relative h-110 w-full rounded-2xl object-cover xl:h-180 xl:rounded-l-3xl xl:rounded-r-none"
-        src="assets/hero-hydrafacial.jpg" width="1400" height="1283"
+        src="assets/hero-hydrafacial.jpg" width="1400" height="1283" fetchpriority="high"
         alt="Процедура HydraFacial в кабинете студии Kudri Brovi">
     </figure>
   </div>

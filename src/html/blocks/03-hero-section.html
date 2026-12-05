@@ -18,7 +18,7 @@
      ([data-hero-media]::before, точное позиционирование из макета).
      Кнопки записи — заглушки href="#" (YClients подключается позже).
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="pb-6 pt-3 xl:pb-section xl:pt-10" aria-labelledby="hero-title">
+<section class="pb-6 pt-3 xl:pb-section xl:pt-10" aria-labelledby="hero-title" data-booking-start>
   <div class="container-page grid xl:grid-cols-[587px_minmax(0,1fr)] xl:items-center">
     <div>
       <h1 class="h1 max-lg:text-[38px]/[41.6px] max-lg:tracking-[-1.4px] xl:whitespace-nowrap" id="hero-title">Окрашивание волос<br>в&nbsp;Екатеринбурге</h1>
@@ -60,9 +60,10 @@
       <div class="pt-4.5 leading-[1.37] xl:flex xl:items-center xl:gap-3 xl:pt-5">
         <span class="text-body-s leading-[1.37] text-ink-soft">Задать вопрос:</span>
         <div class="mt-2.5 flex gap-2.5 xl:mt-0 xl:gap-3">
+          <!-- ЗАГЛУШКА: второй мессенджер (название, значок и ссылка придут позже) -->
           <a class="chip min-h-12 flex-1 text-accent-deep xl:min-h-11 xl:flex-none" href="#">
-            <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp-20"/></svg>
-            WhatsApp
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-map-chat-22"/></svg>
+            Мессенджер
           </a>
           <a class="chip min-h-12 flex-1 text-accent-deep xl:min-h-11 xl:flex-none" href="#">
             <svg width="20" height="20" aria-hidden="true"><use href="#i-telegram-20"/></svg>

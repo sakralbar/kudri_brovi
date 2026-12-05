@@ -93,12 +93,12 @@
 
         <!-- Отзыв 1 — Анастасия К. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">АК</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -120,13 +120,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-1" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-1"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -135,12 +135,12 @@
 
         <!-- Отзыв 2 — Виктория Л. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ВЛ</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -161,13 +161,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-2" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-2"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -176,12 +176,12 @@
 
         <!-- Отзыв 3 — Екатерина М. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ЕМ</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -202,13 +202,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-3" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-3"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -217,12 +217,12 @@
 
         <!-- Отзыв 4 — Анастасия К. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">АК</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -244,13 +244,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-4" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-4"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -259,12 +259,12 @@
 
         <!-- Отзыв 5 — Виктория Л. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ВЛ</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -285,13 +285,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-5" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-5"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -300,12 +300,12 @@
 
         <!-- Отзыв 6 — Екатерина М. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ЕМ</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -326,13 +326,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-6" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-6"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -340,12 +340,12 @@
         </li>
         <!-- Отзыв 7 — Анастасия К. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">АК</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Анастасия К.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -367,13 +367,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-7" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-7"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -382,12 +382,12 @@
 
         <!-- Отзыв 8 — Виктория Л. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ВЛ</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Виктория Л.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -408,13 +408,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-8" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-8"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -423,12 +423,12 @@
 
         <!-- Отзыв 9 — Екатерина М. -->
         <li class="w-74 shrink-0 snap-start md:w-[calc((100%-12px)/2)] xl:w-[calc((100%-24px)/2)] min-[1366px]:w-[calc((100%-48px)/3)]">
-          <article class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass">
+          <article class="group flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface px-5 py-5.5 xl:gap-0 xl:bg-(image:--gradient-review-card) xl:p-7 xl:backdrop-blur-glass" data-review>
             <div class="flex items-center gap-3.5 xl:gap-4">
               <span class="flex size-14 shrink-0 items-center justify-center rounded-pill bg-surface-soft font-display text-[20px]/[28.9px] font-medium text-accent-deep xl:size-header xl:text-[21px]/[30.3px] xl:tracking-[-0.52px] xl:text-accent" aria-hidden="true">ЕМ</span>
 
               <div class="flex min-w-0 flex-col gap-1.5 pt-1.25 xl:pt-0">
-                <h3 class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</h3>
+                <p class="text-[18px]/[21.6px] font-bold text-ink">Екатерина М.</p>
 
                 <div class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-2.5">
                   <span class="flex gap-0.5 text-gold xl:gap-px" role="img" aria-label="Оценка 5 из 5">
@@ -449,13 +449,13 @@
 
             <div class="pt-0.5 xl:pt-5.5">
               <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong">
+              <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-9" data-review-text>
                 Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
               </p>
             </div>
 
             <div class="mt-auto pt-0 xl:pt-3">
-              <a class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px]" href="#">Читать полностью</a>
+              <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-9"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
             </div>
 
             <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -464,7 +464,7 @@
       </ul>
 
       <!-- Точки-пагинация (мобайл): создаются скриптом по числу карточек -->
-      <div class="mt-5.5 flex justify-center gap-2 xl:hidden" role="group" aria-label="Переключение отзывов" data-result-dots-label="отзыву" data-result-dots></div>
+      <div class="mt-5.5 flex justify-center gap-0 xl:hidden" role="group" aria-label="Переключение отзывов" data-result-dots-label="отзыву" data-result-dots></div>
 
       <!-- Стрелки (десктоп): листают трек на страницу -->
       <div class="mt-6 hidden items-center justify-end gap-3 pt-2 xl:flex">

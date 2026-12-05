@@ -1,14 +1,14 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      Блок 2. Breadcrumbs — desktop 360:93
      Полоса 60 px в контейнере 1200, текст Manrope 400 15/20 (text-small).
-     В мобильном макете крошек нет → hidden lg:block, но блок остаётся
-     отдельным фрагментом в DOM. Вся геометрия — утилиты Tailwind.
+     По правкам (Правки.pdf, п. 2.4) крошки нужны и на телефоне: одна
+     строка, листается вбок. С 1024 — как в макете. Геометрия — утилиты.
      Текущая страница — не ссылка, «aria-current="page"»; разделитель —
      svg-шеврон (декоративный, aria-hidden). Микроразметка BreadcrumbList.
      ═══════════════════════════════════════════════════════════════════════ -->
-<nav class="hidden lg:block" aria-label="Хлебные крошки">
+<nav aria-label="Хлебные крошки">
   <div class="container-page">
-    <ol class="flex min-h-header flex-wrap items-center gap-2.5" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <ol class="-mx-5 flex min-h-11 flex-nowrap items-center gap-2.5 overflow-x-auto px-5 whitespace-nowrap scrollbar-none [&::-webkit-scrollbar]:hidden lg:mx-0 lg:min-h-header lg:overflow-visible lg:px-0" itemscope itemtype="https://schema.org/BreadcrumbList">
       <li class="flex min-w-0 items-center gap-2.5" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
         <a class="text-small font-normal text-muted transition-colors hover:text-accent-deep" href="index.html" itemprop="item">
           <span itemprop="name">Главная</span>

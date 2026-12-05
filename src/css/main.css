@@ -45,7 +45,7 @@
   --color-accent-warm:    #74463A; /* Ironstone    — тёплый акцент */
   --color-accent-copper:  #9A5B4F; /* color/red/46 2 — иконки противопоказаний */
   --color-shadow-tint:    #6F5359; /* Zambezi      — цвет тени и градиентов */
-  --color-chip-line:      #CDB9BC; /* обводка чипов WhatsApp/Telegram */
+  --color-chip-line:      #CDB9BC; /* обводка чипов-мессенджеров */
   --color-chevron:        #B3A9AB; /* color/grey/68 — шевроны крошек */
   --color-line-strong:    #DDD3D2; /* обводка круглых соц-кнопок футера */
   --color-line-warm:      #D9B8AE; /* color/red/77 — обводка плашки дисклеймера */
@@ -517,6 +517,13 @@
     &.is-scroll-locked {
       overflow: hidden;
     }
+
+    /* шапка спрятана (мобайл): якоря считаем без её высоты */
+    @media (max-width: 1279.98px) {
+      &.is-header-hidden {
+        scroll-padding-top: calc(var(--spacing-header) + 28px);
+      }
+    }
   }
 
   body {
@@ -875,7 +882,7 @@
     }
   }
 
-  /* ── Чип-ссылка (WhatsApp / Telegram) ─────────────────────── */
+  /* ── Чип-ссылка (мессенджеры) ─────────────────────────────── */
   .chip {
     display: inline-flex;
     align-items: center;
@@ -936,6 +943,11 @@
     }
   }
 
+  /* ── Навигация по странице: едет вместе с прячущейся шапкой ──── */
+  [data-page-nav] {
+    transition: top var(--duration-base) var(--ease-base);
+  }
+
   /* ── Поведение блоков на CSS-хуках data-* ────────────────────
      Только эффекты, которые не выразить утилитами: псевдоэлементы
      с :has, allow-discrete, @starting-style, морфинг SVG.       */
@@ -945,7 +957,14 @@
      вместе с панелью, не добавляя лишний элемент в разметку.          */
   [data-site-header] {
     border-bottom: 1px solid var(--color-line);
-    transition: border-color var(--duration-base) var(--ease-base);
+    transition:
+      border-color var(--duration-base) var(--ease-base),
+      transform var(--duration-base) var(--ease-base);
+
+    /* мобайл: шапка уезжает вверх при прокрутке вниз (site-header.js) */
+    &[data-hidden] {
+      transform: translateY(-100%);
+    }
 
     /* +1 px: ::after считается от padding-box шапки, без её границы */
     &::after {
@@ -1181,6 +1200,13 @@
 
     [data-cards] > li:last-child:nth-child(3n + 1) [data-card-body] > :first-child {
       margin-top: 0;
+    }
+  }
+
+  /* мобайл: шапка спрятана — липкая навигация без пустой полосы сверху */
+  @media (max-width: 1279.98px) {
+    html.is-header-hidden [data-page-nav] {
+      top: 0;
     }
   }
 }

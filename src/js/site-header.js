@@ -30,6 +30,60 @@
   const DESKTOP = '(min-width: 1280px)';
   const HOVER_NONE = '(hover: none)';
 
+  /* ═══ Мобайл: шапка прячется при прокрутке вниз ══════════════
+     После первого экрана шапка уезжает вверх при прокрутке вниз и
+     возвращается при прокрутке вверх. Навигация и панель записи
+     не прячутся. Открытое меню и десктоп шапку не прячут. */
+  const desktopQuery = window.matchMedia(DESKTOP);
+  const hero = document.querySelector('[data-booking-start]');
+  let lastScrollY = window.scrollY;
+  let headerHidden = false;
+  let scrollFrame = 0;
+
+  const setHeaderHidden = (next) => {
+    if (next === headerHidden) return;
+    headerHidden = next;
+    header.toggleAttribute('data-hidden', next);
+    document.documentElement.classList.toggle('is-header-hidden', next);
+    document.dispatchEvent(new CustomEvent('site-header:change'));
+  };
+
+  const syncHeader = () => {
+    scrollFrame = 0;
+
+    if (desktopQuery.matches || header.hasAttribute('data-menu-open')) {
+      setHeaderHidden(false);
+      lastScrollY = window.scrollY;
+      return;
+    }
+
+    const y = window.scrollY;
+    const delta = y - lastScrollY;
+    lastScrollY = y;
+
+    if (y <= 8) {
+      setHeaderHidden(false);
+      return;
+    }
+
+    if (Math.abs(delta) < 6) return;
+
+    const heroEnded = !hero || hero.getBoundingClientRect().bottom <= header.offsetHeight + 1;
+    if (!heroEnded) {
+      setHeaderHidden(false);
+      return;
+    }
+
+    setHeaderHidden(delta > 0);
+  };
+
+  const requestSync = () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(syncHeader);
+  };
+
+  window.addEventListener('scroll', requestSync, { passive: true });
+  window.addEventListener('resize', requestSync);
+
   /* ═══ Десктоп: второй уровень ═════════════════════════════════ */
 
   const navItems = [...header.querySelectorAll('[data-nav-item]')];
@@ -112,10 +166,12 @@
   const closeAllMm = () => mmItems.forEach((item) => setMmOpen(item, false));
 
   const setMenuOpen = (open) => {
+    if (open) setHeaderHidden(false);
     header.toggleAttribute('data-menu-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     document.documentElement.classList.toggle('is-scroll-locked', open);
+    document.dispatchEvent(new CustomEvent('site-header:change'));
     if (!open) closeAllMm();
     else window.setTimeout(() => menu?.querySelector('a, button')?.focus({ preventScroll: true }), 60);
   };
@@ -148,7 +204,6 @@
     closeAllNav();
   });
 
-  const desktopQuery = window.matchMedia(DESKTOP);
   desktopQuery.addEventListener('change', (event) => {
     if (event.matches) {
       setMenuOpen(false);

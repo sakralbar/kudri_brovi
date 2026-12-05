@@ -1,0 +1,31 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Плашка cookies — Правки.pdf, п. 1.2 + пожелание заказчика 05.12.2026:
+     • десктоп — компактная, слева внизу, ширина до 420 px, не растягивается;
+     • телефон — компактная строка над панелью записи (низ считается от
+       --booking-bar-h, которую ставит src/js/booking-bar.js) и не перекрывает
+       заголовок и кнопку «Записаться онлайн» на 375×667.
+     Согласие хранится в localStorage (kb-cookie-consent) — src/js/cookies.js.
+     Плашка не модальная: прокрутку не блокирует.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="fixed inset-x-5 bottom-[calc(var(--booking-bar-h,0px)+12px)] z-[46] md:inset-x-auto md:left-5 md:w-[420px] xl:bottom-6 xl:left-gutter"
+     data-cookie-banner role="region" aria-labelledby="cookie-title" hidden>
+  <div class="relative rounded-2xl border border-line bg-surface p-3 pr-12 shadow-float xl:p-5">
+    <p class="sr-only xl:not-sr-only xl:block xl:pr-10 xl:text-[15px]/[20px] xl:font-bold xl:text-ink" id="cookie-title">Cookies</p>
+
+    <div class="flex items-center gap-3 xl:block">
+      <p class="min-w-0 flex-1 text-[13px]/[18px] text-ink-soft xl:mt-1 xl:text-[14px]/[21px]">
+        <span class="xl:hidden">Cookies. <a class="underline underline-offset-[3px] transition-colors hover:text-accent-deep" href="#">Подробнее</a></span>
+        <span class="hidden xl:inline">Мы используем cookies, чтобы сайт работал корректно и был удобнее. <a class="underline underline-offset-[3px] transition-colors hover:text-accent-deep" href="#">Политика конфиденциальности</a></span>
+      </p>
+
+      <div class="flex shrink-0 items-center gap-2 xl:mt-3">
+        <button class="btn btn--primary text-[14px] [--btn-h:44px] [--btn-px:14px] xl:flex-1 xl:[--btn-px:16px]" type="button" data-cookie-accept>Принять</button>
+        <button class="btn btn--secondary hidden flex-1 text-[14px] [--btn-h:44px] [--btn-px:16px] xl:inline-flex" type="button" data-cookie-necessary>Только необходимые</button>
+      </div>
+    </div>
+
+    <button class="absolute right-1 top-1 flex size-11 items-center justify-center rounded-pill text-muted transition-colors hover:text-ink" type="button" data-cookie-close aria-label="Закрыть">
+      <svg class="size-4 rotate-45" aria-hidden="true"><use href="#i-plus-26"/></svg>
+    </button>
+  </div>
+</div>

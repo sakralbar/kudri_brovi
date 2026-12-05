@@ -12,7 +12,9 @@
      (три карточки делят ряд поровну, две встают по 416 по центру), а одинокая
      карточка (единственная или последняя в неполном ряду) становится широкой
      856 в горизонтальном виде — см. [data-cards] в main.css.
-     В статике свёрстаны 3 карточки, состояние «6» проверено клонированием.
+     В статике по правкам (Правки.pdf, п. 1.4) осталась одна карточка —
+     широкая 856 в горизонтальном виде, как в макете v2; состояние «6»
+     проверено клонированием.
      Секция: мобайл — surface-dawn + два блика (gradient-specialists),
      padding 64/64; десктоп — срез общего слоя Background / Procedure
      (gradient-specialists-desktop), padding сверху 0 (ритм даёт нижний
@@ -42,9 +44,7 @@
         <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
           <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass">
             <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75">
-              <span class="text-accent/55" aria-hidden="true">
-                <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
-              </span>
+              <img class="absolute inset-0 size-full object-cover" src="assets/ph-master.webp" width="386" height="300" alt="Портрет специалиста (заглушка)" loading="lazy" decoding="async">
               <span class="absolute bottom-3.5 left-1/2 flex w-max -translate-x-1/2 items-center gap-2 rounded-pill bg-surface/80 py-1.75 pl-2.75 pr-3.5 text-[14px]/[19.1px] font-semibold text-muted xl:left-3.5 xl:translate-x-0">
                 <svg class="hidden size-3.5 xl:block" aria-hidden="true"><use href="#i-camera-14"/></svg>
                 Портрет в едином стиле
@@ -94,121 +94,10 @@
           </article>
         </li>
 
-        <!-- Специалист 2 — заглушка макета, данные придут из CMS -->
-        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
-          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass">
-            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75">
-              <span class="text-accent/55" aria-hidden="true">
-                <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
-              </span>
-              <span class="absolute bottom-3.5 left-1/2 flex w-max -translate-x-1/2 items-center gap-2 rounded-pill bg-surface/80 py-1.75 pl-2.75 pr-3.5 text-[14px]/[19.1px] font-semibold text-muted xl:left-3.5 xl:translate-x-0">
-                <svg class="hidden size-3.5 xl:block" aria-hidden="true"><use href="#i-camera-14"/></svg>
-                Портрет в едином стиле
-              </span>
-            </figure>
-
-            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5" data-card-body>
-              <div class="flex flex-wrap items-center justify-between gap-x-5.5 gap-y-2.5">
-                <h3 class="font-display text-[26px]/[29.9px] font-medium tracking-[-0.65px] text-ink">Имя Фамилия</h3>
-                <p class="w-fit rounded-pill bg-surface-soft px-3.5 py-1.25 text-[15px]/[20.5px] font-semibold text-accent-deep xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
-                  <span class="xl:hidden">Врач-косметолог</span>
-                  <span class="hidden xl:inline">Косметолог-эстетист</span>
-                </p>
-              </div>
-
-              <dl class="mt-2.5 flex justify-between gap-x-3 border-t border-accent/14 pt-5 xl:mt-4.5 xl:gap-x-4 xl:border-b xl:pb-3.5 xl:pt-3.5">
-                <div class="flex flex-col">
-                  <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
-                    <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
-                    Образование
-                  </dt>
-                  <dd class="mt-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1">вуз,<br>специальность</dd>
-                </div>
-
-                <div class="flex flex-col">
-                  <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
-                    <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
-                    Стаж
-                  </dt>
-                  <dd class="mt-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1">лет в<br>профессии</dd>
-                </div>
-              </dl>
-
-              <p class="mt-2.5 pt-1 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:pt-3.75 xl:text-[16px]/[24.8px]">
-                Описание специалиста пришлёт студия: опыт с аппаратными методиками, подход к подбору программы и задачи кожи, с которыми работает чаще всего.
-              </p>
-
-              <div class="mt-auto -mx-1.5 pt-5 xl:mx-0 xl:pt-5.5">
-                <a class="btn btn--primary w-full justify-between pl-5 pr-1.25 text-[16px]/[16px] [--btn-h:56px] [--btn-icon:40px] xl:gap-3 xl:pr-2 xl:whitespace-normal xl:leading-[1.15] xl:[--btn-h:60px] xl:[--btn-icon:40px] min-[1440px]:gap-4 min-[1440px]:pl-7.5 min-[1440px]:pr-2 min-[1440px]:text-[17px]/[17px] min-[1440px]:whitespace-nowrap min-[1440px]:[--btn-icon:44px]" href="#">
-                  <span class="min-w-0">Записаться к специалисту</span>
-                  <span class="btn__icon" aria-hidden="true">
-                    <svg width="18" height="18"><use href="#i-calendar"/></svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </li>
-
-        <!-- Специалист 3 — заглушка макета, данные придут из CMS -->
-        <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
-          <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass">
-            <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75">
-              <span class="text-accent/55" aria-hidden="true">
-                <svg class="size-18 xl:size-11"><use href="#i-person-44"/></svg>
-              </span>
-              <span class="absolute bottom-3.5 left-1/2 flex w-max -translate-x-1/2 items-center gap-2 rounded-pill bg-surface/80 py-1.75 pl-2.75 pr-3.5 text-[14px]/[19.1px] font-semibold text-muted xl:left-3.5 xl:translate-x-0">
-                <svg class="hidden size-3.5 xl:block" aria-hidden="true"><use href="#i-camera-14"/></svg>
-                Портрет в едином стиле
-              </span>
-            </figure>
-
-            <div class="flex flex-col px-1.5 pt-4.5 xl:px-3.5 xl:pt-5.5" data-card-body>
-              <div class="flex flex-wrap items-center justify-between gap-x-5.5 gap-y-2.5">
-                <h3 class="font-display text-[26px]/[29.9px] font-medium tracking-[-0.65px] text-ink">Имя Фамилия</h3>
-                <p class="w-fit rounded-pill bg-surface-soft px-3.5 py-1.25 text-[15px]/[20.5px] font-semibold text-accent-deep xl:px-3 xl:text-[14px]/[16.8px] xl:text-accent">
-                  <span class="xl:hidden">Врач-косметолог</span>
-                  <span class="hidden xl:inline">Косметолог-эстетист</span>
-                </p>
-              </div>
-
-              <dl class="mt-2.5 flex justify-between gap-x-3 border-t border-accent/14 pt-5 xl:mt-4.5 xl:gap-x-4 xl:border-b xl:pb-3.5 xl:pt-3.5">
-                <div class="flex flex-col">
-                  <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
-                    <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
-                    Образование
-                  </dt>
-                  <dd class="mt-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1">вуз,<br>специальность</dd>
-                </div>
-
-                <div class="flex flex-col">
-                  <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
-                    <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
-                    Стаж
-                  </dt>
-                  <dd class="mt-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1">лет в<br>профессии</dd>
-                </div>
-              </dl>
-
-              <p class="mt-2.5 pt-1 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:pt-3.75 xl:text-[16px]/[24.8px]">
-                Описание специалиста пришлёт студия: опыт с аппаратными методиками, подход к подбору программы и задачи кожи, с которыми работает чаще всего.
-              </p>
-
-              <div class="mt-auto -mx-1.5 pt-5 xl:mx-0 xl:pt-5.5">
-                <a class="btn btn--primary w-full justify-between pl-5 pr-1.25 text-[16px]/[16px] [--btn-h:56px] [--btn-icon:40px] xl:gap-3 xl:pr-2 xl:whitespace-normal xl:leading-[1.15] xl:[--btn-h:60px] xl:[--btn-icon:40px] min-[1440px]:gap-4 min-[1440px]:pl-7.5 min-[1440px]:pr-2 min-[1440px]:text-[17px]/[17px] min-[1440px]:whitespace-nowrap min-[1440px]:[--btn-icon:44px]" href="#">
-                  <span class="min-w-0">Записаться к специалисту</span>
-                  <span class="btn__icon" aria-hidden="true">
-                    <svg width="18" height="18"><use href="#i-calendar"/></svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </li>
       </ul>
 
       <!-- Точки-пагинация (мобайл): создаются скриптом по числу карточек -->
-      <div class="mt-4.5 flex justify-center gap-2 empty:hidden md:hidden" role="group" aria-label="Навигация по специалистам" data-result-dots-label="специалисту" data-result-dots></div>
+      <div class="mt-4.5 flex justify-center gap-0 empty:hidden md:hidden" role="group" aria-label="Навигация по специалистам" data-result-dots-label="специалисту" data-result-dots></div>
     </div>
   </div>
 </section>

@@ -5,14 +5,14 @@
      косметология» (в макете слой 363:8241 скрыт, visible=false).
      Desktop: полоса 60 px (min-h-header), контейнер 1200, Manrope 400 15/20
      (text-small), зазоры 10, шеврон 14×14 — как в блоке 2.
-     Mobile: в макете полоса 22 px, но в базе блок скрыт до 1024 px
-     (hidden lg:block) — сохраняем это решение (PLAN-okrashivanie-volos, п. 10.3).
+     Mobile: в макете полоса 22 px; по правкам (Правки.pdf, п. 2.4)
+     показываем и на телефоне — одной строкой со скроллом.
      Текущая страница — не ссылка, aria-current="page"; разделитель —
      svg-шеврон (декоративный, aria-hidden). Микроразметка BreadcrumbList.
      ═══════════════════════════════════════════════════════════════════════ -->
-<nav class="hidden lg:block" aria-label="Хлебные крошки">
+<nav aria-label="Хлебные крошки">
   <div class="container-page">
-    <ol class="flex min-h-header flex-wrap items-center gap-2.5" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <ol class="-mx-5 flex min-h-11 flex-nowrap items-center gap-2.5 overflow-x-auto px-5 whitespace-nowrap scrollbar-none [&::-webkit-scrollbar]:hidden lg:mx-0 lg:min-h-header lg:overflow-visible lg:px-0" itemscope itemtype="https://schema.org/BreadcrumbList">
       <li class="flex min-w-0 items-center gap-2.5" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
         <a class="text-small font-normal text-muted transition-colors hover:text-accent-deep" href="index.html" itemprop="item">
           <span itemprop="name">Главная</span>

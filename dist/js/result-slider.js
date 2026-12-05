@@ -83,13 +83,13 @@
       if (state.dots.length) {
         const active = index();
 
-        state.dots.forEach((dot, i) => {
+        state.dots.forEach(({ dot, mark }, i) => {
           const isActive = i === active;
 
-          dot.classList.toggle('w-5.5', isActive);
-          dot.classList.toggle('bg-accent', isActive);
-          dot.classList.toggle('w-2', !isActive);
-          dot.classList.toggle('bg-dot-idle', !isActive);
+          mark.classList.toggle('w-5.5', isActive);
+          mark.classList.toggle('bg-accent', isActive);
+          mark.classList.toggle('w-2', !isActive);
+          mark.classList.toggle('bg-dot-idle', !isActive);
 
           if (isActive) dot.setAttribute('aria-current', 'true');
           else dot.removeAttribute('aria-current');
@@ -111,17 +111,23 @@
 
       state.slides.forEach((slide, i) => {
         const dot = document.createElement('button');
+        const mark = document.createElement('span');
 
         dot.type = 'button';
-        dot.className =
-          'h-2 w-2 rounded-pill bg-dot-idle transition-[width,background-color]';
+        /* область нажатия 44 px, видимая точка — 8 px (Правки.pdf, п. 5.1) */
+        dot.className = '-mx-2.5 flex size-11 items-center justify-center rounded-pill';
         dot.setAttribute('aria-label', `Перейти к ${label} ${i + 1}`);
+
+        mark.className =
+          'h-2 w-2 rounded-pill bg-dot-idle transition-[width,background-color]';
+
+        dot.append(mark);
         dot.addEventListener('click', () =>
           root.__resultSlider?.goTo(i),
         );
 
         dotsBox.append(dot);
-        state.dots.push(dot);
+        state.dots.push({ dot, mark });
       });
     }
 

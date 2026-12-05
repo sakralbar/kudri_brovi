@@ -1,0 +1,41 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Просмотр фото крупно — Правки.pdf, п. 1.3
+     Нативный <dialog> без библиотек (см. PLAN-pravki.md, п. 3).
+     Точки вызова: ссылки [data-lightbox] (галерея «Наши работы», фото
+     «до/после») и кнопки [data-lightbox-open] («Открыть сертификат»).
+     Поведение — src/js/lightbox.js; CMS позже отдаёт обычные <a href="full">.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<dialog class="m-auto w-[calc(100vw-2rem)] max-w-5xl rounded-2xl border-0 bg-transparent p-0 text-ink backdrop:bg-shadow-tint/80"
+        data-lightbox-dialog aria-labelledby="lightbox-caption">
+  <div class="relative flex max-h-[92dvh] flex-col overflow-hidden rounded-2xl bg-surface shadow-float">
+    <button class="absolute right-2 top-2 z-10 flex size-11 items-center justify-center rounded-pill bg-surface/90 text-ink transition-colors hover:bg-surface-soft"
+            type="button" data-lightbox-close aria-label="Закрыть">
+      <svg class="size-4 rotate-45" aria-hidden="true"><use href="#i-plus-26"/></svg>
+    </button>
+
+    <div class="flex min-h-0 flex-1 items-center justify-center bg-surface-fog">
+      <img class="max-h-[74dvh] w-full object-contain" data-lightbox-image alt="" hidden>
+      <div class="flex h-80 max-h-[74dvh] w-56 flex-col justify-between rounded-lg bg-(image:--gradient-scan) p-4"
+           data-lightbox-placeholder hidden>
+        <span class="w-fit rounded-pill bg-surface/80 px-2.5 py-1 text-[12px]/[16px] font-semibold text-muted">Скан</span>
+        <p class="text-[13px]/[19px] text-ink-soft" data-lightbox-placeholder-text>Скан сертификата пришлёт студия</p>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 border-t border-line px-4 py-2">
+      <button class="flex size-11 items-center justify-center rounded-pill text-ink transition-colors hover:bg-surface-soft disabled:opacity-40"
+              type="button" data-lightbox-prev aria-label="Предыдущее фото" hidden>
+        <svg class="size-5" aria-hidden="true"><use href="#i-arrow-prev-20"/></svg>
+      </button>
+
+      <p class="text-center text-[14px]/[20px] text-muted" data-lightbox-counter aria-live="polite"></p>
+
+      <button class="flex size-11 items-center justify-center rounded-pill text-ink transition-colors hover:bg-surface-soft disabled:opacity-40"
+              type="button" data-lightbox-next aria-label="Следующее фото" hidden>
+        <svg class="size-5" aria-hidden="true"><use href="#i-arrow-next-20"/></svg>
+      </button>
+    </div>
+
+    <p class="empty:hidden px-4 pb-3 text-[15px]/[22px] text-ink-soft" id="lightbox-caption" data-lightbox-caption></p>
+  </div>
+</dialog>

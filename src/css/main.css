@@ -1159,6 +1159,52 @@
       }
     }
   }
+
+  /* ── Лайтбокс: плавное появление и угасание (нативный <dialog>) ──
+     Открытие — @starting-style, закрытие — data-closing, который ставит
+     lightbox.js и снимает диалог через 240 ms. ::backdrop гаснет вместе
+     с карточкой; при prefers-reduced-motion переходы отключены базой. */
+  [data-lightbox-dialog] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    transition:
+      opacity var(--duration-base) var(--ease-base),
+      transform var(--duration-base) var(--ease-base);
+  }
+
+  [data-lightbox-dialog][open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-lightbox-dialog][data-closing] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  [data-lightbox-dialog]::backdrop {
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-base);
+  }
+
+  [data-lightbox-dialog][open]::backdrop {
+    opacity: 1;
+  }
+
+  [data-lightbox-dialog][data-closing]::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    [data-lightbox-dialog][open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+
+    [data-lightbox-dialog][open]::backdrop {
+      opacity: 0;
+    }
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════

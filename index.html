@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=6fe0193ed4">
+  <link rel="stylesheet" href="dist/css/main.css?v=bca40dc117">
 </head>
 <body>
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
@@ -921,11 +921,12 @@
 
           <div class="xl:col-start-2 xl:row-start-3 xl:pt-header-lg">
             <div class="flex items-center gap-4 rounded-lg border border-line bg-surface p-4 xl:gap-5 xl:pr-6">
-              <div class="relative flex h-24 w-18 shrink-0 items-end overflow-hidden rounded-[8px] bg-surface-sand p-1.5 xl:h-28 xl:w-header-lg">
+              <button class="relative flex h-24 w-18 shrink-0 cursor-pointer items-end overflow-hidden rounded-[8px] bg-surface-sand p-1.5 xl:h-28 xl:w-header-lg"
+                      type="button" data-lightbox-open data-lightbox-caption="Сертификат подлинности аппарата HydraFacial" data-lightbox-placeholder="Скан сертификата пришлёт студия" aria-label="Открыть скан сертификата">
                 <img class="absolute inset-0 size-full object-cover" src="assets/ph-certificate.svg" width="168" height="224"
-                     alt="Скан сертификата подлинности аппарата (заглушка)" loading="lazy" decoding="async">
+                     alt="" loading="lazy" decoding="async">
                 <span class="relative rounded-pill bg-surface/80 px-2 py-0.75 text-[12px]/[16.4px] font-semibold text-muted xl:py-1 xl:text-[11px]/[15px]">Скан</span>
-              </div>
+              </button>
               <div class="flex min-w-0 flex-col">
                 <h3 class="font-body text-[17px]/[22.1px] font-bold text-ink xl:text-[19px]/[26px]">Сертификат подлинности аппарата</h3>
                 <p class="mt-0.75 text-small leading-[22.5px] text-muted xl:mt-1.5">
@@ -3234,6 +3235,6 @@
   <script src="dist/js/reveal.js?v=5d1a2fa160" defer></script>
   <script src="dist/js/result-slider.js?v=f621348aee" defer></script>
   <script src="dist/js/faq.js?v=6ddd5d011b" defer></script>
-  <script src="dist/js/lightbox.js?v=bd166a7228" defer></script>
+  <script src="dist/js/lightbox.js?v=1972aa0eb0" defer></script>
 </body>
 </html>

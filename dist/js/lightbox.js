@@ -6,8 +6,10 @@
      • <button data-lightbox-open data-lightbox-placeholder="…"> —
        для сертификата, пока нет скана (показываем заглушку).
    Оверлей — нативный <dialog> (фокус-трап, Esc, ::backdrop без
-   библиотек). Стрелки листают группу по кругу, клик мимо и Esc
-   закрывают, фокус возвращается на инициатора.
+   библиотек). Стрелки и свайп по фото листают группу по кругу,
+   клик мимо и Esc закрывают, фокус возвращается на инициатора.
+   Появление и угасание — CSS-переходы + @starting-style (main.css),
+   закрытие через data-closing в lightbox.js.
    Без JS ссылки открывают файл в новой вкладке (обычный href).
    ═══════════════════════════════════════════════════════════════ */
 (() => {
@@ -29,6 +31,9 @@
   let items = [];
   let index = 0;
   let lastFocused = null;
+  let closingTimer = 0;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const toItem = (el) => ({
     src: el.getAttribute('href') || el.dataset.lightboxSrc || '',
@@ -69,6 +74,7 @@
   };
 
   const open = (list, start) => {
+    dialog.removeAttribute('data-closing');
     items = list;
     index = start;
     lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -83,6 +89,20 @@
   const unlock = () => {
     document.documentElement.classList.remove('is-scroll-locked');
     lastFocused?.focus({ preventScroll: true });
+  };
+
+  /* плавное угасание: диалог закрывается после CSS-перехода */
+  const closeDialog = () => {
+    if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+
+    if (reduceMotion.matches) {
+      dialog.close();
+      return;
+    }
+
+    dialog.setAttribute('data-closing', '');
+    window.clearTimeout(closingTimer);
+    closingTimer = window.setTimeout(() => dialog.close(), 240);
   };
 
   const step = (direction) => {
@@ -109,12 +129,12 @@
     opener.addEventListener('click', () => open([toItem(opener)], 0));
   });
 
-  closeButton?.addEventListener('click', () => dialog.close());
+  closeButton?.addEventListener('click', closeDialog);
   prev?.addEventListener('click', () => step(-1));
   next?.addEventListener('click', () => step(1));
 
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeDialog();
   });
 
   dialog.addEventListener('keydown', (event) => {
@@ -128,6 +148,46 @@
     }
   });
 
-  dialog.addEventListener('close', unlock);
-  dialog.addEventListener('cancel', unlock);
+  /* свайп по фото: влево — следующее, вправо — предыдущее */
+  let swipeStart = null;
+
+  dialog.addEventListener(
+    'touchstart',
+    (event) => {
+      if (event.touches.length !== 1) {
+        swipeStart = null;
+        return;
+      }
+      const touch = event.touches[0];
+      swipeStart = { x: touch.clientX, y: touch.clientY };
+    },
+    { passive: true },
+  );
+
+  dialog.addEventListener(
+    'touchend',
+    (event) => {
+      if (!swipeStart) return;
+
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - swipeStart.x;
+      const dy = touch.clientY - swipeStart.y;
+      swipeStart = null;
+
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      step(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
+
+  dialog.addEventListener('close', () => {
+    dialog.removeAttribute('data-closing');
+    unlock();
+  });
+
+  /* Esc: не закрываем мгновенно — сначала анимация */
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeDialog();
+  });
 })();

@@ -42,7 +42,9 @@
 
   if (stop) {
     new IntersectionObserver((entries) => {
-      stopReached = entries[0].isIntersecting;
+      const entry = entries[0];
+      /* скрыта и когда блок карты в зоне видимости, и когда уже пройден */
+      stopReached = entry.isIntersecting || entry.boundingClientRect.top < 0;
       sync();
     }).observe(stop);
   }

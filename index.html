@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=6ae77478a4">
+  <link rel="stylesheet" href="dist/css/main.css?v=b702d43dcf">
 </head>
 <body>
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
@@ -3035,7 +3035,7 @@
        (зазор 24 вместо 40); на мобиле 2 колонки, контакты и Legal — на всю ширину.
        Кнопки записи — заглушки href="#"; юридические тексты — заглушки макета.
        ═══════════════════════════════════════════════════════════════════════ -->
-  <footer class="border-t border-surface-mist pb-8 pt-12 xl:pb-section-bleed xl:pt-20">
+  <footer class="border-t border-surface-mist pb-[calc(2rem+var(--booking-bar-h,0px))] pt-12 xl:pb-section-bleed xl:pt-20">
     <div class="container-page flex flex-col gap-2.5 xl:gap-16">
       <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 xl:grid-cols-[minmax(0,320fr)_minmax(0,160fr)_minmax(0,160fr)_minmax(0,160fr)_minmax(0,240fr)] xl:gap-x-6 xl:gap-y-0 min-[1440px]:gap-x-10">
         <div class="col-span-full flex flex-col items-start xl:col-span-1">
@@ -3170,9 +3170,9 @@
        Согласие хранится в localStorage (kb-cookie-consent) — src/js/cookies.js.
        Плашка не модальная: прокрутку не блокирует.
        ═══════════════════════════════════════════════════════════════════════ -->
-  <div class="fixed inset-x-5 bottom-[calc(var(--booking-bar-h,0px)+10px)] z-[46] md:inset-x-auto md:left-5 md:w-[420px] xl:bottom-6 xl:left-gutter"
+  <div class="fixed inset-x-5 bottom-[calc(var(--booking-bar-h,0px)+10px)] z-46 md:inset-x-auto md:left-5 md:w-[420px] xl:bottom-6 xl:left-gutter"
        data-cookie-banner role="region" aria-label="Cookies" hidden>
-    <div class="flex items-center gap-2.5 rounded-2xl bg-surface p-2.5 shadow-float xl:gap-4 xl:p-5">
+    <div class="flex items-center gap-2.5 rounded-2xl bg-surface px-3 py-2.5 shadow-float xl:gap-4 xl:p-5">
       <p class="min-w-0 flex-1 text-[13px]/[19px] text-ink max-[374px]:text-[12px]/[18px] xl:text-[15px]/[22px]">
         Продолжая пользоваться сайтом, вы соглашаетесь с использованием cookies и
         <a class="underline underline-offset-[3px] transition-colors hover:text-accent-deep" href="#">Политикой конфиденциальности</a>
@@ -3229,7 +3229,7 @@
 
   <script src="dist/js/site-header.js?v=833f17f24d" defer></script>
   <script src="dist/js/page-nav.js?v=9a17b6c09b" defer></script>
-  <script src="dist/js/booking-bar.js?v=cdb57c2e96" defer></script>
+  <script src="dist/js/booking-bar.js?v=f232ab0fce" defer></script>
   <script src="dist/js/cookies.js?v=80b18b6f09" defer></script>
   <script src="dist/js/reviews.js?v=377e62efc6" defer></script>
   <script src="dist/js/reveal.js?v=5d1a2fa160" defer></script>

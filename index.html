@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=b702d43dcf">
+  <link rel="stylesheet" href="dist/css/main.css?v=f260ddbb10">
 </head>
 <body>
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
@@ -1896,7 +1896,7 @@
           <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 pt-2.5 scroll-px-5 scrollbar-none md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-0 md:scroll-px-0 xl:flex xl:flex-wrap xl:justify-center [&::-webkit-scrollbar]:hidden"
               data-cards data-specialists tabindex="0" aria-label="Специалисты студии" data-result-track>
             <!-- Специалист 1 — заглушка макета, данные придут из CMS -->
-            <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-[416px] xl:min-w-[min(100%,280px)]">
+            <li class="w-78 shrink-0 snap-center only:w-83.75 md:w-auto xl:grow xl:basis-70 xl:max-w-104 xl:min-w-[min(100%,280px)]">
               <article class="flex h-full flex-col rounded-2xl border border-line bg-surface p-3.5 pb-5 transition-shadow hover:shadow-hover xl:bg-surface-veil xl:pb-7 xl:backdrop-blur-glass">
                 <figure class="relative flex h-65 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-photo) xl:h-75">
                   <img class="absolute inset-0 size-full object-cover" src="assets/ph-master.webp" width="386" height="300" alt="Портрет специалиста (заглушка)" loading="lazy" decoding="async">
@@ -2081,13 +2081,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-1" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-1" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-1"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-1"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2122,13 +2122,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-2" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-2" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-2"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-2"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2163,13 +2163,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-3" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-3" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-3"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-3"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2205,13 +2205,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-4" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-4" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-4"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-4"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2246,13 +2246,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-5" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-5" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-5"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-5"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2287,13 +2287,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-6" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-6" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-6"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-6"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2328,13 +2328,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-7" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-7" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-7"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-7"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2369,13 +2369,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-8" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-8" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-8"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-8"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -2410,13 +2410,13 @@
 
                 <div class="pt-0.5 xl:pt-5.5">
                   <p class="mb-0.5 w-fit rounded-xs bg-surface-peach px-1.75 text-[16px]/[26.4px] font-semibold text-accent-warm xl:hidden">Текст отзыва пришлёт студия.</p>
-                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-[open]:line-clamp-none" id="review-text-9" data-review-text>
+                  <p class="line-clamp-5 text-[16px]/[26.4px] text-ink-soft xl:line-clamp-6 xl:text-[17px]/[28px] xl:text-ink-strong group-data-open:line-clamp-none" id="review-text-9" data-review-text>
                     Здесь будет текст отзыва с Яндекс Карт: впечатления клиентки о процедуре, косметологе и результате. Длинный отзыв сворачивается после шести строк, чтобы карточки были одной высоты, а полный текст читается на Яндекс Картах.
                   </p>
                 </div>
 
                 <div class="mt-auto pt-0 xl:pt-3">
-                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-9"><span data-review-more class="group-data-[open]:hidden">Читать полностью</span><span class="hidden group-data-[open]:inline" data-review-less>Свернуть</span></button>
+                  <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-9"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
                 <span class="hidden h-2 xl:block" aria-hidden="true"></span>
@@ -3135,7 +3135,7 @@
        Высота панели попадает в --booking-bar-h — от неё считается низ
        плашки cookies (25-cookies.html).
        ═══════════════════════════════════════════════════════════════════════ -->
-  <aside class="fixed inset-x-0 bottom-0 z-[45] xl:hidden" data-booking-bar aria-label="Быстрая запись" hidden>
+  <aside class="fixed inset-x-0 bottom-0 z-45 xl:hidden" data-booking-bar aria-label="Быстрая запись" hidden>
     <div class="border-t border-line bg-surface/92 shadow-float backdrop-blur-sheet">
       <div class="container-page pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5">
         <div class="flex items-center justify-between gap-3">
@@ -3170,7 +3170,7 @@
        Согласие хранится в localStorage (kb-cookie-consent) — src/js/cookies.js.
        Плашка не модальная: прокрутку не блокирует.
        ═══════════════════════════════════════════════════════════════════════ -->
-  <div class="fixed inset-x-5 bottom-[calc(var(--booking-bar-h,0px)+10px)] z-46 md:inset-x-auto md:left-5 md:w-[420px] xl:bottom-6 xl:left-gutter"
+  <div class="fixed inset-x-5 bottom-[calc(var(--booking-bar-h,0px)+10px)] z-46 md:inset-x-auto md:left-5 md:w-105 xl:bottom-6 xl:left-gutter"
        data-cookie-banner role="region" aria-label="Cookies" hidden>
     <div class="flex items-center gap-2.5 rounded-2xl bg-surface px-3 py-2.5 shadow-float xl:gap-4 xl:p-5">
       <p class="min-w-0 flex-1 text-[13px]/[19px] text-ink max-[374px]:text-[12px]/[18px] xl:text-[15px]/[22px]">
@@ -3231,7 +3231,7 @@
   <script src="dist/js/page-nav.js?v=9a17b6c09b" defer></script>
   <script src="dist/js/booking-bar.js?v=f232ab0fce" defer></script>
   <script src="dist/js/cookies.js?v=80b18b6f09" defer></script>
-  <script src="dist/js/reviews.js?v=377e62efc6" defer></script>
+  <script src="dist/js/reviews.js?v=a1c11df775" defer></script>
   <script src="dist/js/reveal.js?v=5d1a2fa160" defer></script>
   <script src="dist/js/result-slider.js?v=f621348aee" defer></script>
   <script src="dist/js/faq.js?v=6ddd5d011b" defer></script>

@@ -12,6 +12,7 @@
     "html:build": "node tools/build-html.mjs",
     "html:watch": "node tools/build-html.mjs --watch",
     "cache:bust": "node tools/cache-bust.mjs",
+    "classes:check": "node tools/check-classes.mjs",
     "serve": "node tools/serve.mjs",
     "dev": "node tools/dev.mjs",
     "icons": "python3 tools/figma-icons.py",

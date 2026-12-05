@@ -940,6 +940,9 @@
   .z-40 {
     z-index: 40;
   }
+  .z-45 {
+    z-index: 45;
+  }
   .z-46 {
     z-index: 46;
   }
@@ -948,9 +951,6 @@
   }
   .z-100 {
     z-index: 100;
-  }
-  .z-\[45\] {
-    z-index: 45;
   }
   .order-2 {
     order: 2;
@@ -1225,9 +1225,6 @@
   .h-14 {
     height: calc(var(--spacing) * 14);
   }
-  .h-15 {
-    height: calc(var(--spacing) * 15);
-  }
   .h-16 {
     height: calc(var(--spacing) * 16);
   }
@@ -1339,9 +1336,6 @@
   .w-5\.5 {
     width: calc(var(--spacing) * 5.5);
   }
-  .w-15 {
-    width: calc(var(--spacing) * 15);
-  }
   .w-18 {
     width: calc(var(--spacing) * 18);
   }
@@ -1386,6 +1380,9 @@
   }
   .w-full {
     width: 100%;
+  }
+  .w-header {
+    width: var(--spacing-header);
   }
   .w-max {
     width: max-content;
@@ -2844,6 +2841,18 @@
   .\[--btn-px\:28px\] {
     --btn-px: 28px;
   }
+  :is(:where(.group)[data-open] .group-data-open\:line-clamp-none) {
+    overflow: visible;
+    display: block;
+    -webkit-box-orient: horizontal;
+    -webkit-line-clamp: unset;
+  }
+  :is(:where(.group)[data-open] .group-data-open\:hidden) {
+    display: none;
+  }
+  :is(:where(.group)[data-open] .group-data-open\:inline) {
+    display: inline;
+  }
   :is(:where(.group)[data-open] .group-data-open\:translate-y-0) {
     --tw-translate-y: 0px;
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -2862,18 +2871,6 @@
   }
   :is(:where(.group)[data-open] .group-data-open\:opacity-100) {
     opacity: 100%;
-  }
-  :is(:where(.group)[data-open] .group-data-\[open\]\:line-clamp-none) {
-    overflow: visible;
-    display: block;
-    -webkit-box-orient: horizontal;
-    -webkit-line-clamp: unset;
-  }
-  :is(:where(.group)[data-open] .group-data-\[open\]\:hidden) {
-    display: none;
-  }
-  :is(:where(.group)[data-open] .group-data-\[open\]\:inline) {
-    display: inline;
   }
   :is(:where(.group)[data-open="true"] .group-data-\[open\=true\]\:rotate-45) {
     rotate: 45deg;
@@ -3046,8 +3043,8 @@
     .md\:w-26 {
       width: calc(var(--spacing) * 26);
     }
-    .md\:w-\[420px\] {
-      width: 420px;
+    .md\:w-105 {
+      width: calc(var(--spacing) * 105);
     }
     .md\:w-\[calc\(\(100\%-12px\)\/2\)\] {
       width: calc((100% - 12px) / 2);
@@ -3483,9 +3480,6 @@
     }
     .xl\:max-w-165\.75 {
       max-width: calc(var(--spacing) * 165.75);
-    }
-    .xl\:max-w-\[416px\] {
-      max-width: 416px;
     }
     .xl\:max-w-none {
       max-width: none;

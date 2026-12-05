@@ -13,8 +13,44 @@
 - **Утилиты Tailwind — по умолчанию.** Раскладка, цвета, отступы, сетки, состояния пишутся прямо в HTML.
 - **Свои классы — исключение:** только примитивы дизайн-системы (`.container-page`, `.h1… .price`, `.btn`, `.chip`, `.pill`) и эффекты, которые утилитами не собрать (псевдоэлементы с `:has`, `allow-discrete`, `@starting-style`, морфинг SVG). Хуки — `data-*`, не БЭМ.
 - **Без дублей:** если свойство выражается утилитой, в `main.css` его быть не должно. Подробнее — п. 3 и п. 7 плана.
-- **Классы — в канонической форме Tailwind:** если значение совпадает с токеном или шкалой, пишем именованную/числовую утилиту (`rounded-2xl`, а не `rounded-[28px]`; `w-75`, а не `w-[300px]`). Проверка — `canonicalizeCandidates` из `tailwindcss` с `rem: 16` (та же логика, что у Tailwind IntelliSense).
+- **Классы — в канонической форме Tailwind:** если значение совпадает с токеном или шкалой, пишем именованную/числовую утилиту (`rounded-2xl`, а не `rounded-[28px]`; `w-75`, а не `w-[300px]`). Проверка — `npm run classes:check` (`canonicalizeCandidates` из `tailwindcss` с `rem: 16` — та же логика, что у Tailwind IntelliSense).
 - **Вложенность в CSS — нативная (CSS Nesting),** без Sass: `&`, вложенные `@media`, модификаторы через `&.class`.
+
+## Канонические имена классов Tailwind
+
+Правило про каноничную форму проверяется автоматически:
+
+```bash
+npm run classes:check   # node tools/check-classes.mjs: src/html → canonicalizeCandidates
+```
+
+Скрипт читает атрибуты `class="…"` в `src/html`, сравнивает каждый класс с тем, что
+вернул бы сам Tailwind, и печатает пару «было → стало». Если расхождения есть, команда
+завершается с кодом 1 — это удобно вставлять в проверку перед коммитом. Проверять нужно
+**исходники** (`src/html/blocks`, `src/html/pages`): корневые `index.html`,
+`okrashivanie-volos.html` и `styleguide.html` пересобираются `npm run html:build`.
+
+Что Tailwind считает неканоничным и как писать правильно:
+
+| Неканонично | Канонично | Почему |
+|---|---|---|
+| `group-data-[open]:hidden` | `group-data-open:hidden` | у `data-*`-варианта есть короткая форма без скобок |
+| `z-[45]` | `z-45` | произвольное значение совпало со шкалой z-index |
+| `md:w-[420px]` | `md:w-105` | 420 px = 105 × 0,25 rem; значение выражается шкалой |
+| `xl:max-w-[416px]` | `xl:max-w-104` | 416 px = 104 × 0,25 rem |
+| `h-15` | `h-header` | 60 px совпало с токеном `--spacing-header` |
+| `w-15` | `w-header` | то же значение 60 px, но предпочтительнее именованный токен |
+
+Общие ориентиры:
+
+- сначала именованный токен (`h-header`, `rounded-2xl`, `text-body-s`), затем числовая
+  шкала (`w-105`, `gap-2.5`), и только если ни то, ни другое не подходит — arbitrary
+  значение (`w-[calc((100%-24px)/2)]`, `bottom-[calc(var(--booking-bar-h,0px)+10px)]`);
+- data- и aria-варианты пишем коротко: `data-open:`, `group-data-open:`,
+  `aria-expanded:` (скобочная форма `data-[open]:` остаётся только для значений:
+  `data-[state=open]:`);
+- Tailwind сканирует не только разметку, но и `src/js` — поэтому устаревшие имена
+  классов в JS-комментариях тоже надо обновлять, иначе они попадут в собранный CSS.
 
 ## Быстрый старт
 
@@ -31,6 +67,7 @@ npm run css:build      # только CSS
 npm run js:build       # только JS (копирование src/js → dist/js)
 npm run html:build     # только HTML (src/html/pages → корень) + версии ?v=<hash>
 npm run cache:bust     # только проставить ?v=<hash> к CSS/JS в собранных HTML
+npm run classes:check  # проверить канонические имена классов Tailwind в src/html
 npm run serve          # только статический сервер (порт 4173)
 ```
 
@@ -68,7 +105,7 @@ npm run serve          # только статический сервер (по�
 | `fonts/` | локальные вариативные шрифты Jost и Manrope (woff2, без Google Fonts CDN) |
 | `dist/css/main.css`, `dist/js/` | собранные CSS и JS — **коммитятся**, чтобы страница работала без сборки |
 | `index.html`, `okrashivanie-volos.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
-| `tools/` | сборка HTML/JS, кеш-бастинг (`cache-bust.mjs`), dev-сервер, выжимка токенов из макета |
+| `tools/` | сборка HTML/JS, кеш-бастинг (`cache-bust.mjs`), dev-сервер, выжимка токенов из макета, проверка каноничных классов (`check-classes.mjs`) |
 | `макеты/` | `.fig` и артефакты figlens (артефакты в `.gitignore`) |
 
 `styleguide.html` — dev-витрина основания (типографика, кнопки, чипы, пилюли, карточки, палитра),

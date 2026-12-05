@@ -509,6 +509,10 @@
        (мобайл 60 + 64 + 24 = 148; десктоп 84 + 74 + 10 = 168) */
     scroll-padding-top: calc(var(--spacing-header) + 88px);
 
+    /* место под вертикальный скроллбар зарезервировано всегда: когда
+       блокируем прокрутку (меню, лайтбокс), контент не дёргается вбок */
+    scrollbar-gutter: stable;
+
     @media (min-width: 1024px) {
       scroll-padding-top: calc(var(--spacing-header-lg) + 84px);
     }

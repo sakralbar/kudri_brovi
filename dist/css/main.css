@@ -868,9 +868,6 @@
   .top-0 {
     top: 0px;
   }
-  .top-1 {
-    top: var(--spacing);
-  }
   .top-2 {
     top: calc(var(--spacing) * 2);
   }
@@ -904,9 +901,6 @@
   .-right-header {
     right: calc(var(--spacing-header) * -1);
   }
-  .right-1 {
-    right: var(--spacing);
-  }
   .right-2 {
     right: calc(var(--spacing) * 2);
   }
@@ -919,8 +913,8 @@
   .bottom-3\.5 {
     bottom: calc(var(--spacing) * 3.5);
   }
-  .bottom-\[calc\(var\(--booking-bar-h\,0px\)\+12px\)\] {
-    bottom: calc(var(--booking-bar-h,0px) + 12px);
+  .bottom-\[calc\(var\(--booking-bar-h\,0px\)\+10px\)\] {
+    bottom: calc(var(--booking-bar-h,0px) + 10px);
   }
   .left-0 {
     left: 0px;
@@ -1311,9 +1305,6 @@
   }
   .min-h-9 {
     min-height: calc(var(--spacing) * 9);
-  }
-  .min-h-9\.5 {
-    min-height: calc(var(--spacing) * 9.5);
   }
   .min-h-11 {
     min-height: calc(var(--spacing) * 11);
@@ -1988,9 +1979,6 @@
   .bg-\(image\:--gradient-reviews-section\) {
     background-image: var(--gradient-reviews-section);
   }
-  .bg-\(image\:--gradient-scan\) {
-    background-image: var(--gradient-scan);
-  }
   .bg-\(image\:--gradient-services\) {
     background-image: var(--gradient-services);
   }
@@ -2026,6 +2014,9 @@
   }
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
   }
   .p-3 {
     padding: calc(var(--spacing) * 3);
@@ -2246,9 +2237,6 @@
   .pr-9 {
     padding-right: calc(var(--spacing) * 9);
   }
-  .pr-12 {
-    padding-right: calc(var(--spacing) * 12);
-  }
   .pb-0 {
     padding-bottom: 0px;
   }
@@ -2343,10 +2331,6 @@
   .text-\[12px\]\/\[16px\] {
     font-size: 12px;
     line-height: 16px;
-  }
-  .text-\[13px\]\/\[18px\] {
-    font-size: 13px;
-    line-height: 18px;
   }
   .text-\[13px\]\/\[19px\] {
     font-size: 13px;
@@ -2588,8 +2572,8 @@
     font-size: var(--text-small);
     line-height: var(--tw-leading, var(--text-small--line-height));
   }
-  .text-\[14px\] {
-    font-size: 14px;
+  .text-\[13px\] {
+    font-size: 13px;
   }
   .text-\[16px\] {
     font-size: 16px;
@@ -2848,11 +2832,8 @@
   .\[--btn-icon\:40px\] {
     --btn-icon: 40px;
   }
-  .\[--btn-px\:14px\] {
-    --btn-px: 14px;
-  }
-  .\[--btn-px\:16px\] {
-    --btn-px: 16px;
+  .\[--btn-px\:12px\] {
+    --btn-px: 12px;
   }
   .\[--btn-px\:20px\] {
     --btn-px: 20px;
@@ -2952,9 +2933,6 @@
     .hover\:text-accent-deep:hover {
       color: var(--color-accent-deep);
     }
-    .hover\:text-ink:hover {
-      color: var(--color-ink);
-    }
     .hover\:text-surface:hover {
       color: var(--color-surface);
     }
@@ -3041,6 +3019,12 @@
     .max-md\:tracking-\[-0\.84px\] {
       --tw-tracking: -0.84px;
       letter-spacing: -0.84px;
+    }
+  }
+  @media (width < 374px) {
+    .max-\[374px\]\:text-\[12px\]\/\[18px\] {
+      font-size: 12px;
+      line-height: 18px;
     }
   }
   @media (width >= 768px) {
@@ -3132,16 +3116,6 @@
     }
   }
   @media (width >= 1280px) {
-    .xl\:not-sr-only {
-      position: static;
-      width: auto;
-      height: auto;
-      padding: 0;
-      margin: 0;
-      overflow: visible;
-      clip-path: none;
-      white-space: normal;
-    }
     .xl\:static {
       position: static;
     }
@@ -3360,9 +3334,6 @@
     .xl\:h-6\.5 {
       height: calc(var(--spacing) * 6.5);
     }
-    .xl\:h-10 {
-      height: calc(var(--spacing) * 10);
-    }
     .xl\:h-11 {
       height: calc(var(--spacing) * 11);
     }
@@ -3416,9 +3387,6 @@
     }
     .xl\:min-h-0 {
       min-height: 0px;
-    }
-    .xl\:min-h-10 {
-      min-height: calc(var(--spacing) * 10);
     }
     .xl\:min-h-11 {
       min-height: calc(var(--spacing) * 11);
@@ -4171,9 +4139,6 @@
     .xl\:pr-9\.25 {
       padding-right: calc(var(--spacing) * 9.25);
     }
-    .xl\:pr-10 {
-      padding-right: calc(var(--spacing) * 10);
-    }
     .xl\:pr-23 {
       padding-right: calc(var(--spacing) * 23);
     }
@@ -4295,6 +4260,10 @@
     .xl\:text-\[15px\]\/\[22\.5px\] {
       font-size: 15px;
       line-height: 22.5px;
+    }
+    .xl\:text-\[15px\]\/\[22px\] {
+      font-size: 15px;
+      line-height: 22px;
     }
     .xl\:text-\[15px\]\/\[23px\] {
       font-size: 15px;
@@ -4455,6 +4424,9 @@
     .xl\:text-\[14px\] {
       font-size: 14px;
     }
+    .xl\:text-\[15px\] {
+      font-size: 15px;
+    }
     .xl\:text-\[19px\] {
       font-size: 19px;
     }
@@ -4485,10 +4457,6 @@
     .xl\:leading-\[28\.9px\] {
       --tw-leading: 28.9px;
       line-height: 28.9px;
-    }
-    .xl\:font-bold {
-      --tw-font-weight: var(--font-weight-bold);
-      font-weight: var(--font-weight-bold);
     }
     .xl\:font-medium {
       --tw-font-weight: var(--font-weight-medium);
@@ -4596,6 +4564,9 @@
       -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
       backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     }
+    .xl\:\[--btn-h\:56px\] {
+      --btn-h: 56px;
+    }
     .xl\:\[--btn-h\:60px\] {
       --btn-h: 60px;
     }
@@ -4604,9 +4575,6 @@
     }
     .xl\:\[--btn-icon\:44px\] {
       --btn-icon: 44px;
-    }
-    .xl\:\[--btn-px\:16px\] {
-      --btn-px: 16px;
     }
     .xl\:\[--btn-px\:24px\] {
       --btn-px: 24px;

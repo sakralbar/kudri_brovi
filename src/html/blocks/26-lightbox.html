@@ -15,10 +15,11 @@
 
     <div class="flex min-h-0 flex-1 items-center justify-center bg-surface-fog">
       <img class="max-h-[74dvh] w-full object-contain" data-lightbox-image alt="" hidden>
-      <div class="flex h-80 max-h-[74dvh] w-56 flex-col justify-between rounded-lg bg-(image:--gradient-scan) p-4"
+      <div class="relative flex h-80 max-h-[74dvh] w-56 flex-col justify-between overflow-hidden rounded-lg bg-surface-sand p-4"
            data-lightbox-placeholder hidden>
-        <span class="w-fit rounded-pill bg-surface/80 px-2.5 py-1 text-[12px]/[16px] font-semibold text-muted">Скан</span>
-        <p class="text-[13px]/[19px] text-ink-soft" data-lightbox-placeholder-text>Скан сертификата пришлёт студия</p>
+        <img class="absolute inset-0 size-full object-cover" src="assets/ph-certificate.svg" width="168" height="224" alt="" aria-hidden="true">
+        <span class="relative w-fit rounded-pill bg-surface/80 px-2.5 py-1 text-[12px]/[16px] font-semibold text-muted">Скан</span>
+        <p class="relative text-[13px]/[19px] text-ink-soft" data-lightbox-placeholder-text>Скан сертификата пришлёт студия</p>
       </div>
     </div>
 

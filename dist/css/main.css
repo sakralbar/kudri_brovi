@@ -4050,6 +4050,9 @@
     .xl\:py-10 {
       padding-block: calc(var(--spacing) * 10);
     }
+    .xl\:py-18 {
+      padding-block: calc(var(--spacing) * 18);
+    }
     .xl\:py-\[5\.5px\] {
       padding-block: 5.5px;
     }

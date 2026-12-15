@@ -3467,6 +3467,9 @@
     .xl\:w-auto {
       width: auto;
     }
+    .xl\:w-fit {
+      width: fit-content;
+    }
     .xl\:w-full {
       width: 100%;
     }

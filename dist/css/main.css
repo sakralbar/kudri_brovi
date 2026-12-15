@@ -1803,6 +1803,9 @@
   .border-surface-mist {
     border-color: var(--color-surface-mist);
   }
+  .border-surface-shell {
+    border-color: var(--color-surface-shell);
+  }
   .border-white\/60 {
     border-color: color-mix(in srgb, #fff 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -3793,6 +3796,10 @@
     .xl\:border {
       border-style: var(--tw-border-style);
       border-width: 1px;
+    }
+    .xl\:border-0 {
+      border-style: var(--tw-border-style);
+      border-width: 0px;
     }
     .xl\:border-4 {
       border-style: var(--tw-border-style);

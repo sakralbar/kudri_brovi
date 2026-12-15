@@ -4945,7 +4945,7 @@
   }
   .btn {
     --btn-h: 56px;
-    --btn-px: 28px;
+    --btn-px: 24px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -4969,7 +4969,6 @@
     }
     &.btn--sm {
       --btn-h: 48px;
-      --btn-px: 24px;
       font-size: var(--text-body-s);
     }
     &.btn--lg {

@@ -750,7 +750,7 @@
      xl:[--btn-h:60px], чтобы не плодить лишние модификаторы)          */
   .btn {
     --btn-h: 56px;
-    --btn-px: 28px;
+    --btn-px: 24px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -782,7 +782,6 @@
 
     &.btn--sm {
       --btn-h: 48px;
-      --btn-px: 24px;
       /* по макету кнопка 48 px набирается 16/16 (шапка, футер) */
       font-size: var(--text-body-s);
     }

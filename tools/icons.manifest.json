@@ -20,6 +20,12 @@
       "note": "иконка кнопки «Записаться онлайн» (18×18)"
     },
     {
+      "name": "calendar-simple",
+      "node": "360:358",
+      "section": "includes",
+      "note": "иконка CTA «Записаться онлайн» блока 7 — компонент Icon / Calendar (18×18, без галочки)"
+    },
+    {
       "name": "phone-header",
       "node": "360:1528",
       "section": "header",

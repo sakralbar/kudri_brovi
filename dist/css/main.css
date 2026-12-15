@@ -2114,6 +2114,9 @@
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
   }
+  .py-3\.75 {
+    padding-block: calc(var(--spacing) * 3.75);
+  }
   .py-4\.5 {
     padding-block: calc(var(--spacing) * 4.5);
   }
@@ -4115,6 +4118,9 @@
     }
     .xl\:pt-17 {
       padding-top: calc(var(--spacing) * 17);
+    }
+    .xl\:pt-18 {
+      padding-top: calc(var(--spacing) * 18);
     }
     .xl\:pt-20 {
       padding-top: calc(var(--spacing) * 20);

@@ -631,7 +631,7 @@
     font-weight: 400;
     font-size: 30px;
     line-height: 1.12;
-    letter-spacing: -0.029em;
+    letter-spacing: -0.0375em;
     color: var(--color-ink);
 
     @media (min-width: 1024px) {

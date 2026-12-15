@@ -991,6 +991,9 @@
   .mx-auto {
     margin-inline: auto;
   }
+  .-my-1 {
+    margin-block: calc(var(--spacing) * -1);
+  }
   .ms-auto {
     margin-inline-start: auto;
   }
@@ -3184,6 +3187,9 @@
     }
     .xl\:mx-0 {
       margin-inline: 0px;
+    }
+    .xl\:my-0 {
+      margin-block: 0px;
     }
     .xl\:ms-auto {
       margin-inline-start: auto;

@@ -5,23 +5,31 @@
      совпадают с макетом), padding 64/64; десктоп — surface-shell + срез
      общего фона (--gradient-comparison-desktop, тёплый блик справа сверху),
      сверху 0 (ритм даёт нижний отступ блока 14), снизу 120.
-     Сравнение — список ссылок (не таблица): каждая строка целиком ведёт на
-     страницу услуги, hover — фон surface-soft, 300 ms.
-     Десктоп: шапка колонок 340 / 1fr / auto (только «Процедура» фиксирована;
-     отступ 36 — pl-9 у первой подписи и pr-9 у последней), подписи Manrope
-     600 15/20,49 muted; три строки r28: padding 28/36, название Jost 30/33
-     ls −0,6 + стрелка ↗, описание 17/26,35 ink-soft (переносы зафиксированы
+     Сравнение — одна общая grid-сетка на всю таблицу: шапка колонок и три
+     строки лежат в одном <ul>. С 1280 колонки 340 / 1fr / 170 (цена не уже
+     170, как в макете), зазор 40, боковой отступ сетки 37 px (1 px обводки
+     + 36 px padding карточки). Строки — subgrid-элементы (grid-cols-subgrid,
+     col-span-3) с отрицательным margin −37, поэтому их ячейки встают точно
+     в колонки шапки, а обводка/фон идут на всю ширину контейнера.
+     На 1280–1439 первая колонка по содержимому (auto), зазор 32 — иначе
+     описания строк не влезают в две строки, как в макете; с 1440 — ровно
+     макетные 340 / 1fr / 170 и 40.
+     Строка 1 (HydraFacial) выделена фоном linen и обводкой line-accent,
+     это не ссылка (правки заказчика, п. 4.6): название Jost 30/33 ls −0,6,
+     ниже пилюля «Эта процедура» (surface-soft, accent, 14/16,8, отступ 10).
+     Строки 2–3 — ссылки на страницу услуги: ссылка в заголовке растянута
+     на всю карточку (after:inset-0), hover — фон surface-soft, 300 ms;
+     название + стрелка ↗ 20 через 10. Описание 17/26,35 ink-soft (переносы
      `<br class="hidden xl:block">`, как в макете), цена Jost 32/32 ls −0,64
-     вправо — колонка auto, ширина по содержимому (108,5 / 216,5 / 144,9);
-     строка HydraFacial выделена фоном linen и обводкой line-accent
-     (#A4888D) с пилюлей «Эта процедура» (surface-soft, accent, 14/16,8).
+     вправо, колонка 170 — длинная цена («4 000–5 000 ₽») выходит влево в
+     зазор (justify-self-end), не сдвигая колонки.
      Ниже панель 7fr/5fr (gap 24): белая карточка с тремя
      пояснениями (18/29,7 bold) и карточка CTA (linen, line-peach):
      «Не уверены, что выбрать?» Jost 26/29,9, абзац 17/26,35 и кнопка
      278 × 60 .btn--secondary.
-     Мобайл: строки — карточки r24 (padding 20, gap 10): пилюля 27 px
-     (shadow-tint, белый текст), название 28/30,8 + круглая стрелка 36
-     (surface-soft), описание 16/26,4, цена Jost 26/37,57 за линией
+     Мобайл: строки — карточки r24 (grid, gap 10, padding 20): пилюля 27 px
+     (shadow-tint, белый текст), строка названия min-h 36 + круглая стрелка
+     36 (surface-soft), описание 16/26,4, цена Jost 26/37,57 за линией
      surface-mist (padding-top 18); панель — две карточки стопкой (gap 16),
      CTA: заголовок Jost 500 24/34,68, текст 16/26,4, кнопка 293 × 56.
      ═══════════════════════════════════════════════════════════════════════ -->
@@ -32,82 +40,80 @@
       <span class="hidden xl:inline">HydraFacial, чистка лица или<br>Dermadrop: что выбрать</span>
     </h2>
 
-    <!-- Шапка колонок — только с 1280 (на мобайле строки-карточки без шапки) -->
-    <div class="hidden xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:gap-10 xl:px-9 xl:pb-3.5 xl:pt-14">
-      <p class="text-[15px]/[20.49px] font-semibold text-muted">Процедура</p>
-      <p class="text-[15px]/[20.49px] font-semibold text-muted">Для чего</p>
-      <p class="text-right text-[15px]/[20.49px] font-semibold text-muted">Цена</p>
-    </div>
+    <!-- Сравнение: шапка и три строки — в одной сетке (с 1280) -->
+    <ul class="mt-7 grid gap-3 xl:mt-0 xl:grid-cols-[auto_minmax(0,1fr)_170px] xl:gap-x-8 xl:gap-y-3.5 xl:px-9.25 min-[1440px]:grid-cols-[340px_minmax(0,1fr)_170px] min-[1440px]:gap-x-10" aria-label="Сравнение процедур">
+      <!-- Шапка колонок: только с 1280, подписи встают в колонки через subgrid -->
+      <li class="hidden xl:col-span-3 xl:grid xl:grid-cols-subgrid">
+        <p class="pt-14 text-[15px]/[20.49px] font-semibold text-muted">Процедура</p>
+        <p class="pt-14 text-[15px]/[20.49px] font-semibold text-muted">Для чего</p>
+        <p class="pt-14 text-right text-[15px]/[20.49px] font-semibold text-muted">Цена</p>
+      </li>
 
-    <ul class="mt-7 flex flex-col gap-3 xl:mt-0 xl:gap-3.5" aria-label="Сравнение процедур">
-      <!-- Строка 1 — HydraFacial, выделенная -->
-      <li>
-        <div class="block rounded-xl border border-line-accent bg-surface-linen px-5 py-5 xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:items-center xl:gap-10 xl:rounded-2xl xl:px-9 xl:py-7">
-          <div class="flex flex-col">
-            <span class="mb-2.5 w-fit rounded-pill bg-shadow-tint px-3 py-1 text-[14px]/[19.12px] font-semibold text-surface xl:hidden">Эта процедура</span>
+      <!-- Строка 1 — HydraFacial, выделенная (не ссылка — правки, п. 4.6) -->
+      <li class="grid gap-y-2.5 rounded-xl border border-line-accent bg-surface-linen px-5 py-5 xl:col-span-3 xl:-mx-9.25 xl:grid-cols-subgrid xl:items-center xl:gap-y-0 xl:rounded-2xl xl:px-9 xl:py-7">
+        <div class="flex flex-col gap-2.5">
+          <span class="w-fit rounded-pill bg-shadow-tint px-3 py-1 text-[14px]/[19.12px] font-semibold text-surface xl:hidden">Эта процедура</span>
 
-            <div class="flex items-center gap-2.5">
-              <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">HydraFacial</h3>
-
-            </div>
-
-            <span class="mt-2.5 hidden w-fit rounded-pill bg-surface-soft px-3 py-1.25 text-[14px]/[16.8px] font-semibold text-accent xl:block">Эта процедура</span>
+          <div class="flex min-h-9 items-center gap-2.5 xl:min-h-0">
+            <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">HydraFacial</h3>
           </div>
 
-          <p class="mt-2.5 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:text-[17px]/[26.35px]">
-            Очищение, обновление и увлажнение за один визит, без<br class="hidden xl:block"> восстановления
-          </p>
-
-          <p class="mt-2.5 border-t border-surface-mist pt-4.5 font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:mt-0 xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
-            7&nbsp;200&nbsp;₽
-          </p>
+          <span class="hidden w-fit rounded-pill bg-surface-soft px-3 py-1.25 text-[14px]/[16.8px] font-semibold text-accent xl:block">Эта процедура</span>
         </div>
+
+        <p class="text-[16px]/[26.4px] text-ink-soft xl:text-[17px]/[26.35px]">
+          Очищение, обновление и увлажнение за один визит, без<br class="hidden xl:block"> восстановления
+        </p>
+
+        <p class="border-t border-surface-mist pt-4.5 font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:justify-self-end xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
+          7&nbsp;200&nbsp;₽
+        </p>
       </li>
 
-      <!-- Строка 2 — Чистка лица -->
-      <li>
-        <a class="block rounded-xl border border-line bg-surface px-5 py-5 transition-colors hover:bg-surface-soft xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:items-center xl:gap-10 xl:rounded-2xl xl:px-9 xl:py-7" href="#">
-          <div class="flex items-center gap-2.5">
-            <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">Чистка лица</h3>
+      <!-- Строка 2 — Чистка лица (ссылка растянута из заголовка на всю карточку) -->
+      <li class="relative grid gap-y-2.5 rounded-xl border border-line bg-surface px-5 py-5 transition-colors hover:bg-surface-soft xl:col-span-3 xl:-mx-9.25 xl:grid-cols-subgrid xl:items-center xl:gap-y-0 xl:rounded-2xl xl:px-9 xl:py-7">
+        <div class="flex min-h-9 items-center gap-2.5 xl:min-h-0">
+          <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">
+            <a class="after:absolute after:inset-0 after:content-['']" href="#">Чистка лица</a>
+          </h3>
 
-            <span class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:hidden" aria-hidden="true">
-              <svg class="size-2.25"><use href="#i-arrow-up-right-20"/></svg>
-            </span>
+          <span class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:hidden" aria-hidden="true">
+            <svg class="size-2.25"><use href="#i-arrow-up-right-20"/></svg>
+          </span>
 
-            <svg width="20" height="20" class="hidden shrink-0 text-accent xl:block" aria-hidden="true"><use href="#i-arrow-up-right-20"/></svg>
-          </div>
+          <svg width="20" height="20" class="hidden shrink-0 text-accent xl:block" aria-hidden="true"><use href="#i-arrow-up-right-20"/></svg>
+        </div>
 
-          <p class="mt-2.5 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:text-[17px]/[26.35px]">
-            Комбинированная чистка для глубокого очищения пор при<br class="hidden xl:block"> сильных загрязнениях
-          </p>
+        <p class="text-[16px]/[26.4px] text-ink-soft xl:text-[17px]/[26.35px]">
+          Комбинированная чистка для глубокого очищения пор при<br class="hidden xl:block"> сильных загрязнениях
+        </p>
 
-          <p class="mt-2.5 border-t border-surface-mist pt-4.5 font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:mt-0 xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
-            4&nbsp;000–5&nbsp;000&nbsp;₽
-          </p>
-        </a>
+        <p class="border-t border-surface-mist pt-4.5 font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:justify-self-end xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
+          4&nbsp;000–5&nbsp;000&nbsp;₽
+        </p>
       </li>
 
-      <!-- Строка 3 — Dermadrop -->
-      <li>
-        <a class="block rounded-xl border border-line bg-surface px-5 py-5 transition-colors hover:bg-surface-soft xl:grid xl:grid-cols-[340px_minmax(0,1fr)_auto] xl:items-center xl:gap-10 xl:rounded-2xl xl:px-9 xl:py-7" href="#">
-          <div class="flex items-center gap-2.5">
-            <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">Dermadrop</h3>
+      <!-- Строка 3 — Dermadrop (ссылка растянута из заголовка на всю карточку) -->
+      <li class="relative grid gap-y-2.5 rounded-xl border border-line bg-surface px-5 py-5 transition-colors hover:bg-surface-soft xl:col-span-3 xl:-mx-9.25 xl:grid-cols-subgrid xl:items-center xl:gap-y-0 xl:rounded-2xl xl:px-9 xl:py-7">
+        <div class="flex min-h-9 items-center gap-2.5 xl:min-h-0">
+          <h3 class="font-display text-[28px]/[30.8px] font-normal tracking-[-0.7px] text-ink xl:text-[30px]/[33px] xl:tracking-[-0.6px]">
+            <a class="after:absolute after:inset-0 after:content-['']" href="#">Dermadrop</a>
+          </h3>
 
-            <span class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:hidden" aria-hidden="true">
-              <svg class="size-2.25"><use href="#i-arrow-up-right-20"/></svg>
-            </span>
+          <span class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-pill bg-surface-soft text-accent xl:hidden" aria-hidden="true">
+            <svg class="size-2.25"><use href="#i-arrow-up-right-20"/></svg>
+          </span>
 
-            <svg width="20" height="20" class="hidden shrink-0 text-accent xl:block" aria-hidden="true"><use href="#i-arrow-up-right-20"/></svg>
-          </div>
+          <svg width="20" height="20" class="hidden shrink-0 text-accent xl:block" aria-hidden="true"><use href="#i-arrow-up-right-20"/></svg>
+        </div>
 
-          <p class="mt-2.5 text-[16px]/[26.4px] text-ink-soft xl:mt-0 xl:text-[17px]/[26.35px]">
-            Доставка активных сывороток в кожу без инъекций — без игл и<br class="hidden xl:block"> длительного восстановления
-          </p>
+        <p class="text-[16px]/[26.4px] text-ink-soft xl:text-[17px]/[26.35px]">
+          Доставка активных сывороток в кожу без инъекций — без игл и<br class="hidden xl:block"> длительного восстановления
+        </p>
 
-          <p class="mt-2.5 border-t border-surface-mist pt-4.5 font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:mt-0 xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
-            от 5&nbsp;000&nbsp;₽
-          </p>
-        </a>
+        <p class="border-t border-surface-mist pt-4.5 font-display text-[26px]/[37.57px] tracking-[-0.65px] whitespace-nowrap text-ink xl:justify-self-end xl:border-t-0 xl:pt-0 xl:text-right xl:text-[32px]/[32px] xl:tracking-[-0.64px]">
+          от 5&nbsp;000&nbsp;₽
+        </p>
       </li>
     </ul>
 

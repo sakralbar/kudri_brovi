@@ -994,6 +994,12 @@
   .ms-auto {
     margin-inline-start: auto;
   }
+  .-mt-3 {
+    margin-top: calc(var(--spacing) * -3);
+  }
+  .-mt-12 {
+    margin-top: calc(var(--spacing) * -12);
+  }
   .mt-0 {
     margin-top: 0px;
   }
@@ -2285,6 +2291,9 @@
   }
   .pb-8 {
     padding-bottom: calc(var(--spacing) * 8);
+  }
+  .pb-11\.5 {
+    padding-bottom: calc(var(--spacing) * 11.5);
   }
   .pb-13\.5 {
     padding-bottom: calc(var(--spacing) * 13.5);
@@ -4258,6 +4267,9 @@
     }
     .xl\:pb-11 {
       padding-bottom: calc(var(--spacing) * 11);
+    }
+    .xl\:pb-16 {
+      padding-bottom: calc(var(--spacing) * 16);
     }
     .xl\:pb-18 {
       padding-bottom: calc(var(--spacing) * 18);

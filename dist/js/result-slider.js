@@ -107,28 +107,36 @@
       dotsBox.replaceChildren();
       state.dots = [];
 
+      /* одна карточка — листать нечего: пагинация не нужна и скрывается
+         (у блока специалистов одна карточка — это штатное состояние) */
+      const hasPages = state.slides.length > 1;
+      dotsBox.hidden = !hasPages;
+
       const label = dotsBox.dataset.resultDotsLabel || 'элементу';
 
-      state.slides.forEach((slide, i) => {
-        const dot = document.createElement('button');
-        const mark = document.createElement('span');
+      if (hasPages) {
+        state.slides.forEach((slide, i) => {
+          const dot = document.createElement('button');
+          const mark = document.createElement('span');
 
-        dot.type = 'button';
-        /* область нажатия 44 px, видимая точка — 8 px (Правки.pdf, п. 5.1) */
-        dot.className = '-mx-2.5 flex size-11 items-center justify-center rounded-pill';
-        dot.setAttribute('aria-label', `Перейти к ${label} ${i + 1}`);
+          dot.type = 'button';
+          /* область нажатия 44 px, видимая точка — 8 px (Правки.pdf, п. 5.1) */
+          dot.className =
+            '-mx-2.5 flex size-11 items-center justify-center rounded-pill';
+          dot.setAttribute('aria-label', `Перейти к ${label} ${i + 1}`);
 
-        mark.className =
-          'h-2 w-2 rounded-pill bg-dot-idle transition-[width,background-color]';
+          mark.className =
+            'h-2 w-2 rounded-pill bg-dot-idle transition-[width,background-color]';
 
-        dot.append(mark);
-        dot.addEventListener('click', () =>
-          root.__resultSlider?.goTo(i),
-        );
+          dot.append(mark);
+          dot.addEventListener('click', () =>
+            root.__resultSlider?.goTo(i),
+          );
 
-        dotsBox.append(dot);
-        state.dots.push({ dot, mark });
-      });
+          dotsBox.append(dot);
+          state.dots.push({ dot, mark });
+        });
+      }
     }
 
     if (!state.bound) {

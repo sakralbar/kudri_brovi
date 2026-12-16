@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=4fd63f1837">
+  <link rel="stylesheet" href="dist/css/main.css?v=7e94a3ccce">
 </head>
 <body>
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
@@ -1967,7 +1967,8 @@
 
           </ul>
 
-          <!-- Точки-пагинация (мобайл): создаются скриптом по числу карточек -->
+          <!-- Точки-пагинация (мобайл): создаются скриптом по числу карточек;
+               при одной карточке скрипт скрывает блок (hidden) -->
           <div class="mt-4.5 flex justify-center gap-0 empty:hidden md:hidden" role="group" aria-label="Навигация по специалистам" data-result-dots-label="специалисту" data-result-dots></div>
         </div>
       </div>
@@ -2013,7 +2014,7 @@
         <h2 class="h2" id="reviews-title">Отзывы о HydraFacial</h2>
 
         <!-- Шапка, мобайл: рейтинг слева, Яндекс справа, кнопка во всю ширину -->
-        <div class="mt-7 grid grid-cols-[105px_1fr] items-start gap-x-5 gap-y-4.75 rounded-xl border border-line bg-surface p-5 xl:hidden">
+        <div class="mt-7 grid grid-cols-[105px_1fr] items-center xl:items-start gap-x-5 gap-y-4.75 rounded-xl border border-line bg-surface p-5 xl:hidden">
           <p class="font-display text-[60px]/[51px] tracking-[-1.5px] text-ink">4,9</p>
 
           <div class="flex flex-col gap-1.5">
@@ -3249,7 +3250,7 @@
   <script src="dist/js/cookies.js?v=80b18b6f09" defer></script>
   <script src="dist/js/reviews.js?v=a1c11df775" defer></script>
   <script src="dist/js/reveal.js?v=5d1a2fa160" defer></script>
-  <script src="dist/js/result-slider.js?v=f621348aee" defer></script>
+  <script src="dist/js/result-slider.js?v=77beccf395" defer></script>
   <script src="dist/js/faq.js?v=6ddd5d011b" defer></script>
   <script src="dist/js/lightbox.js?v=1972aa0eb0" defer></script>
 </body>

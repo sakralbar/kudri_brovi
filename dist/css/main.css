@@ -2283,6 +2283,9 @@
   .pb-8 {
     padding-bottom: calc(var(--spacing) * 8);
   }
+  .pb-13\.5 {
+    padding-bottom: calc(var(--spacing) * 13.5);
+  }
   .pb-16 {
     padding-bottom: calc(var(--spacing) * 16);
   }
@@ -2494,6 +2497,10 @@
   .text-\[18px\]\/\[24\.588px\] {
     font-size: 18px;
     line-height: 24.588px;
+  }
+  .text-\[18px\]\/\[25px\] {
+    font-size: 18px;
+    line-height: 25px;
   }
   .text-\[19px\]\/\[25\.6px\] {
     font-size: 19px;
@@ -4214,6 +4221,9 @@
     .xl\:pb-11 {
       padding-bottom: calc(var(--spacing) * 11);
     }
+    .xl\:pb-18 {
+      padding-bottom: calc(var(--spacing) * 18);
+    }
     .xl\:pb-24 {
       padding-bottom: calc(var(--spacing) * 24);
     }
@@ -4277,6 +4287,10 @@
     .xl\:text-\[15px\]\/\[15px\] {
       font-size: 15px;
       line-height: 15px;
+    }
+    .xl\:text-\[15px\]\/\[20\.5px\] {
+      font-size: 15px;
+      line-height: 20.5px;
     }
     .xl\:text-\[15px\]\/\[20\.49px\] {
       font-size: 15px;

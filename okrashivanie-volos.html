@@ -1712,8 +1712,10 @@
          (r20, --gradient-photo, иконка-человек 44, пилюля «Портрет в едином
          стиле» 215 × 33 внизу слева); имя Jost 500 26/29,9 + тег роли
          180 × 27 (surface-soft, 14/16,8 accent); блок «Образование / Стаж»
-         358 × 112,8 (линии accent/14, иконки 20, подписи 14/16,8 muted,
-         плашки surface-peach 16/21,9 accent-warm); описание 16/24,8;
+         358 × 112,8 — разметка как в блоке 13 (линии accent/14, иконки 20
+         absolute по верху подписи, dt/dd со сдвигом 30 px с 1440, пара
+         по центру dl; подписи 14/16,8 muted, плашки surface-peach 16/21,9
+         accent-warm); описание 16/24,8;
          кнопка .btn--primary .btn--cta 358 × 60 «Записаться к специалисту».
          Mobile: padding 64, gap 18, фон surface-dawn + --gradient-specialists;
          шапка H2 30/33,6 + лид 17/28; карточка 300 × 531, r22, padding 12 / 12 /
@@ -1770,23 +1772,21 @@
                     </p>
                   </div>
 
-                  <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mt-4.5 xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
-                    <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                      <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
-
-                      <div class="flex min-w-0 flex-col">
-                        <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
-                        <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
-                      </div>
+                  <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mt-4.5 xl:justify-center xl:gap-x-4 xl:border-y xl:border-accent/14 xl:px-0 xl:py-3.5">
+                    <div class="flex flex-1 flex-col xl:flex-none">
+                      <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
+                        <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+                        Образование
+                      </dt>
+                      <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1 xl:w-fit">вуз,<br>специальность</dd>
                     </div>
 
-                    <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                      <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
-
-                      <div class="flex min-w-0 flex-col">
-                        <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
-                        <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
-                      </div>
+                    <div class="flex flex-1 flex-col xl:flex-none">
+                      <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
+                        <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+                        Стаж
+                      </dt>
+                      <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1 xl:w-fit">лет в<br>профессии</dd>
                     </div>
                   </dl>
 
@@ -1830,23 +1830,21 @@
                     </p>
                   </div>
 
-                  <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mt-4.5 xl:gap-4 xl:border-y xl:border-accent/14 xl:px-4 xl:py-3.5">
-                    <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                      <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
-
-                      <div class="flex min-w-0 flex-col">
-                        <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Образование</dt>
-                        <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">вуз,<br>специальность</dd>
-                      </div>
+                  <dl class="flex justify-between gap-3 border-t border-surface-mist px-1 xl:mt-4.5 xl:justify-center xl:gap-x-4 xl:border-y xl:border-accent/14 xl:px-0 xl:py-3.5">
+                    <div class="flex flex-1 flex-col xl:flex-none">
+                      <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
+                        <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-diploma-20"/></svg>
+                        Образование
+                      </dt>
+                      <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1 xl:w-fit">вуз,<br>специальность</dd>
                     </div>
 
-                    <div class="flex flex-1 items-center gap-x-2.5 xl:flex-none">
-                      <svg class="hidden size-5 shrink-0 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
-
-                      <div class="flex min-w-0 flex-col">
-                        <dt class="text-[14px]/[21px] text-muted xl:text-[14px]/[16.8px]">Стаж</dt>
-                        <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.856px] font-semibold text-accent-warm xl:mt-1">лет в<br>профессии</dd>
-                      </div>
+                    <div class="flex flex-1 flex-col xl:flex-none">
+                      <dt class="relative text-[14px]/[21px] text-muted min-[1440px]:pl-7.5 xl:text-[14px]/[16.8px]">
+                        <svg class="absolute left-0 top-px hidden size-5 min-[1440px]:block" aria-hidden="true"><use href="#i-medal-20"/></svg>
+                        Стаж
+                      </dt>
+                      <dd class="mt-0.5 w-max rounded-xs bg-surface-peach px-1.75 text-[16px]/[21.9px] font-semibold text-accent-warm min-[1440px]:ml-7.5 xl:mt-1 xl:w-fit">лет в<br>профессии</dd>
                     </div>
                   </dl>
 
@@ -2006,7 +2004,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-1"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2047,7 +2045,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-2"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2088,7 +2086,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-3"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2130,7 +2128,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-4"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2171,7 +2169,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-5"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2212,7 +2210,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-6"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2253,7 +2251,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-7"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2294,7 +2292,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-8"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 
@@ -2335,7 +2333,7 @@
                   </p>
                 </div>
 
-                <div class="mt-auto text-center pt-0 xl:pt-3">
+                <div class="mt-auto text-center xl:text-left pt-0 xl:pt-3">
                   <button class="inline-flex py-2.75 text-[16px]/[21.9px] font-semibold text-accent underline underline-offset-[3px] transition-colors hover:text-accent-deep xl:py-[11.5px] xl:text-[15px]/[20.49px] cursor-pointer" type="button" data-review-toggle aria-expanded="false" aria-controls="review-text-9"><span data-review-more class="group-data-open:hidden">Читать полностью</span><span class="hidden group-data-open:inline" data-review-less>Свернуть</span></button>
                 </div>
 

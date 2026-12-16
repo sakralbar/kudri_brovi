@@ -3,6 +3,7 @@
      Вёрстка — утилитами Tailwind: пропорции 320/160/160/160/240 (fr)
      с 1280 — на 1440 это исходные ширины, на 1280–1439 колонки ужимаются
      (зазор 24 вместо 40); на мобиле 2 колонки, контакты и Legal — на всю ширину.
+     Колонки «Клиенткам» в мобильном макете нет — она показывается только с 1280.
      Кнопки записи — заглушки href="#"; юридические тексты — заглушки макета.
      ═══════════════════════════════════════════════════════════════════════ -->
 <footer class="border-t border-surface-mist pb-[calc(2rem+var(--booking-bar-h,0px))] pt-12 xl:pb-section-bleed xl:pt-20">
@@ -45,7 +46,8 @@
         </ul>
       </nav>
 
-      <nav class="col-span-full pt-5.5 xl:col-span-1 xl:pt-0" aria-labelledby="footer-clients">
+      <!-- «Клиенткам» — только с 1280: в мобильном макете колонки нет -->
+      <nav class="hidden xl:col-span-1 xl:block" aria-labelledby="footer-clients">
         <p class="pb-2.5 font-body text-body-s font-bold leading-[1.4] text-ink" id="footer-clients">Клиенткам</p>
         <ul class="flex flex-col gap-1 xl:mt-1">
           <li><a class="flex min-h-11 items-center py-1 text-body-s text-ink-strong transition-colors hover:text-accent-deep xl:min-h-0" href="#">Прайс</a></li>

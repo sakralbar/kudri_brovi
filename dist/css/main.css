@@ -4164,9 +4164,6 @@
     .xl\:pt-17 {
       padding-top: calc(var(--spacing) * 17);
     }
-    .xl\:pt-18 {
-      padding-top: calc(var(--spacing) * 18);
-    }
     .xl\:pt-20 {
       padding-top: calc(var(--spacing) * 20);
     }
@@ -4253,6 +4250,9 @@
     }
     .xl\:pb-24 {
       padding-bottom: calc(var(--spacing) * 24);
+    }
+    .xl\:pb-54\.5 {
+      padding-bottom: calc(var(--spacing) * 54.5);
     }
     .xl\:pb-section {
       padding-bottom: var(--spacing-section);
@@ -4911,7 +4911,7 @@
     font-weight: 400;
     font-size: 30px;
     line-height: 1.12;
-    letter-spacing: -0.0375em;
+    letter-spacing: -0.029em;
     color: var(--color-ink);
     @media (min-width: 1024px) {
       font-size: 48px;

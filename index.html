@@ -14,7 +14,7 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="dist/css/main.css?v=5b186d3997">
+  <link rel="stylesheet" href="dist/css/main.css?v=d87f3ab63e">
 </head>
 <body>
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
@@ -768,7 +768,7 @@
          Фон — срез общего слоя Background / Hero: фиолетовый блик слева сверху
          и голубой снизу слева (--gradient-about / --gradient-about-desktop).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="bg-surface-shell bg-(image:--gradient-about) py-18 xl:bg-(image:--gradient-about-desktop) xl:py-section" aria-labelledby="about-title">
+    <section class="bg-surface-shell bg-(image:--gradient-about) pt-18 pb-18 xl:bg-(image:--gradient-about-desktop) xl:pt-0 xl:pb-54.5" aria-labelledby="about-title">
       <div class="container-page">
         <h2 class="h2 h2--lead" id="about-title">Что за процедура HydraFacial</h2>
 
@@ -838,7 +838,7 @@
          Фон — срез Background / Hero: голубой сверху справа, розовый снизу
          слева (--gradient-apparatus / --gradient-apparatus-desktop).
          ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="bg-surface-shell bg-(image:--gradient-apparatus) pb-18 xl:pt-18 xl:bg-(image:--gradient-apparatus-desktop) xl:pb-section" aria-labelledby="apparatus-title">
+    <section class="bg-surface-shell bg-(image:--gradient-apparatus) pb-18 xl:pt-0 xl:bg-(image:--gradient-apparatus-desktop) xl:pb-section" aria-labelledby="apparatus-title">
       <div class="container-page">
         <div class="flex flex-col gap-3 xl:grid xl:grid-cols-[minmax(0,463fr)_minmax(0,649fr)] xl:items-start xl:gap-x-10 xl:gap-y-2.5 min-[1366px]:grid-cols-[minmax(0,463px)_minmax(650px,1fr)] min-[1440px]:gap-x-22">
           <h2 class="h2 xl:col-start-2 xl:row-start-1 xl:text-[44px]/[47.5px]" id="apparatus-title">Оригинальный&nbsp;аппарат HydraFacial</h2>
@@ -965,7 +965,7 @@
       <div class="container-page">
         <div class="flex flex-col gap-3 xl:gap-4">
           <h2 class="h2 text-wrap" id="what-included-title">Что входит в&nbsp;процедуру HydraFacial</h2>
-          <p class="lede">Глубокое очищение и обновление<br><span class="font-medium">60 минут · 7 200 ₽</span></p>
+          <p class="lede">Глубокое очищение и обновление<br class="xl:hidden"> <span class="hidden xl:inline"> · </span><span class="font-medium">60 минут · 7 200 ₽</span></p>
         </div>
 
         <ol class="mt-6 grid gap-3 xl:mt-14 xl:grid-cols-2 xl:gap-6">

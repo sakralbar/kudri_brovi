@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подарочный сертификат в салон красоты Kudri Brovi — Екатеринбург</title>
+  <meta name="description"
+    content="Подарочный сертификат студии Kudri Brovi: от 2 000 до 30 000 ₽, действует год, на все услуги. Придёт на почту в выбранный день и час.">
+  <!-- тестовый адрес: при переносе на сайт студии строку удалить -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- локальные шрифты: предзагрузка критичных сабсетов (woff2, без CDN) -->
+  <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="dist/css/main.css">
+</head>
+
+<body data-current-section="sertifikaty">
+  <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
+  <!-- include: ../includes/icons-sprite.svg -->
+  <a class="absolute left-3 top-3 z-100 translate-y-[-200%] rounded-pill bg-ink px-5 py-3 text-small font-semibold text-surface transition-transform focus-visible:translate-y-0 focus-visible:outline-surface"
+    href="#content">К содержанию</a>
+
+  <!-- Блок 1. Header — 476:5986 / 313:135 -->
+  <!-- include: ../blocks/01-header.html -->
+
+  <main id="content">
+    <!--
+      Страница «Подарочные сертификаты» по макету — 267:5624 (desktop) /
+      267:5625 (mobile), страница макета 267:2836. Блоки подключены в порядке
+      макета; подробности и расхождения — plans/PLAN-sertifikaty.md.
+      Фоны секций — срезы общих слоёв макета (--gradient-cert-* в main.css).
+    -->
+    <!-- Блок 2c. Breadcrumbs — 318:2342 / 313:155 (три уровня на всех ширинах) -->
+    <!-- include: ../blocks/02-breadcrumbs-sertifikaty.html -->
+    <!-- Блок 27. Hero — 318:2354 / 313:154 -->
+    <!-- include: ../blocks/27-cert-hero.html -->
+    <!-- Блок 28. Оформление сертификата — 318:2434 / 314:161 -->
+    <!-- include: ../blocks/28-cert-form.html -->
+    <!-- Блок 29. Как это работает — 320:2570 / 315:445 -->
+    <!-- include: ../blocks/29-cert-steps.html -->
+    <!-- Блок 30. На что хватит сертификата — 320:2591 / 315:464 -->
+    <!-- include: ../blocks/30-cert-ideas.html -->
+    <!-- Блок 31. О студии Kudri Brovi — 320:2627 / 315:493 -->
+    <!-- include: ../blocks/31-cert-about.html -->
+    <!-- Блок 32. Условия — 320:2675 / 315:540 -->
+    <!-- include: ../blocks/32-cert-terms.html -->
+    <!-- Блок 33. Сертификаты для компаний — 320:2705 / 315:569 -->
+    <!-- include: ../blocks/33-cert-companies.html -->
+    <!-- Блок 16c. Вопросы и ответы — 320:2713 / 315:577 (копия 16-faq: свои фон и тексты) -->
+    <!-- include: ../blocks/16-faq-sertifikaty.html -->
+    <!-- Блок 17s. Как записаться и где находится студия — 320:2810 / 315:672 -->
+    <!-- include: ../blocks/17-map-section.html -->
+  </main>
+
+  <!-- Блок 18. Footer + Legal — 476:6112 / 476:6418 -->
+  <!-- include: ../blocks/18-footer.html -->
+
+  <!-- Плашка cookies — Правки.pdf, п. 1.2 (фрейм 457:4182) -->
+  <!-- include: ../blocks/25-cookies.html -->
+
+  <script src="dist/js/site-header.js" defer></script>
+  <script src="dist/js/cookies.js" defer></script>
+  <script src="dist/js/faq.js" defer></script>
+  <script src="dist/js/cert-form.js" defer></script>
+</body>
+
+</html>

@@ -619,6 +619,312 @@
                                   color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                                   transparent 72%);
     }
+    --gradient-cert-basic: linear-gradient(130deg,
+                         #7D5F65 0%, #A4888D 60%, #C9AFB4 100%);
+    --gradient-cert-birthday: linear-gradient(113deg,
+                            #B9837C 0%, #E7C1B3 100%);
+    --gradient-cert-newyear: linear-gradient(113deg,
+                           #3E3036 0%, #7D5F65 100%);
+    --gradient-cert-march8: linear-gradient(113deg,
+                          #9E6A75 0%, #D8AEB4 100%);
+    --gradient-cert-feb14: linear-gradient(113deg,
+                         #7A4552 0%, #C58A94 100%);
+    --gradient-cert-mothersday: linear-gradient(113deg,
+                              #8A6F80 0%, #D2BCC7 100%);
+    --gradient-cert-hero: radial-gradient(117.33% 604px at 100% calc(100% - 530px),
+                        color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                        transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-hero: radial-gradient(117.33% 604px at 100% calc(100% - 530px),
+                        color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                        transparent 72%);
+    }
+    --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 98px,
+                                color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 6% calc(100% - 115px),
+                                color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                                transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 98px,
+                                color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 6% calc(100% - 115px),
+                                color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                                transparent 72%);
+    }
+    --gradient-cert-form: radial-gradient(117.33% 604px at 100% -530px,
+                        color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 604px at 0% 1852px,
+                        color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 604px at 100% calc(100% - 95px),
+                        color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 2023px at 96% calc(100% + 249px),
+                        color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                        transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-form: radial-gradient(117.33% 604px at 100% -530px,
+                        color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 604px at 0% 1852px,
+                        color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 604px at 100% calc(100% - 95px),
+                        color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 2023px at 96% calc(100% + 249px),
+                        color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                        transparent 72%);
+    }
+    --gradient-cert-form-desktop: radial-gradient(54.17% 289px at 6% -115px,
+                                color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(62.5% 326px at 94% 328px,
+                                color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 4% 770px,
+                                color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 96% calc(100% - 802px),
+                                color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-form-desktop: radial-gradient(54.17% 289px at 6% -115px,
+                                color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(62.5% 326px at 94% 328px,
+                                color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 4% 770px,
+                                color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 96% calc(100% - 802px),
+                                color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                transparent 72%);
+    }
+    --gradient-cert-steps: radial-gradient(117.33% 604px at 100% -95px,
+                         color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 96% calc(100% - 243px),
+                         color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                         transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-steps: radial-gradient(117.33% 604px at 100% -95px,
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 96% calc(100% - 243px),
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%);
+    }
+    --gradient-cert-steps-desktop: radial-gradient(54.17% 620px at 94% calc(100% + 66px),
+                                 color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                                 transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-steps-desktop: radial-gradient(54.17% 620px at 94% calc(100% + 66px),
+                                 color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                 transparent 72%);
+    }
+    --gradient-cert-ideas: radial-gradient(117.33% 2023px at 96% -243px,
+                         color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 604px at 0% calc(100% - 433px),
+                         color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 419px at 100% calc(100% + 109px),
+                         color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                         transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-ideas: radial-gradient(117.33% 2023px at 96% -243px,
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 604px at 0% calc(100% - 433px),
+                         color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 419px at 100% calc(100% + 109px),
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%);
+    }
+    --gradient-cert-ideas-desktop: radial-gradient(54.17% 620px at 94% 66px,
+                                 color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                                 transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-ideas-desktop: radial-gradient(54.17% 620px at 94% 66px,
+                                 color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                 transparent 72%);
+    }
+    --gradient-cert-about: radial-gradient(117.33% 419px at 100% 109px,
+                         color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 0% calc(100% + 1381px),
+                         color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                         transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-about: radial-gradient(117.33% 419px at 100% 109px,
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 0% calc(100% + 1381px),
+                         color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                         transparent 72%);
+    }
+    --gradient-cert-about-desktop: radial-gradient(54.17% 660px at 95% calc(100% - 84px),
+                                 color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                 transparent 72%),
+                                 radial-gradient(54.17% 620px at 5% calc(100% + 334px),
+                                 color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                                 transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-about-desktop: radial-gradient(54.17% 660px at 95% calc(100% - 84px),
+                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                 transparent 72%),
+                                 radial-gradient(54.17% 620px at 5% calc(100% + 334px),
+                                 color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                 transparent 72%);
+    }
+    --gradient-cert-terms: radial-gradient(117.33% 419px at 0% calc(100% + 164px),
+                         color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 0% calc(100% + 891px),
+                         color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                         transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-terms: radial-gradient(117.33% 419px at 0% calc(100% + 164px),
+                         color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 0% calc(100% + 891px),
+                         color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                         transparent 72%);
+    }
+    --gradient-cert-terms-desktop: radial-gradient(54.17% 660px at 95% -84px,
+                                 color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                 transparent 72%),
+                                 radial-gradient(54.17% 620px at 5% calc(100% - 100px),
+                                 color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                                 transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-terms-desktop: radial-gradient(54.17% 660px at 95% -84px,
+                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                 transparent 72%),
+                                 radial-gradient(54.17% 620px at 5% calc(100% - 100px),
+                                 color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                 transparent 72%);
+    }
+    --gradient-cert-companies: radial-gradient(117.33% 419px at 0% 164px,
+                             color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                             transparent 72%),
+                             radial-gradient(117.33% 2023px at 0% calc(100% + 530px),
+                             color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                             transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-companies: radial-gradient(117.33% 419px at 0% 164px,
+                             color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                             transparent 72%),
+                             radial-gradient(117.33% 2023px at 0% calc(100% + 530px),
+                             color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                             transparent 72%);
+    }
+    --gradient-cert-companies-desktop: radial-gradient(54.17% 660px at 95% -518px,
+                                     color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                     transparent 72%),
+                                     radial-gradient(54.17% 620px at 5% -100px,
+                                     color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                                     transparent 72%),
+                                     radial-gradient(54.17% 620px at 95% calc(100% + 250px),
+                                     color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                                     transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-companies-desktop: radial-gradient(54.17% 660px at 95% -518px,
+                                     color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                     transparent 72%),
+                                     radial-gradient(54.17% 620px at 5% -100px,
+                                     color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                     transparent 72%),
+                                     radial-gradient(54.17% 620px at 95% calc(100% + 250px),
+                                     color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                     transparent 72%);
+    }
+    --gradient-cert-faq: radial-gradient(117.33% 2023px at 0% 530px,
+                       color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 419px at 100% calc(100% - 359px),
+                       color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 401px at 100% calc(100% + 108px),
+                       color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                       transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-faq: radial-gradient(117.33% 2023px at 0% 530px,
+                       color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 419px at 100% calc(100% - 359px),
+                       color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 401px at 100% calc(100% + 108px),
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%);
+    }
+    --gradient-cert-faq-desktop: radial-gradient(54.17% 620px at 95% 250px,
+                               color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 660px at 5% calc(100% - 252px),
+                               color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 620px at 5% calc(100% - 165px),
+                               color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                               transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-faq-desktop: radial-gradient(54.17% 620px at 95% 250px,
+                               color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 660px at 5% calc(100% - 252px),
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 620px at 5% calc(100% - 165px),
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%);
+    }
+    --gradient-cert-map: radial-gradient(117.33% 401px at 100% 108px,
+                       color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 419px at 0% calc(100% - 513px),
+                       color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 401px at 0% calc(100% - 201px),
+                       color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                       transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-map: radial-gradient(117.33% 401px at 100% 108px,
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 419px at 0% calc(100% - 513px),
+                       color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 401px at 0% calc(100% - 201px),
+                       color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                       transparent 72%);
+    }
+    --gradient-cert-map-desktop: radial-gradient(54.17% 660px at 5% -252px,
+                               color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 620px at 5% -165px,
+                               color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 660px at 94% calc(100% - 208px),
+                               color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
+                               transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-map-desktop: radial-gradient(54.17% 660px at 5% -252px,
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 620px at 5% -165px,
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 660px at 94% calc(100% - 208px),
+                               color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                               transparent 72%);
+    }
     --font-display: "Jost", system-ui, sans-serif;
     --font-body: "Manrope", system-ui, sans-serif;
     --text-h1: 72px;
@@ -880,6 +1186,15 @@
   .top-96\.5 {
     top: calc(var(--spacing) * 96.5);
   }
+  .top-\[-1\%\] {
+    top: -1%;
+  }
+  .top-\[-6\%\] {
+    top: -6%;
+  }
+  .top-\[-14\%\] {
+    top: -14%;
+  }
   .top-full {
     top: 100%;
   }
@@ -897,6 +1212,9 @@
   }
   .-right-header {
     right: calc(var(--spacing-header) * -1);
+  }
+  .right-0 {
+    right: 0px;
   }
   .right-2 {
     right: calc(var(--spacing) * 2);
@@ -931,6 +1249,9 @@
   .isolate {
     isolation: isolate;
   }
+  .-z-10 {
+    z-index: calc(10 * -1);
+  }
   .z-10 {
     z-index: 10;
   }
@@ -949,8 +1270,14 @@
   .z-100 {
     z-index: 100;
   }
+  .order-1 {
+    order: 1;
+  }
   .order-2 {
     order: 2;
+  }
+  .order-3 {
+    order: 3;
   }
   .col-span-2 {
     grid-column: span 2 / span 2;
@@ -996,9 +1323,6 @@
   }
   .-mt-3 {
     margin-top: calc(var(--spacing) * -3);
-  }
-  .-mt-12 {
-    margin-top: calc(var(--spacing) * -12);
   }
   .mt-0 {
     margin-top: 0px;
@@ -1114,9 +1438,20 @@
   .inline-flex {
     display: inline-flex;
   }
+  .aspect-158\/100 {
+    aspect-ratio: 158/100;
+  }
+  .size-2 {
+    width: calc(var(--spacing) * 2);
+    height: calc(var(--spacing) * 2);
+  }
   .size-2\.25 {
     width: calc(var(--spacing) * 2.25);
     height: calc(var(--spacing) * 2.25);
+  }
+  .size-3 {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
   }
   .size-3\.5 {
     width: calc(var(--spacing) * 3.5);
@@ -1201,6 +1536,15 @@
   .h-2 {
     height: calc(var(--spacing) * 2);
   }
+  .h-6\.5 {
+    height: calc(var(--spacing) * 6.5);
+  }
+  .h-6\.25 {
+    height: calc(var(--spacing) * 6.25);
+  }
+  .h-7\.5 {
+    height: calc(var(--spacing) * 7.5);
+  }
   .h-7\.75 {
     height: calc(var(--spacing) * 7.75);
   }
@@ -1249,8 +1593,20 @@
   .h-52\.5 {
     height: calc(var(--spacing) * 52.5);
   }
+  .h-53 {
+    height: calc(var(--spacing) * 53);
+  }
   .h-55 {
     height: calc(var(--spacing) * 55);
+  }
+  .h-56\.25 {
+    height: calc(var(--spacing) * 56.25);
+  }
+  .h-57 {
+    height: calc(var(--spacing) * 57);
+  }
+  .h-62\.5 {
+    height: calc(var(--spacing) * 62.5);
   }
   .h-65 {
     height: calc(var(--spacing) * 65);
@@ -1272,6 +1628,15 @@
   }
   .h-110 {
     height: calc(var(--spacing) * 110);
+  }
+  .h-\[60\.75px\] {
+    height: 60.75px;
+  }
+  .h-\[94\%\] {
+    height: 94%;
+  }
+  .h-\[112\%\] {
+    height: 112%;
   }
   .h-\[220\.6px\] {
     height: 220.6px;
@@ -1348,11 +1713,20 @@
   .w-23 {
     width: calc(var(--spacing) * 23);
   }
+  .w-24 {
+    width: calc(var(--spacing) * 24);
+  }
   .w-28\.25 {
     width: calc(var(--spacing) * 28.25);
   }
   .w-43\.75 {
     width: calc(var(--spacing) * 43.75);
+  }
+  .w-45 {
+    width: calc(var(--spacing) * 45);
+  }
+  .w-50 {
+    width: calc(var(--spacing) * 50);
   }
   .w-56 {
     width: calc(var(--spacing) * 56);
@@ -1438,6 +1812,12 @@
   .min-w-0 {
     min-width: 0px;
   }
+  .min-w-15\.75 {
+    min-width: calc(var(--spacing) * 15.75);
+  }
+  .min-w-58 {
+    min-width: calc(var(--spacing) * 58);
+  }
   .flex-1 {
     flex: 1;
   }
@@ -1466,11 +1846,17 @@
   .rotate-45 {
     rotate: 45deg;
   }
+  .rotate-180 {
+    rotate: 180deg;
+  }
   .cursor-pointer {
     cursor: pointer;
   }
   .resize {
     resize: both;
+  }
+  .resize-none {
+    resize: none;
   }
   .snap-x {
     scroll-snap-type: x var(--tw-scroll-snap-strictness);
@@ -1498,6 +1884,12 @@
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .grid-cols-\[1fr_1px_1fr\] {
     grid-template-columns: 1fr 1px 1fr;
@@ -1703,14 +2095,26 @@
   .rounded-\[8px\] {
     border-radius: 8px;
   }
+  .rounded-\[9px\] {
+    border-radius: 9px;
+  }
+  .rounded-\[14px\] {
+    border-radius: 14px;
+  }
   .rounded-\[18px\] {
     border-radius: 18px;
+  }
+  .rounded-\[21px\] {
+    border-radius: 21px;
   }
   .rounded-\[22px\] {
     border-radius: 22px;
   }
   .rounded-lg {
     border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
   }
   .rounded-pill {
     border-radius: var(--radius-pill);
@@ -1732,6 +2136,10 @@
     border-style: var(--tw-border-style);
     border-width: 0px;
   }
+  .border-\[1\.5px\] {
+    border-style: var(--tw-border-style);
+    border-width: 1.5px;
+  }
   .border-\[3px\] {
     border-style: var(--tw-border-style);
     border-width: 3px;
@@ -1751,6 +2159,9 @@
   .border-dashed {
     --tw-border-style: dashed;
     border-style: dashed;
+  }
+  .border-\[\#B9A3A8\] {
+    border-color: #B9A3A8;
   }
   .border-accent {
     border-color: var(--color-accent);
@@ -1778,6 +2189,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
     }
+  }
+  .border-chip-line {
+    border-color: var(--color-chip-line);
   }
   .border-dot-idle {
     border-color: var(--color-dot-idle);
@@ -1920,6 +2334,12 @@
   .bg-warn {
     background-color: var(--color-warn);
   }
+  .bg-white\/18 {
+    background-color: color-mix(in srgb, #fff 18%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 18%, transparent);
+    }
+  }
   .bg-white\/75 {
     background-color: color-mix(in srgb, #fff 75%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1943,6 +2363,45 @@
   }
   .bg-\(image\:--gradient-bar\) {
     background-image: var(--gradient-bar);
+  }
+  .bg-\(image\:--gradient-cert-about\) {
+    background-image: var(--gradient-cert-about);
+  }
+  .bg-\(image\:--gradient-cert-basic\) {
+    background-image: var(--gradient-cert-basic);
+  }
+  .bg-\(image\:--gradient-cert-birthday\) {
+    background-image: var(--gradient-cert-birthday);
+  }
+  .bg-\(image\:--gradient-cert-companies\) {
+    background-image: var(--gradient-cert-companies);
+  }
+  .bg-\(image\:--gradient-cert-faq\) {
+    background-image: var(--gradient-cert-faq);
+  }
+  .bg-\(image\:--gradient-cert-feb14\) {
+    background-image: var(--gradient-cert-feb14);
+  }
+  .bg-\(image\:--gradient-cert-form\) {
+    background-image: var(--gradient-cert-form);
+  }
+  .bg-\(image\:--gradient-cert-ideas\) {
+    background-image: var(--gradient-cert-ideas);
+  }
+  .bg-\(image\:--gradient-cert-march8\) {
+    background-image: var(--gradient-cert-march8);
+  }
+  .bg-\(image\:--gradient-cert-mothersday\) {
+    background-image: var(--gradient-cert-mothersday);
+  }
+  .bg-\(image\:--gradient-cert-newyear\) {
+    background-image: var(--gradient-cert-newyear);
+  }
+  .bg-\(image\:--gradient-cert-steps\) {
+    background-image: var(--gradient-cert-steps);
+  }
+  .bg-\(image\:--gradient-cert-terms\) {
+    background-image: var(--gradient-cert-terms);
   }
   .bg-\(image\:--gradient-choose\) {
     background-image: var(--gradient-choose);
@@ -2025,8 +2484,14 @@
   .p-0 {
     padding: 0px;
   }
+  .p-0\.75 {
+    padding: calc(var(--spacing) * 0.75);
+  }
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
   }
   .p-3 {
     padding: calc(var(--spacing) * 3);
@@ -2142,8 +2607,14 @@
   .py-5\.25 {
     padding-block: calc(var(--spacing) * 5.25);
   }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
   .py-6\.5 {
     padding-block: calc(var(--spacing) * 6.5);
+  }
+  .py-10 {
+    padding-block: calc(var(--spacing) * 10);
   }
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
@@ -2216,6 +2687,9 @@
   }
   .pt-9\.25 {
     padding-top: calc(var(--spacing) * 9.25);
+  }
+  .pt-10 {
+    padding-top: calc(var(--spacing) * 10);
   }
   .pt-12 {
     padding-top: calc(var(--spacing) * 12);
@@ -2298,6 +2772,9 @@
   .pb-13\.5 {
     padding-bottom: calc(var(--spacing) * 13.5);
   }
+  .pb-14 {
+    padding-bottom: calc(var(--spacing) * 14);
+  }
   .pb-16 {
     padding-bottom: calc(var(--spacing) * 16);
   }
@@ -2343,6 +2820,34 @@
   .font-display {
     font-family: var(--font-display);
   }
+  .text-\[3\.44px\]\/\[4\.59px\] {
+    font-size: 3.44px;
+    line-height: 4.59px;
+  }
+  .text-\[4\.6px\]\/\[6\.3px\] {
+    font-size: 4.6px;
+    line-height: 6.3px;
+  }
+  .text-\[5\.66px\]\/\[7\.5px\] {
+    font-size: 5.66px;
+    line-height: 7.5px;
+  }
+  .text-\[6\.1px\]\/\[8\.5px\] {
+    font-size: 6.1px;
+    line-height: 8.5px;
+  }
+  .text-\[7\.55px\]\/\[10\.4px\] {
+    font-size: 7.55px;
+    line-height: 10.4px;
+  }
+  .text-\[12\.6px\]\/\[13\.76px\] {
+    font-size: 12.6px;
+    line-height: 13.76px;
+  }
+  .text-\[12\.9px\]\/\[17\.19px\] {
+    font-size: 12.9px;
+    line-height: 17.19px;
+  }
   .text-\[12px\]\/\[16\.4px\] {
     font-size: 12px;
     line-height: 16.4px;
@@ -2351,8 +2856,20 @@
     font-size: 12px;
     line-height: 16px;
   }
+  .text-\[13px\]\/\[18px\] {
+    font-size: 13px;
+    line-height: 18px;
+  }
   .text-\[13px\]\/\[19px\] {
     font-size: 13px;
+    line-height: 19px;
+  }
+  .text-\[14\.3px\]\/\[19\.1px\] {
+    font-size: 14.3px;
+    line-height: 19.1px;
+  }
+  .text-\[14\.3px\]\/\[19px\] {
+    font-size: 14.3px;
     line-height: 19px;
   }
   .text-\[14px\]\/\[16\.8px\] {
@@ -2371,12 +2888,28 @@
     font-size: 14px;
     line-height: 19.12px;
   }
+  .text-\[14px\]\/\[19\.34px\] {
+    font-size: 14px;
+    line-height: 19.34px;
+  }
+  .text-\[14px\]\/\[19px\] {
+    font-size: 14px;
+    line-height: 19px;
+  }
   .text-\[14px\]\/\[20px\] {
     font-size: 14px;
     line-height: 20px;
   }
   .text-\[14px\]\/\[21px\] {
     font-size: 14px;
+    line-height: 21px;
+  }
+  .text-\[15\.5px\]\/\[21\.5px\] {
+    font-size: 15.5px;
+    line-height: 21.5px;
+  }
+  .text-\[15\.5px\]\/\[21px\] {
+    font-size: 15.5px;
     line-height: 21px;
   }
   .text-\[15px\]\/\[18px\] {
@@ -2410,6 +2943,10 @@
   .text-\[15px\]\/\[22px\] {
     font-size: 15px;
     line-height: 22px;
+  }
+  .text-\[16\.7px\]\/\[22\.7px\] {
+    font-size: 16.7px;
+    line-height: 22.7px;
   }
   .text-\[16px\]\/\[15px\] {
     font-size: 16px;
@@ -2467,6 +3004,10 @@
     font-size: 16px;
     line-height: 27px;
   }
+  .text-\[17\.19px\]\/\[23\.64px\] {
+    font-size: 17.19px;
+    line-height: 23.64px;
+  }
   .text-\[17px\]\/\[20px\] {
     font-size: 17px;
     line-height: 20px;
@@ -2475,6 +3016,10 @@
     font-size: 17px;
     line-height: 22.1px;
   }
+  .text-\[17px\]\/\[22px\] {
+    font-size: 17px;
+    line-height: 22px;
+  }
   .text-\[17px\]\/\[23\.8px\] {
     font-size: 17px;
     line-height: 23.8px;
@@ -2482,6 +3027,14 @@
   .text-\[17px\]\/\[24\.65px\] {
     font-size: 17px;
     line-height: 24.65px;
+  }
+  .text-\[17px\]\/\[24px\] {
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .text-\[17px\]\/\[26px\] {
+    font-size: 17px;
+    line-height: 26px;
   }
   .text-\[18px\]\/\[1\.35\] {
     font-size: 18px;
@@ -2511,9 +3064,29 @@
     font-size: 18px;
     line-height: 25px;
   }
+  .text-\[18px\]\/\[26px\] {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .text-\[19\.1px\]\/\[26\.3px\] {
+    font-size: 19.1px;
+    line-height: 26.3px;
+  }
   .text-\[19px\]\/\[25\.6px\] {
     font-size: 19px;
     line-height: 25.6px;
+  }
+  .text-\[19px\]\/\[26px\] {
+    font-size: 19px;
+    line-height: 26px;
+  }
+  .text-\[20\.75px\]\/\[22\.6px\] {
+    font-size: 20.75px;
+    line-height: 22.6px;
+  }
+  .text-\[20px\]\/\[24px\] {
+    font-size: 20px;
+    line-height: 24px;
   }
   .text-\[20px\]\/\[27px\] {
     font-size: 20px;
@@ -2559,6 +3132,10 @@
     font-size: 28px;
     line-height: 28px;
   }
+  .text-\[28px\]\/\[29px\] {
+    font-size: 28px;
+    line-height: 29px;
+  }
   .text-\[28px\]\/\[30\.8px\] {
     font-size: 28px;
     line-height: 30.8px;
@@ -2567,9 +3144,29 @@
     font-size: 28px;
     line-height: 34px;
   }
+  .text-\[34px\]\/\[40px\] {
+    font-size: 34px;
+    line-height: 40px;
+  }
+  .text-\[36px\]\/\[40px\] {
+    font-size: 36px;
+    line-height: 40px;
+  }
   .text-\[40px\]\/\[40px\] {
     font-size: 40px;
     line-height: 40px;
+  }
+  .text-\[44px\]\/\[48px\] {
+    font-size: 44px;
+    line-height: 48px;
+  }
+  .text-\[47\.28px\]\/\[51\.58px\] {
+    font-size: 47.28px;
+    line-height: 51.58px;
+  }
+  .text-\[52\.5px\]\/\[57\.3px\] {
+    font-size: 52.5px;
+    line-height: 57.3px;
   }
   .text-\[52px\]\/\[52px\] {
     font-size: 52px;
@@ -2732,6 +3329,18 @@
   .text-surface {
     color: var(--color-surface);
   }
+  .text-surface\/75 {
+    color: color-mix(in srgb, #FFFFFF 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-surface) 75%, transparent);
+    }
+  }
+  .text-surface\/85 {
+    color: color-mix(in srgb, #FFFFFF 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-surface) 85%, transparent);
+    }
+  }
   .text-surface\/86 {
     color: color-mix(in srgb, #FFFFFF 86%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -2759,8 +3368,16 @@
   .opacity-0 {
     opacity: 0%;
   }
+  .shadow-\[0_18px_36px_-12px_\#5a3c462e\] {
+    --tw-shadow: 0 18px 36px -12px var(--tw-shadow-color, #5a3c462e);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-\[0_18px_36px_-12px_rgb\(42_38_39\/0\.18\)\] {
     --tw-shadow: 0 18px 36px -12px var(--tw-shadow-color, rgb(42 38 39/0.18));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_24px_48px_-8px_\#5a3c4640\] {
+    --tw-shadow: 0 24px 48px -8px var(--tw-shadow-color, #5a3c4640);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-card {
@@ -2826,6 +3443,11 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
   .transition-shadow {
     transition-property: box-shadow;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -2841,6 +3463,9 @@
   }
   .\[--btn-h\:52px\] {
     --btn-h: 52px;
+  }
+  .\[--btn-h\:55px\] {
+    --btn-h: 55px;
   }
   .\[--btn-h\:56px\] {
     --btn-h: 56px;
@@ -2859,6 +3484,29 @@
   }
   .\[--btn-px\:28px\] {
     --btn-px: 28px;
+  }
+  :is(:where(.group)[aria-checked="true"] .group-aria-checked\:border-accent) {
+    border-color: var(--color-accent);
+  }
+  :is(:where(.group)[aria-checked="true"] .group-aria-checked\:bg-accent) {
+    background-color: var(--color-accent);
+  }
+  :is(:where(.group)[aria-checked="true"] .group-aria-checked\:opacity-100) {
+    opacity: 100%;
+  }
+  :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:border-2) {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:border-accent) {
+    border-color: var(--color-accent);
+  }
+  :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:font-semibold) {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:text-ink) {
+    color: var(--color-ink);
   }
   :is(:where(.group)[data-open] .group-data-open\:line-clamp-none) {
     overflow: visible;
@@ -2915,6 +3563,9 @@
   :is(:where(.group)[data-revealed="true"] .group-data-\[revealed\=true\]\:rotate-180) {
     rotate: 180deg;
   }
+  .placeholder\:text-muted::placeholder {
+    color: var(--color-muted);
+  }
   .backdrop\:bg-shadow-tint\/80::backdrop {
     background-color: color-mix(in srgb, #6F5359 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -2938,6 +3589,9 @@
   }
   .empty\:hidden:empty {
     display: none;
+  }
+  .focus-within\:border-accent:focus-within {
+    border-color: var(--color-accent);
   }
   @media (hover: hover) {
     .hover\:border-accent:hover {
@@ -2972,12 +3626,28 @@
       color: var(--color-ink);
     }
   }
+  .focus\:border-accent:focus {
+    border-color: var(--color-accent);
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
   .focus-visible\:translate-y-0:focus-visible {
     --tw-translate-y: 0px;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .focus-visible\:outline-surface:focus-visible {
     outline-color: var(--color-surface);
+  }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:text-muted\/40:disabled {
+    color: color-mix(in srgb, #6F686A 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-muted) 40%, transparent);
+    }
   }
   .disabled\:opacity-40:disabled {
     opacity: 40%;
@@ -2989,6 +3659,13 @@
     .disabled\:hover\:text-ink:disabled:hover {
       color: var(--color-ink);
     }
+  }
+  .aria-checked\:border-2[aria-checked="true"] {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .aria-checked\:border-accent[aria-checked="true"] {
+    border-color: var(--color-accent);
   }
   .aria-current\:border-ink[aria-current="true"] {
     border-color: var(--color-ink);
@@ -3013,6 +3690,23 @@
     .aria-current\:hover\:bg-ink-strong[aria-current="true"]:hover {
       background-color: var(--color-ink-strong);
     }
+  }
+  .aria-invalid\:border-2[aria-invalid="true"] {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .aria-invalid\:border-yandex[aria-invalid="true"] {
+    border-color: var(--color-yandex);
+  }
+  .aria-pressed\:border-solid[aria-pressed="true"] {
+    --tw-border-style: solid;
+    border-style: solid;
+  }
+  .aria-pressed\:border-accent[aria-pressed="true"] {
+    border-color: var(--color-accent);
+  }
+  .aria-pressed\:bg-accent[aria-pressed="true"] {
+    background-color: var(--color-accent);
   }
   .aria-pressed\:bg-ink[aria-pressed="true"] {
     background-color: var(--color-ink);
@@ -3130,6 +3824,9 @@
     .lg\:justify-center {
       justify-content: center;
     }
+    .lg\:gap-2\.5 {
+      gap: calc(var(--spacing) * 2.5);
+    }
     .lg\:overflow-visible {
       overflow: visible;
     }
@@ -3227,6 +3924,9 @@
     }
     .xl\:my-0 {
       margin-block: 0px;
+    }
+    .xl\:ms-0 {
+      margin-inline-start: 0px;
     }
     .xl\:ms-auto {
       margin-inline-start: auto;
@@ -3360,6 +4060,10 @@
       width: calc(var(--spacing) * 7);
       height: calc(var(--spacing) * 7);
     }
+    .xl\:size-8 {
+      width: calc(var(--spacing) * 8);
+      height: calc(var(--spacing) * 8);
+    }
     .xl\:size-8\.5 {
       width: calc(var(--spacing) * 8.5);
       height: calc(var(--spacing) * 8.5);
@@ -3367,6 +4071,10 @@
     .xl\:size-10 {
       width: calc(var(--spacing) * 10);
       height: calc(var(--spacing) * 10);
+    }
+    .xl\:size-11 {
+      width: calc(var(--spacing) * 11);
+      height: calc(var(--spacing) * 11);
     }
     .xl\:size-13 {
       width: calc(var(--spacing) * 13);
@@ -3404,6 +4112,9 @@
     .xl\:h-75 {
       height: calc(var(--spacing) * 75);
     }
+    .xl\:h-82\.25 {
+      height: calc(var(--spacing) * 82.25);
+    }
     .xl\:h-85 {
       height: calc(var(--spacing) * 85);
     }
@@ -3427,6 +4138,9 @@
     }
     .xl\:h-180 {
       height: calc(var(--spacing) * 180);
+    }
+    .xl\:h-\[38\.5px\] {
+      height: 38.5px;
     }
     .xl\:h-auto {
       height: auto;
@@ -3455,6 +4169,9 @@
     .xl\:w-57 {
       width: calc(var(--spacing) * 57);
     }
+    .xl\:w-60 {
+      width: calc(var(--spacing) * 60);
+    }
     .xl\:w-63\.5 {
       width: calc(var(--spacing) * 63.5);
     }
@@ -3475,6 +4192,9 @@
     }
     .xl\:w-90 {
       width: calc(var(--spacing) * 90);
+    }
+    .xl\:w-100 {
+      width: calc(var(--spacing) * 100);
     }
     .xl\:w-102\.25 {
       width: calc(var(--spacing) * 102.25);
@@ -3503,11 +4223,17 @@
     .xl\:w-px {
       width: 1px;
     }
+    .xl\:max-w-48 {
+      max-width: calc(var(--spacing) * 48);
+    }
     .xl\:max-w-65 {
       max-width: calc(var(--spacing) * 65);
     }
     .xl\:max-w-81 {
       max-width: calc(var(--spacing) * 81);
+    }
+    .xl\:max-w-85 {
+      max-width: calc(var(--spacing) * 85);
     }
     .xl\:max-w-86\.5 {
       max-width: calc(var(--spacing) * 86.5);
@@ -3592,6 +4318,9 @@
     .xl\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    .xl\:grid-cols-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
     .xl\:grid-cols-\[96px_1fr\] {
       grid-template-columns: 96px 1fr;
     }
@@ -3616,17 +4345,26 @@
     .xl\:grid-cols-\[minmax\(0\,320fr\)_minmax\(0\,160fr\)_minmax\(0\,160fr\)_minmax\(0\,160fr\)_minmax\(0\,240fr\)\] {
       grid-template-columns: minmax(0,320fr) minmax(0,160fr) minmax(0,160fr) minmax(0,160fr) minmax(0,240fr);
     }
+    .xl\:grid-cols-\[minmax\(0\,440px\)_minmax\(0\,1fr\)\] {
+      grid-template-columns: minmax(0,440px) minmax(0,1fr);
+    }
     .xl\:grid-cols-\[minmax\(0\,463fr\)_minmax\(0\,649fr\)\] {
       grid-template-columns: minmax(0,463fr) minmax(0,649fr);
     }
     .xl\:grid-cols-\[minmax\(0\,470fr\)_minmax\(0\,658fr\)\] {
       grid-template-columns: minmax(0,470fr) minmax(0,658fr);
     }
+    .xl\:grid-cols-\[minmax\(0\,616px\)_minmax\(0\,520px\)\] {
+      grid-template-columns: minmax(0,616px) minmax(0,520px);
+    }
     .xl\:grid-cols-\[minmax\(0\,676fr\)_minmax\(0\,556fr\)\] {
       grid-template-columns: minmax(0,676fr) minmax(0,556fr);
     }
     .xl\:grid-cols-subgrid {
       grid-template-columns: subgrid;
+    }
+    .xl\:flex-col {
+      flex-direction: column;
     }
     .xl\:flex-row {
       flex-direction: row;
@@ -3748,6 +4486,9 @@
     .xl\:gap-x-10 {
       column-gap: calc(var(--spacing) * 10);
     }
+    .xl\:gap-x-14 {
+      column-gap: calc(var(--spacing) * 14);
+    }
     .xl\:gap-y-0 {
       row-gap: 0px;
     }
@@ -3796,6 +4537,12 @@
     }
     .xl\:rounded-2xl {
       border-radius: var(--radius-2xl);
+    }
+    .xl\:rounded-3xl {
+      border-radius: var(--radius-3xl);
+    }
+    .xl\:rounded-\[31px\] {
+      border-radius: 31px;
     }
     .xl\:rounded-lg {
       border-radius: var(--radius-lg);
@@ -3959,6 +4706,27 @@
     .xl\:bg-\(image\:--gradient-apparatus-desktop\) {
       background-image: var(--gradient-apparatus-desktop);
     }
+    .xl\:bg-\(image\:--gradient-cert-about-desktop\) {
+      background-image: var(--gradient-cert-about-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-cert-companies-desktop\) {
+      background-image: var(--gradient-cert-companies-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-cert-faq-desktop\) {
+      background-image: var(--gradient-cert-faq-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-cert-form-desktop\) {
+      background-image: var(--gradient-cert-form-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-cert-ideas-desktop\) {
+      background-image: var(--gradient-cert-ideas-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-cert-steps-desktop\) {
+      background-image: var(--gradient-cert-steps-desktop);
+    }
+    .xl\:bg-\(image\:--gradient-cert-terms-desktop\) {
+      background-image: var(--gradient-cert-terms-desktop);
+    }
     .xl\:bg-\(image\:--gradient-choose-desktop\) {
       background-image: var(--gradient-choose-desktop);
     }
@@ -4040,6 +4808,9 @@
     .xl\:px-0 {
       padding-inline: 0px;
     }
+    .xl\:px-1 {
+      padding-inline: var(--spacing);
+    }
     .xl\:px-3 {
       padding-inline: calc(var(--spacing) * 3);
     }
@@ -4063,6 +4834,9 @@
     }
     .xl\:px-7\.5 {
       padding-inline: calc(var(--spacing) * 7.5);
+    }
+    .xl\:px-7\.75 {
+      padding-inline: calc(var(--spacing) * 7.75);
     }
     .xl\:px-9 {
       padding-inline: calc(var(--spacing) * 9);
@@ -4090,6 +4864,9 @@
     }
     .xl\:py-3\.5 {
       padding-block: calc(var(--spacing) * 3.5);
+    }
+    .xl\:py-4 {
+      padding-block: calc(var(--spacing) * 4);
     }
     .xl\:py-4\.5 {
       padding-block: calc(var(--spacing) * 4.5);
@@ -4184,6 +4961,9 @@
     .xl\:pt-10 {
       padding-top: calc(var(--spacing) * 10);
     }
+    .xl\:pt-12 {
+      padding-top: calc(var(--spacing) * 12);
+    }
     .xl\:pt-17 {
       padding-top: calc(var(--spacing) * 17);
     }
@@ -4192,6 +4972,9 @@
     }
     .xl\:pt-24 {
       padding-top: calc(var(--spacing) * 24);
+    }
+    .xl\:pt-30 {
+      padding-top: calc(var(--spacing) * 30);
     }
     .xl\:pt-\[7\.2px\] {
       padding-top: 7.2px;
@@ -4204,6 +4987,9 @@
     }
     .xl\:pr-0 {
       padding-right: 0px;
+    }
+    .xl\:pr-1\.5 {
+      padding-right: calc(var(--spacing) * 1.5);
     }
     .xl\:pr-2 {
       padding-right: calc(var(--spacing) * 2);
@@ -4277,6 +5063,9 @@
     .xl\:pb-24 {
       padding-bottom: calc(var(--spacing) * 24);
     }
+    .xl\:pb-30 {
+      padding-bottom: calc(var(--spacing) * 30);
+    }
     .xl\:pb-54\.5 {
       padding-bottom: calc(var(--spacing) * 54.5);
     }
@@ -4291,6 +5080,9 @@
     }
     .xl\:pl-5 {
       padding-left: calc(var(--spacing) * 5);
+    }
+    .xl\:pl-6 {
+      padding-left: calc(var(--spacing) * 6);
     }
     .xl\:pl-7 {
       padding-left: calc(var(--spacing) * 7);
@@ -4425,6 +5217,14 @@
       font-size: 17px;
       line-height: 28px;
     }
+    .xl\:text-\[18\.63px\]\/\[24\.84px\] {
+      font-size: 18.63px;
+      line-height: 24.84px;
+    }
+    .xl\:text-\[18px\]\/\[22px\] {
+      font-size: 18px;
+      line-height: 22px;
+    }
     .xl\:text-\[18px\]\/\[25\.2px\] {
       font-size: 18px;
       line-height: 25.2px;
@@ -4433,9 +5233,17 @@
       font-size: 18px;
       line-height: 26.1px;
     }
+    .xl\:text-\[18px\]\/\[26px\] {
+      font-size: 18px;
+      line-height: 26px;
+    }
     .xl\:text-\[18px\]\/\[27px\] {
       font-size: 18px;
       line-height: 27px;
+    }
+    .xl\:text-\[18px\]\/\[28px\] {
+      font-size: 18px;
+      line-height: 28px;
     }
     .xl\:text-\[18px\]\/\[29\.7px\] {
       font-size: 18px;
@@ -4449,6 +5257,10 @@
       font-size: 19px;
       line-height: 17px;
     }
+    .xl\:text-\[19px\]\/\[24px\] {
+      font-size: 19px;
+      line-height: 24px;
+    }
     .xl\:text-\[19px\]\/\[25\.65px\] {
       font-size: 19px;
       line-height: 25.65px;
@@ -4457,13 +5269,25 @@
       font-size: 19px;
       line-height: 26px;
     }
+    .xl\:text-\[20\.18px\]\/\[27\.94px\] {
+      font-size: 20.18px;
+      line-height: 27.94px;
+    }
     .xl\:text-\[20px\]\/\[27px\] {
       font-size: 20px;
       line-height: 27px;
     }
+    .xl\:text-\[20px\]\/\[30px\] {
+      font-size: 20px;
+      line-height: 30px;
+    }
     .xl\:text-\[21px\]\/\[30\.3px\] {
       font-size: 21px;
       line-height: 30.3px;
+    }
+    .xl\:text-\[24\.84px\]\/\[34\.15px\] {
+      font-size: 24.84px;
+      line-height: 34.15px;
     }
     .xl\:text-\[24px\]\/\[26\.4px\] {
       font-size: 24px;
@@ -4516,6 +5340,18 @@
     .xl\:text-\[44px\]\/\[47\.5px\] {
       font-size: 44px;
       line-height: 47.5px;
+    }
+    .xl\:text-\[44px\]\/\[50px\] {
+      font-size: 44px;
+      line-height: 50px;
+    }
+    .xl\:text-\[64px\]\/\[68px\] {
+      font-size: 64px;
+      line-height: 68px;
+    }
+    .xl\:text-\[68\.3px\]\/\[74\.5px\] {
+      font-size: 68.3px;
+      line-height: 74.5px;
     }
     .xl\:text-body-s {
       font-size: var(--text-body-s);
@@ -4664,6 +5500,9 @@
       -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
       backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     }
+    .xl\:\[--btn-h\:52px\] {
+      --btn-h: 52px;
+    }
     .xl\:\[--btn-h\:56px\] {
       --btn-h: 56px;
     }
@@ -4762,6 +5601,9 @@
   @media (width >= 40rem) {
     .sm\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   .\[\&_svg\]\:size-4\.5 svg {
@@ -5054,6 +5896,11 @@
     &:active {
       transform: translateY(1px);
     }
+    &:disabled, &[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
+    }
     &.btn--sm {
       --btn-h: 48px;
       font-size: var(--text-body-s);
@@ -5098,6 +5945,23 @@
       &:hover {
         background-color: var(--color-surface-soft);
         border-color: var(--color-chip-line);
+      }
+    }
+    &.btn--outline {
+      color: var(--color-shadow-tint);
+      background-color: var(--color-surface);
+      border-color: var(--color-accent);
+      &:hover {
+        background-color: var(--color-surface-soft);
+        color: var(--color-ink);
+      }
+    }
+    &.btn--light {
+      color: var(--color-shadow-tint);
+      background-color: var(--color-surface);
+      &:hover {
+        background-color: var(--color-surface-soft);
+        color: var(--color-ink);
       }
     }
     &.btn--icon {

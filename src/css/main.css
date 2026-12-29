@@ -426,6 +426,187 @@
                                   color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                                   transparent 72%);
 
+  /* ── Страница «Сертификаты»: градиенты карточек ──────────────
+     Сняты с компонента «Сертификат» (310:262), оформление = вариант.
+     Угол по gradientHandlePositions в пропорции карточки 16:9. Узор
+     каждого оформления — отдельный SVG: assets/cert-pattern-*.svg.  */
+  --gradient-cert-basic: linear-gradient(130deg,
+                         #7D5F65 0%, #A4888D 60%, #C9AFB4 100%);
+  --gradient-cert-birthday: linear-gradient(113deg,
+                            #B9837C 0%, #E7C1B3 100%);
+  --gradient-cert-newyear: linear-gradient(113deg,
+                           #3E3036 0%, #7D5F65 100%);
+  --gradient-cert-march8: linear-gradient(113deg,
+                          #9E6A75 0%, #D8AEB4 100%);
+  --gradient-cert-feb14: linear-gradient(113deg,
+                         #7A4552 0%, #C58A94 100%);
+  --gradient-cert-mothersday: linear-gradient(113deg,
+                              #8A6F80 0%, #D2BCC7 100%);
+
+  /* ── Страница «Сертификаты»: фоны секций ─────────────────────
+     Те же общие слои макета, что у страницы раздела: desktop —
+     Background / Hero (0…2712), / Procedure (2712…9352), / FAQ
+     (4928…8185); mobile — Background / Hero, / Indications,
+     / Masters, / Map. Блики — в px от верхней или нижней кромки
+     секции, чтобы шов не зависел от высоты формы и числа карточек. */
+
+  /* 27. Hero (144…744): розовый блик справа сверху (центр на 98 px
+     от верха), фиолетовый слева (центр на 115 px выше нижней кромки). */
+  --gradient-cert-hero: radial-gradient(117.33% 604px at 100% calc(100% - 530px),
+                        color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                        transparent 72%);
+  --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 98px,
+                                color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 6% calc(100% - 115px),
+                                color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                                transparent 72%);
+
+  /* 28. Оформление (744…2712): фиолетовый хвост сверху слева (центр на
+     115 px выше кромки), голубой справа (328 px), розовый слева (770 px),
+     персиковый справа у низа (802 px от низа). */
+  --gradient-cert-form: radial-gradient(117.33% 604px at 100% -530px,
+                        color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 604px at 0% 1852px,
+                        color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 604px at 100% calc(100% - 95px),
+                        color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                        transparent 72%),
+                        radial-gradient(117.33% 2023px at 96% calc(100% + 249px),
+                        color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                        transparent 72%);
+  --gradient-cert-form-desktop: radial-gradient(54.17% 289px at 6% -115px,
+                                color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(62.5% 326px at 94% 328px,
+                                color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 4% 770px,
+                                color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                transparent 72%),
+                                radial-gradient(54.17% 289px at 96% calc(100% - 802px),
+                                color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                transparent 72%);
+
+  /* 29. Как это работает и 30. На что хватит: один розовый блик справа,
+     разрезан стыком секций (центр на 66 px ниже «Как это работает»). */
+  --gradient-cert-steps: radial-gradient(117.33% 604px at 100% -95px,
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 96% calc(100% - 243px),
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%);
+  --gradient-cert-steps-desktop: radial-gradient(54.17% 620px at 94% calc(100% + 66px),
+                                 color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                 transparent 72%);
+  --gradient-cert-ideas: radial-gradient(117.33% 2023px at 96% -243px,
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 604px at 0% calc(100% - 433px),
+                         color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 419px at 100% calc(100% + 109px),
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%);
+  --gradient-cert-ideas-desktop: radial-gradient(54.17% 620px at 94% 66px,
+                                 color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                                 transparent 72%);
+
+  /* 31. О студии (4266…4778): персиковый блик справа (центр на 84 px выше
+     низа), голубой слева выходит из «Условий» (центр на 334 px ниже низа). */
+  --gradient-cert-about: radial-gradient(117.33% 419px at 100% 109px,
+                         color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 0% calc(100% + 1381px),
+                         color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                         transparent 72%);
+  --gradient-cert-about-desktop: radial-gradient(54.17% 660px at 95% calc(100% - 84px),
+                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                 transparent 72%),
+                                 radial-gradient(54.17% 620px at 5% calc(100% + 334px),
+                                 color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                 transparent 72%);
+
+  /* 32. Условия (4778…5212): персиковый хвост сверху справа (центр на
+     84 px выше кромки), голубой слева (100 px от низа). */
+  --gradient-cert-terms: radial-gradient(117.33% 419px at 0% calc(100% + 164px),
+                         color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                         transparent 72%),
+                         radial-gradient(117.33% 2023px at 0% calc(100% + 891px),
+                         color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                         transparent 72%);
+  --gradient-cert-terms-desktop: radial-gradient(54.17% 660px at 95% -84px,
+                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                 transparent 72%),
+                                 radial-gradient(54.17% 620px at 5% calc(100% - 100px),
+                                 color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                 transparent 72%);
+
+  /* 33. Сертификаты для компаний (5212…5562): в короткой плашке сходятся
+     три блика — персиковый и голубой сверху, персиковый снизу (250 px). */
+  --gradient-cert-companies: radial-gradient(117.33% 419px at 0% 164px,
+                             color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                             transparent 72%),
+                             radial-gradient(117.33% 2023px at 0% calc(100% + 530px),
+                             color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                             transparent 72%);
+  --gradient-cert-companies-desktop: radial-gradient(54.17% 660px at 95% -518px,
+                                     color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                     transparent 72%),
+                                     radial-gradient(54.17% 620px at 5% -100px,
+                                     color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                                     transparent 72%),
+                                     radial-gradient(54.17% 620px at 95% calc(100% + 250px),
+                                     color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                                     transparent 72%);
+
+  /* 16s. Вопросы и ответы (5562…6777): персиковый сверху справа (250 px),
+     два фиолетовых слева — из слоя Procedure (165 px от низа) и из слоя
+     FAQ (252 px от низа). */
+  --gradient-cert-faq: radial-gradient(117.33% 2023px at 0% 530px,
+                       color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 419px at 100% calc(100% - 359px),
+                       color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 401px at 100% calc(100% + 108px),
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%);
+  --gradient-cert-faq-desktop: radial-gradient(54.17% 620px at 95% 250px,
+                               color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 660px at 5% calc(100% - 252px),
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 620px at 5% calc(100% - 165px),
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%);
+
+  /* 17s. Как записаться и где находится студия (6777…7797): фиолетовые
+     хвосты сверху слева (252 и 165 px выше кромки) и розовый снизу справа
+     (208 px от низа). */
+  --gradient-cert-map: radial-gradient(117.33% 401px at 100% 108px,
+                       color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 419px at 0% calc(100% - 513px),
+                       color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                       transparent 72%),
+                       radial-gradient(117.33% 401px at 0% calc(100% - 201px),
+                       color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                       transparent 72%);
+  --gradient-cert-map-desktop: radial-gradient(54.17% 660px at 5% -252px,
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 620px at 5% -165px,
+                               color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
+                               transparent 72%),
+                               radial-gradient(54.17% 660px at 94% calc(100% - 208px),
+                               color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
+                               transparent 72%);
+
+
   /* ── Шрифты ──────────────────────────────────────────────── */
   --font-display: "Jost", system-ui, sans-serif;    /* Jost    */
   --font-body:    "Manrope", system-ui, sans-serif; /* Manrope */
@@ -780,6 +961,15 @@
       transform: translateY(1px);
     }
 
+    /* выключенная кнопка: гасим только прозрачностью (тип кнопки не меняем),
+       hover/active не срабатывают — pointer-events выключен */
+    &:disabled,
+    &[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
+    }
+
     &.btn--sm {
       --btn-h: 48px;
       /* по макету кнопка 48 px набирается 16/16 (шапка, футер) */
@@ -841,6 +1031,29 @@
       &:hover {
         background-color: var(--color-surface-soft);
         border-color: var(--color-chip-line);
+      }
+    }
+
+    /* контурная кнопка на светлом фоне («Выбрать 2 000 ₽» в блоке 30) */
+    &.btn--outline {
+      color: var(--color-shadow-tint);
+      background-color: var(--color-surface);
+      border-color: var(--color-accent);
+
+      &:hover {
+        background-color: var(--color-surface-soft);
+        color: var(--color-ink);
+      }
+    }
+
+    /* светлая кнопка на градиентной плашке («Написать» в блоке 33) */
+    &.btn--light {
+      color: var(--color-shadow-tint);
+      background-color: var(--color-surface);
+
+      &:hover {
+        background-color: var(--color-surface-soft);
+        color: var(--color-ink);
       }
     }
 

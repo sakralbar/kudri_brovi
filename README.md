@@ -7,6 +7,7 @@
 Подробный план вёрстки, токены, состав блоков и прогресс — в **[PLAN-hydrafacial.md](PLAN-hydrafacial.md)**.
 План страницы раздела «Окрашивание волос» (переиспользование блоков и новые секции) — в **[PLAN-okrashivanie-volos.md](PLAN-okrashivanie-volos.md)**.
 План доработок по правкам заказчика (панель записи, cookies, лайтбокс, WhatsApp, шапка на телефоне и семантика) — в **[PLAN-pravki.md](PLAN-pravki.md)**.
+План страницы «Подарочные сертификаты» (форма оформления с состояниями, страницы оплаты) — в **[plans/PLAN-sertifikaty.md](plans/PLAN-sertifikaty.md)**.
 
 ## Правила вёрстки (коротко)
 
@@ -52,6 +53,31 @@ npm run classes:check   # node tools/check-classes.mjs: src/html → canonicaliz
 - Tailwind сканирует не только разметку, но и `src/js` — поэтому устаревшие имена
   классов в JS-комментариях тоже надо обновлять, иначе они попадут в собранный CSS.
 
+## Кнопки: один тип — одни состояния
+
+Все кнопки проекта — это `.btn` с модификатором типа (`--primary`, `--secondary`, `--ghost`,
+`--icon`, `--outline`, `--light`), размера (`--sm`, `--lg`) и формы (`--cta` — иконка в белом круге справа).
+Состояния заданы **один раз в `src/css/main.css`**, в разметке не дублируются (никаких
+`hover:`/`disabled:` утилит на кнопках) — иначе один и тот же тип кнопки на разных страницах
+выглядел бы по-разному.
+
+| Состояние | `.btn--primary` | Остальные типы |
+|---|---|---|
+| `:hover` | `filter: brightness(1.08)` + `--shadow-hover` | `--secondary` — фон `surface-peach`, текст `ink`; `--ghost` — фон `surface-soft`, обводка `chip-line`; `--icon` — фон `surface-soft` |
+| `:active` | `brightness(0.97)` + сдвиг `translateY(1px)` | сдвиг `translateY(1px)` |
+| `:focus-visible` | глобальное кольцо фокуса из `@layer base` | то же |
+| `:disabled`, `[aria-disabled="true"]` | `opacity 0.4`, `pointer-events: none` — тип кнопки (градиент/фон) не меняется, hover не срабатывает | то же |
+
+Правила:
+
+- выключенная кнопка **не перекрашивается** — только `opacity 0.4` (как у стрелок слайдеров
+  в блоках 11 / 14 / 26); в разметке ставим `disabled` у `<button>` или `aria-disabled="true"` у `<a>`;
+- новая кнопка = существующий модификатор. Если в макете кнопка без нарисованных состояний
+  (например, «Перейти к оплате» на странице сертификатов) — это обычная `.btn--primary`
+  (с иконкой — `.btn--primary.btn--cta`), отдельные состояния для неё не рисуем;
+- кнопка без своего типа (не подходит ни один модификатор) — повод завести модификатор
+  в `main.css`, а не набор утилит в конкретном блоке.
+
 ## Быстрый старт
 
 ```bash
@@ -62,7 +88,7 @@ npm run dev            # watch CSS + watch HTML + сервер → http://localh
 Другие команды:
 
 ```bash
-npm run build          # один раз: dist/css/main.css + dist/js/* + страницы (index, okrashivanie-volos, styleguide)
+npm run build          # один раз: dist/css/main.css + dist/js/* + все страницы из src/html/pages
 npm run css:build      # только CSS
 npm run js:build       # только JS (копирование src/js → dist/js)
 npm run html:build     # только HTML (src/html/pages → корень) + версии ?v=<hash>
@@ -96,15 +122,15 @@ npm run serve          # только статический сервер (по�
 |---|---|
 | `src/css/main.css` | токены `@theme static` + `@layer base` + примитивы (`.container-page`, типографика, `.btn`, `.chip`, `.pill`) + CSS-хуки сложных эффектов на `data-*` |
 | `src/css/fonts.css` | `@font-face` для локальных woff2 |
-| `src/js/` | ванильные скрипты блоков (`site-header.js` — блок 1, `page-nav.js` — блок 4, `reveal.js` — «Показать ещё» в блоке 8, `services.js` — блок 19, `works-filter.js` — фильтр блока 22, `result-slider.js` — слайдеры блоков 11/13/14/22/23, `faq.js` — аккордеон блока 16) |
-| `src/html/pages/` | страницы-источники (`index.html` — услуга HydraFacial, `okrashivanie-volos.html` — раздел «Окрашивание волос», `styleguide.html`) |
+| `src/js/` | ванильные скрипты блоков (`site-header.js` — блок 1, `page-nav.js` — блок 4, `reveal.js` — «Показать ещё» в блоке 8, `services.js` — блок 19, `works-filter.js` — фильтр блока 22, `result-slider.js` — слайдеры блоков 11/13/14/22/23, `faq.js` — аккордеон блока 16, `cert-form.js` — форма «Оформление сертификата» и панель оплаты) |
+| `src/html/pages/` | страницы-источники (`index.html` — услуга HydraFacial, `okrashivanie-volos.html` — раздел «Окрашивание волос», `sertifikaty.html` — «Подарочные сертификаты», `sertifikaty-oplachen.html` и `sertifikaty-oshibka.html` — экраны после оплаты, `styleguide.html`) |
 | `src/html/blocks/` | блоки по одному, подключаются через `<!-- include: ../blocks/03-hero.html -->` |
 | `assets/` | статичные картинки вёрстки (`logo.svg` собран из векторных слоёв макета) |
-| `assets/icons/` | 86 иконок страницы, выгруженных **из `.fig`** (`tools/figma-icons.py`): `currentColor`, `viewBox` без сдвига, без `width/height` |
+| `assets/icons/` | 97 иконок страниц, выгруженных **из `.fig`** (`tools/figma-icons.py`): `currentColor`, `viewBox` без сдвига, без `width/height` |
 | `src/html/includes/icons-sprite.svg` | спрайт `<symbol id="i-…">` из тех же иконок; вставляется в страницу один раз (`<!-- include: … -->`), чтобы `<use href="#i-…">` работал и по `file://` |
 | `fonts/` | локальные вариативные шрифты Jost и Manrope (woff2, без Google Fonts CDN) |
 | `dist/css/main.css`, `dist/js/` | собранные CSS и JS — **коммитятся**, чтобы страница работала без сборки |
-| `index.html`, `okrashivanie-volos.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
+| `index.html`, `okrashivanie-volos.html`, `sertifikaty.html`, `sertifikaty-oplachen.html`, `sertifikaty-oshibka.html`, `styleguide.html` | результаты сборки, лежат в корне (нужны для GitHub Pages) |
 | `tools/` | сборка HTML/JS, кеш-бастинг (`cache-bust.mjs`), dev-сервер, выжимка токенов из макета, проверка каноничных классов (`check-classes.mjs`) |
 | `макеты/` | `.fig` и артефакты figlens (артефакты в `.gitignore`) |
 
@@ -189,4 +215,9 @@ ry — px, гашение на 72 %), поэтому шов между секц�
   page nav, «Услуги», «Не знаете, что выбрать?», цены, короткие блоки, «Наши работы», «Мастера»,
   отзывы, FAQ, карта и подвал; фоны секций сверены с макетом, состояния (2/6/12 карточек,
   3/9/20 строк, разное число мастеров и работ, скрытие блоков) проверены на 375 / 1280 / 1366 / 1440.
+- Страница «Подарочные сертификаты» (`sertifikaty.html`, блоки 2c, 16c, 27–33, 17s) — собрана:
+  hero, форма «Оформление сертификата» с состояниями (`cert-form.js`), «Как это работает»,
+  «На что хватит сертификата», «О студии», «Условия», «Сертификаты для компаний», FAQ, карта;
+  плюс отдельные страницы `sertifikaty-oplachen.html` и `sertifikaty-oshibka.html`.
+  Расхождения с макетом и что уточняется — в `plans/PLAN-sertifikaty.md` (п. 5 и 6).
 - Прогресс по блокам — в разделе «Прогресс вёрстки» плана страницы раздела.

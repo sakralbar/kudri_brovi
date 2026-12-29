@@ -1,0 +1,34 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 29. «Как это работает» — desktop 320:2570 / mobile 315:445.
+     Desktop: pt 120, H2 48/51.84, ряд из 4 карточек 282 × 222 (r24,
+     обводка line, паддинги 28 / 24, зазор 16): круг 44 accent с цифрой
+     18/600/22 и текст 17/400/26. Mobile: H2 30, строки без карточек —
+     круг 40 + текст, зазор 14, между строками 16.
+     Фон секции — срез слоя Background / Procedure (розовый блик справа,
+     разрезан со следующим блоком), см. --gradient-cert-steps.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="bg-(image:--gradient-cert-steps) pb-14 xl:bg-(image:--gradient-cert-steps-desktop) xl:pb-0 xl:pt-30"
+  aria-labelledby="cert-steps-title">
+  <div class="container-page">
+    <h2 class="h2" id="cert-steps-title">Как это работает</h2>
+
+    <ol class="mt-4 flex flex-col gap-4 xl:mt-10 xl:flex-row xl:gap-6">
+      <li class="flex gap-3.5 xl:flex-1 xl:flex-col xl:gap-4 xl:rounded-3xl xl:border xl:border-line xl:px-6 xl:py-7">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-accent text-[17px]/[22px] font-semibold text-surface xl:size-11 xl:text-[18px]/[22px]" aria-hidden="true">1</span>
+        <p class="text-[17px]/[26px] text-ink">Выбираете сумму и оформление, оплачиваете картой или через СБП — это займёт пару минут</p>
+      </li>
+      <li class="flex gap-3.5 xl:flex-1 xl:flex-col xl:gap-4 xl:rounded-3xl xl:border xl:border-line xl:px-6 xl:py-7">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-accent text-[17px]/[22px] font-semibold text-surface xl:size-11 xl:text-[18px]/[22px]" aria-hidden="true">2</span>
+        <p class="text-[17px]/[26px] text-ink">В назначенный день и час сертификат придёт на почту получательнице или вам, если вручаете сами</p>
+      </li>
+      <li class="flex gap-3.5 xl:flex-1 xl:flex-col xl:gap-4 xl:rounded-3xl xl:border xl:border-line xl:px-6 xl:py-7">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-accent text-[17px]/[22px] font-semibold text-surface xl:size-11 xl:text-[18px]/[22px]" aria-hidden="true">3</span>
+        <p class="text-[17px]/[26px] text-ink">Получательница записывается онлайн на любую услугу студии в удобное время</p>
+      </li>
+      <li class="flex gap-3.5 xl:flex-1 xl:flex-col xl:gap-4 xl:rounded-3xl xl:border xl:border-line xl:px-6 xl:py-7">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-accent text-[17px]/[22px] font-semibold text-surface xl:size-11 xl:text-[18px]/[22px]" aria-hidden="true">4</span>
+        <p class="text-[17px]/[26px] text-ink">На визите показывает сертификат на телефоне — сумма спишется со стоимости услуг</p>
+      </li>
+    </ol>
+  </div>
+</section>

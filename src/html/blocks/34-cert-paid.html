@@ -1,0 +1,62 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 34. Секция «Сертификат оплачен» — desktop 322:2886 / mobile 322:2593
+     (страница sertifikaty-oplachen.html).
+     Карточка 640 × 727 r28 (обводка line, паддинги 40 / 48 / 32 / 48, зазор 20),
+     на мобиле 335 (паддинги 40 / 20 / 32 / 20): круг 64 (Falcon 14 %) с
+     галочкой, H1 Jost 44/50 (мобайл 34/40), превью сертификата 335 × 212,
+     три строки деталей (подпись 16/400/24 + значение 17/600/24, разделители
+     line), примечание «Чек и копия сертификата уже на olga@mail.ru»,
+     кнопки «Купить ещё один» (primary) и «На главную» (outline).
+     Данные — пример из макета; ссылки пока заглушки.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="py-10 xl:pt-24 xl:pb-30" aria-labelledby="cert-paid-title">
+  <div class="container-page">
+    <div class="mx-auto flex w-full max-w-160 flex-col items-center gap-5 rounded-3xl border border-line bg-surface px-5 pt-10 pb-8 xl:px-12">
+      <span class="flex size-16 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-accent-deep" aria-hidden="true">
+        <svg class="size-7.5"><use href="#i-cert-success-30"/></svg>
+      </span>
+
+      <h1 class="text-center font-display text-[34px]/[40px] font-normal text-ink xl:text-[44px]/[50px]" id="cert-paid-title">Сертификат оплачен</h1>
+
+      <!-- Превью сертификата: оформление «День рождения» -->
+      <div class="relative isolate flex h-53 w-full max-w-83.75 flex-col justify-between overflow-hidden rounded-lg bg-(image:--gradient-cert-birthday) px-5 pt-5 pb-4.5 text-surface">
+        <img class="pointer-events-none absolute top-[-14%] right-0 -z-10 h-[94%] w-auto" src="assets/cert-pattern-birthday.svg" alt="" loading="lazy">
+        <div class="flex items-center justify-between gap-4">
+          <img class="h-6.25 w-auto" src="assets/gift-wordmark.svg" width="67" height="25" alt="" loading="lazy">
+          <span class="font-body text-[13px]/[18px] font-semibold text-surface/85">Подарочный сертификат</span>
+        </div>
+        <p class="font-display text-[44px]/[48px]">5 000 ₽</p>
+        <div class="flex flex-col gap-0.5">
+          <p class="text-[16px]/[22px] font-semibold">Для Анны</p>
+          <p class="text-[14px]/[19px] text-surface/90">С днём рождения! Пусть этот день будет только для тебя</p>
+          <p class="text-[12px]/[16px] text-surface/75">Действует 12 месяцев · на все услуги студии</p>
+        </div>
+      </div>
+
+      <dl class="w-full">
+        <div class="flex items-center gap-4 border-t border-line py-3">
+          <dt class="w-45 shrink-0 text-[16px]/[24px] text-ink">Сумма</dt>
+          <dd class="text-[17px]/[24px] font-semibold text-ink">5 000 ₽</dd>
+        </div>
+        <div class="flex items-center gap-4 border-t border-line py-3">
+          <dt class="w-45 shrink-0 text-[16px]/[24px] text-ink">Кому</dt>
+          <dd class="text-[17px]/[24px] font-semibold text-ink">Анне, anna@mail.ru</dd>
+        </div>
+        <div class="flex items-center gap-4 border-t border-line py-3">
+          <dt class="w-45 shrink-0 text-[16px]/[24px] text-ink">Когда отправим</dt>
+          <dd class="text-[17px]/[24px] font-semibold text-ink">31 декабря в 10:00, время Екатеринбурга</dd>
+        </div>
+      </dl>
+
+      <p class="w-full text-[16px]/[24px] text-ink">Чек и копия сертификата уже на olga@mail.ru</p>
+
+      <div class="flex w-full flex-col gap-3 xl:flex-row xl:gap-3">
+        <a class="btn btn--primary btn--cta w-full xl:flex-1 xl:[--btn-h:56px]" href="#">
+          Купить ещё один
+          <span class="btn__icon ms-auto xl:ms-0" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-gift"/></svg></span>
+        </a>
+        <a class="btn btn--outline w-full xl:flex-1 xl:[--btn-h:56px]" href="index.html">На главную</a>
+      </div>
+    </div>
+  </div>
+</section>

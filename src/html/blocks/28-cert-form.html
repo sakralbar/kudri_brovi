@@ -1,0 +1,406 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 28. «Оформление сертификата» — desktop 318:2434 / mobile 314:161.
+     Подробности геометрии и все состояния — plans/PLAN-sertifikaty.md (п. 4).
+     Состояния собирает src/js/cert-form.js: плитки суммы (aria-pressed),
+     «Другая сумма» → поле цифр, оформление, «Кому дарим», «Когда отправить»
+     («Сейчас» скрывает дату/время), валидация, календарь (месяц/год),
+     живое превью, строка итога, липкая панель оплаты на мобиле.
+     Флаги скрытия (по умолчанию выключены): data-cert-no-design,
+     data-cert-no-custom-amount — нумерация и подзаголовок пересчитываются.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="bg-(image:--gradient-cert-form) pb-14 xl:bg-(image:--gradient-cert-form-desktop) xl:pb-0 xl:pt-24"
+  id="oformlenie" aria-labelledby="cert-form-title" data-cert-form>
+  <div class="container-page">
+    <h2 class="h2" id="cert-form-title">Оформление сертификата</h2>
+
+    <div class="mt-4 flex flex-col gap-4 xl:mt-6 xl:flex-row xl:items-start xl:gap-10">
+      <!-- ── Шаги ─────────────────────────────────────────────── -->
+      <div class="flex min-w-0 flex-1 flex-col gap-4 xl:gap-5">
+        <p class="text-[16px]/[24px] text-ink xl:hidden" data-cert-subtitle>
+          Пять шагов, около двух минут. Картинка ниже меняется по мере заполнения — так её увидит получательница.
+        </p>
+
+        <!-- Превью над шагами — только на мобиле -->
+        <div class="relative isolate flex h-53 w-full max-w-83.75 flex-col justify-between overflow-hidden rounded-lg bg-(image:--gradient-cert-basic) px-5 pt-5 pb-4.5 text-surface xl:hidden"
+          data-cert-preview data-cert-design="basic">
+          <img class="pointer-events-none absolute top-[-14%] right-0 -z-10 h-[94%] w-auto" src="assets/cert-pattern-basic.svg" alt="" loading="lazy" data-cert-pattern>
+          <div class="flex items-center justify-between gap-4">
+            <img class="h-6.25 w-auto" src="assets/gift-wordmark.svg" width="104" height="38" alt="" loading="lazy">
+            <span class="font-body text-[15.5px]/[21px] font-semibold text-surface/85">Подарочный сертификат</span>
+          </div>
+          <p class="font-display text-[44px]/[48px]" data-cert-preview-amount>5 000 ₽</p>
+          <div class="flex flex-col gap-0.75">
+            <p class="text-[19px]/[26px] font-semibold" data-cert-preview-recipient>Для Анны</p>
+            <p class="hidden text-[16.7px]/[22.7px] text-surface/90" data-cert-preview-greeting>С днём рождения! Пусть этот день будет только для тебя</p>
+            <p class="text-[14.3px]/[19px] text-surface/75">Действует 12 месяцев · на все услуги студии</p>
+          </div>
+        </div>
+
+        <!-- Шаг 1. Сумма -->
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="amount">
+          <div class="flex items-center gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>1</span>
+            <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Сумма</h3>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6 xl:gap-2.5" data-cert-amounts>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="2000" aria-pressed="false">2 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="3000" aria-pressed="false">3 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="4000" aria-pressed="false">4 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="5000" aria-pressed="false">5 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="8000" aria-pressed="false">8 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="10000" aria-pressed="false">10 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="12000" aria-pressed="false">12 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="15000" aria-pressed="false">15 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="20000" aria-pressed="false">20 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="25000" aria-pressed="false">25 000 ₽</button>
+            <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="30000" aria-pressed="false">30 000 ₽</button>
+            <button class="h-14 rounded-2xl border border-dashed border-chip-line bg-surface px-3 text-[15px]/[20px] font-semibold text-accent transition-colors hover:border-accent aria-pressed:border-solid aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-amount-custom aria-pressed="false">Другая сумма</button>
+          </div>
+
+          <!-- Поле своей суммы: показывается вместо плитки «Другая сумма» -->
+          <div class="hidden" data-cert-custom-wrap>
+            <label class="flex flex-col gap-2" for="cert-amount-custom">
+              <span class="text-[16px]/[22px] font-semibold text-ink">Своя сумма, ₽</span>
+              <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink focus:border-accent xl:max-w-48" id="cert-amount-custom" type="text" inputmode="numeric" autocomplete="off" placeholder="Например, 7500" data-cert-amount-input aria-invalid="false">
+            </label>
+            <p class="hidden text-[16px]/[22px] text-yandex" data-cert-custom-error>Введите сумму цифрами</p>
+          </div>
+        </div>
+
+        <!-- Шаг 2. Оформление -->
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="design">
+          <div class="flex items-center gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>2</span>
+            <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Оформление</h3>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4" data-cert-designs>
+            <button class="group flex flex-col gap-2 text-left" type="button" data-cert-design-btn="basic" aria-pressed="false">
+              <span class="block rounded-2xl border border-line p-0.75 group-aria-pressed:border-2 group-aria-pressed:border-accent">
+                <span class="relative isolate flex aspect-158/100 flex-col justify-between overflow-hidden rounded-[9px] bg-(image:--gradient-cert-basic) p-2.5 text-surface">
+                  <img class="pointer-events-none absolute right-0 top-[-14%] -z-10 h-[94%] w-auto" src="assets/cert-pattern-basic.svg" alt="" loading="lazy">
+                  <span class="font-body text-[6.1px]/[8.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+                  <span class="font-display text-[20.75px]/[22.6px]">5 000 ₽</span>
+                  <span class="flex flex-col">
+                    <span class="text-[7.55px]/[10.4px] font-semibold">Для Анны</span>
+                    <span class="text-[5.66px]/[7.5px] text-surface/75">Действует 12 месяцев · на все услуги студии</span>
+                  </span>
+                </span>
+              </span>
+              <span class="text-[16px]/[22px] text-ink-soft group-aria-pressed:font-semibold group-aria-pressed:text-ink">Без повода</span>
+            </button>
+
+            <button class="group flex flex-col gap-2 text-left" type="button" data-cert-design-btn="birthday" aria-pressed="false">
+              <span class="block rounded-2xl border border-line p-0.75 group-aria-pressed:border-2 group-aria-pressed:border-accent">
+                <span class="relative isolate flex aspect-158/100 flex-col justify-between overflow-hidden rounded-[9px] bg-(image:--gradient-cert-birthday) p-2.5 text-surface">
+                  <img class="pointer-events-none absolute right-0 top-[-14%] -z-10 h-[94%] w-auto" src="assets/cert-pattern-birthday.svg" alt="" loading="lazy">
+                  <span class="font-body text-[6.1px]/[8.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+                  <span class="font-display text-[20.75px]/[22.6px]">5 000 ₽</span>
+                  <span class="flex flex-col">
+                    <span class="text-[7.55px]/[10.4px] font-semibold">Для Анны</span>
+                    <span class="text-[5.66px]/[7.5px] text-surface/75">Действует 12 месяцев · на все услуги студии</span>
+                  </span>
+                </span>
+              </span>
+              <span class="text-[16px]/[22px] text-ink-soft group-aria-pressed:font-semibold group-aria-pressed:text-ink">День рождения</span>
+            </button>
+
+            <button class="group flex flex-col gap-2 text-left" type="button" data-cert-design-btn="newyear" aria-pressed="false">
+              <span class="block rounded-2xl border border-line p-0.75 group-aria-pressed:border-2 group-aria-pressed:border-accent">
+                <span class="relative isolate flex aspect-158/100 flex-col justify-between overflow-hidden rounded-[9px] bg-(image:--gradient-cert-newyear) p-2.5 text-surface">
+                  <img class="pointer-events-none absolute right-0 top-[-14%] -z-10 h-[94%] w-auto" src="assets/cert-pattern-newyear.svg" alt="" loading="lazy">
+                  <span class="font-body text-[6.1px]/[8.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+                  <span class="font-display text-[20.75px]/[22.6px]">5 000 ₽</span>
+                  <span class="flex flex-col">
+                    <span class="text-[7.55px]/[10.4px] font-semibold">Для Анны</span>
+                    <span class="text-[5.66px]/[7.5px] text-surface/75">Действует 12 месяцев · на все услуги студии</span>
+                  </span>
+                </span>
+              </span>
+              <span class="text-[16px]/[22px] text-ink-soft group-aria-pressed:font-semibold group-aria-pressed:text-ink">Новый год</span>
+            </button>
+
+            <button class="group flex flex-col gap-2 text-left" type="button" data-cert-design-btn="march8" aria-pressed="false">
+              <span class="block rounded-2xl border border-line p-0.75 group-aria-pressed:border-2 group-aria-pressed:border-accent">
+                <span class="relative isolate flex aspect-158/100 flex-col justify-between overflow-hidden rounded-[9px] bg-(image:--gradient-cert-march8) p-2.5 text-surface">
+                  <img class="pointer-events-none absolute right-0 top-[-14%] -z-10 h-[94%] w-auto" src="assets/cert-pattern-march8.svg" alt="" loading="lazy">
+                  <span class="font-body text-[6.1px]/[8.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+                  <span class="font-display text-[20.75px]/[22.6px]">5 000 ₽</span>
+                  <span class="flex flex-col">
+                    <span class="text-[7.55px]/[10.4px] font-semibold">Для Анны</span>
+                    <span class="text-[5.66px]/[7.5px] text-surface/75">Действует 12 месяцев · на все услуги студии</span>
+                  </span>
+                </span>
+              </span>
+              <span class="text-[16px]/[22px] text-ink-soft group-aria-pressed:font-semibold group-aria-pressed:text-ink">8 Марта</span>
+            </button>
+
+            <button class="group flex flex-col gap-2 text-left" type="button" data-cert-design-btn="feb14" aria-pressed="false">
+              <span class="block rounded-2xl border border-line p-0.75 group-aria-pressed:border-2 group-aria-pressed:border-accent">
+                <span class="relative isolate flex aspect-158/100 flex-col justify-between overflow-hidden rounded-[9px] bg-(image:--gradient-cert-feb14) p-2.5 text-surface">
+                  <img class="pointer-events-none absolute right-0 top-[-14%] -z-10 h-[94%] w-auto" src="assets/cert-pattern-feb14.svg" alt="" loading="lazy">
+                  <span class="font-body text-[6.1px]/[8.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+                  <span class="font-display text-[20.75px]/[22.6px]">5 000 ₽</span>
+                  <span class="flex flex-col">
+                    <span class="text-[7.55px]/[10.4px] font-semibold">Для Анны</span>
+                    <span class="text-[5.66px]/[7.5px] text-surface/75">Действует 12 месяцев · на все услуги студии</span>
+                  </span>
+                </span>
+              </span>
+              <span class="text-[16px]/[22px] text-ink-soft group-aria-pressed:font-semibold group-aria-pressed:text-ink">14 февраля</span>
+            </button>
+
+            <button class="group flex flex-col gap-2 text-left" type="button" data-cert-design-btn="mothersday" aria-pressed="false">
+              <span class="block rounded-2xl border border-line p-0.75 group-aria-pressed:border-2 group-aria-pressed:border-accent">
+                <span class="relative isolate flex aspect-158/100 flex-col justify-between overflow-hidden rounded-[9px] bg-(image:--gradient-cert-mothersday) p-2.5 text-surface">
+                  <img class="pointer-events-none absolute right-0 top-[-14%] -z-10 h-[94%] w-auto" src="assets/cert-pattern-mothersday.svg" alt="" loading="lazy">
+                  <span class="font-body text-[6.1px]/[8.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+                  <span class="font-display text-[20.75px]/[22.6px]">5 000 ₽</span>
+                  <span class="flex flex-col">
+                    <span class="text-[7.55px]/[10.4px] font-semibold">Для Анны</span>
+                    <span class="text-[5.66px]/[7.5px] text-surface/75">Действует 12 месяцев · на все услуги студии</span>
+                  </span>
+                </span>
+              </span>
+              <span class="text-[16px]/[22px] text-ink-soft group-aria-pressed:font-semibold group-aria-pressed:text-ink">День матери</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Шаг 3. Кому дарим -->
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="recipient">
+          <div class="flex items-center gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>3</span>
+            <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Кому дарим</h3>
+          </div>
+
+          <div class="grid gap-4 xl:grid-cols-2" role="radiogroup" aria-label="Кому дарим">
+            <button class="group flex items-start gap-3 rounded-2xl border border-chip-line bg-surface p-4 text-left transition-colors hover:border-accent aria-checked:border-2 aria-checked:border-accent" type="button" role="radio" aria-checked="true" data-cert-recipient-mode="to-recipient">
+              <span class="flex size-5.5 shrink-0 items-center justify-center rounded-pill border-[1.5px] border-[#B9A3A8] group-aria-checked:border-accent" aria-hidden="true">
+                <span class="size-2 rounded-pill bg-accent opacity-0 group-aria-checked:opacity-100"></span>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-[16px]/[22px] font-semibold text-ink">Получателю на почту</span>
+                <span class="text-[16px]/[22px] text-muted">Отправим письмо получательнице</span>
+              </span>
+            </button>
+
+            <button class="group flex items-start gap-3 rounded-2xl border border-chip-line bg-surface p-4 text-left transition-colors hover:border-accent aria-checked:border-2 aria-checked:border-accent" type="button" role="radio" aria-checked="false" data-cert-recipient-mode="to-me">
+              <span class="flex size-5.5 shrink-0 items-center justify-center rounded-pill border-[1.5px] border-[#B9A3A8] group-aria-checked:border-accent" aria-hidden="true">
+                <span class="size-2 rounded-pill bg-accent opacity-0 group-aria-checked:opacity-100"></span>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-[16px]/[22px] font-semibold text-ink">Мне на почту, вручу лично</span>
+                <span class="text-[16px]/[22px] text-muted">Пришлём вам — распечатаете или перешлёте</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Поля получателя: скрываются, когда выбрано «Мне на почту» -->
+          <div class="grid gap-4 xl:grid-cols-2" data-cert-recipient-fields>
+            <label class="flex flex-col gap-2">
+              <span class="text-[16px]/[22px] font-semibold text-ink">Имя получателя</span>
+              <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-recipient-name" name="recipient-name" type="text" autocomplete="off" placeholder="Например, Анна" data-cert-recipient-name aria-invalid="false">
+              <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="recipient-name">Укажите имя получателя</span>
+            </label>
+
+            <label class="flex flex-col gap-2">
+              <span class="text-[16px]/[22px] font-semibold text-ink">E-mail получателя</span>
+              <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-recipient-email" name="recipient-email" type="email" autocomplete="off" placeholder="name@mail.ru" data-cert-recipient-email aria-invalid="false">
+              <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="recipient-email">Проверьте e-mail: нужен формат name@mail.ru</span>
+            </label>
+          </div>
+
+          <!-- Поле «Имя на сертификате»: вместо полей получателя при «Мне на почту» -->
+          <label class="hidden flex-col gap-2" data-cert-self-name-wrap>
+            <span class="text-[16px]/[22px] font-semibold text-ink">Имя на сертификате</span>
+            <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex xl:max-w-85" id="cert-self-name" name="self-name" type="text" autocomplete="off" placeholder="Например, Анна" data-cert-self-name aria-invalid="false">
+            <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="self-name">Укажите имя</span>
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <span class="text-[16px]/[22px] font-semibold text-ink">
+              Текст поздравления <span class="font-normal text-muted">необязательно</span>
+            </span>
+            <span class="flex flex-col gap-2 rounded-[14px] border border-chip-line bg-surface px-4 pt-3.5 pb-3 focus-within:border-accent">
+              <textarea class="block w-full resize-none bg-transparent text-[16px]/[24px] text-ink placeholder:text-muted focus:outline-none" id="cert-greeting" name="greeting" rows="2" maxlength="200" placeholder="Несколько тёплых слов — их увидят на сертификате" data-cert-greeting></textarea>
+              <span class="text-right text-[16px]/[22px] text-muted" data-cert-counter>0 / 200</span>
+            </span>
+            <span class="text-[16px]/[22px] text-muted" data-cert-greeting-hint>До 200 знаков</span>
+          </label>
+        </div>
+
+        <!-- Шаг 4. Когда отправить -->
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="when">
+          <div class="flex items-center gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>4</span>
+            <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Когда отправить</h3>
+          </div>
+
+          <div class="grid gap-4 xl:grid-cols-2" role="radiogroup" aria-label="Когда отправить">
+            <button class="group flex items-center gap-3 rounded-2xl border border-chip-line bg-surface p-4 text-left transition-colors hover:border-accent aria-checked:border-2 aria-checked:border-accent" type="button" role="radio" aria-checked="false" data-cert-when-mode="now">
+              <span class="flex size-5.5 shrink-0 items-center justify-center rounded-pill border-[1.5px] border-[#B9A3A8] group-aria-checked:border-accent" aria-hidden="true">
+                <span class="size-2 rounded-pill bg-accent opacity-0 group-aria-checked:opacity-100"></span>
+              </span>
+              <span class="text-[16px]/[22px] font-semibold text-ink">Сейчас</span>
+            </button>
+
+            <button class="group flex items-center gap-3 rounded-2xl border border-chip-line bg-surface p-4 text-left transition-colors hover:border-accent aria-checked:border-2 aria-checked:border-accent" type="button" role="radio" aria-checked="true" data-cert-when-mode="later">
+              <span class="flex size-5.5 shrink-0 items-center justify-center rounded-pill border-[1.5px] border-[#B9A3A8] group-aria-checked:border-accent" aria-hidden="true">
+                <span class="size-2 rounded-pill bg-accent opacity-0 group-aria-checked:opacity-100"></span>
+              </span>
+              <span class="text-[16px]/[22px] font-semibold text-ink">В выбранный день и час</span>
+            </button>
+          </div>
+
+          <!-- Дата и время: при «Сейчас» скрываются -->
+          <div class="flex flex-col gap-4" data-cert-when-fields>
+            <div class="grid gap-4 xl:grid-cols-2">
+              <label class="flex flex-col gap-2">
+                <span class="text-[16px]/[22px] font-semibold text-ink">Дата</span>
+                <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-date" name="date" type="text" autocomplete="off" placeholder="Выберите дату" data-cert-date aria-invalid="false" readonly>
+                <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="date">Выберите дату отправки</span>
+              </label>
+
+              <label class="flex flex-col gap-2">
+                <span class="text-[16px]/[22px] font-semibold text-ink">Время</span>
+                <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-time" name="time" type="text" autocomplete="off" placeholder="Выберите время" data-cert-time aria-invalid="false" readonly>
+                <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="time">Выберите время отправки</span>
+              </label>
+            </div>
+
+            <!-- Календарь (инлайн, как в макете 317:1696) -->
+            <div class="hidden w-full flex-col gap-3 rounded-[18px] border border-line bg-surface p-3 xl:max-w-85" data-cert-calendar>
+              <div class="flex items-center justify-between gap-2">
+                <button class="flex size-11 shrink-0 items-center justify-center rounded-pill border border-chip-line text-accent transition-colors hover:border-accent" type="button" aria-label="Предыдущий месяц" data-cert-cal-prev>
+                  <svg class="size-4.5 rotate-180" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+                <span class="font-display text-[20px]/[24px] font-medium text-ink" data-cert-cal-label aria-live="polite">Декабрь 2026</span>
+                <button class="flex size-11 shrink-0 items-center justify-center rounded-pill border border-chip-line text-accent transition-colors hover:border-accent" type="button" aria-label="Следующий месяц" data-cert-cal-next>
+                  <svg class="size-4.5" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-7 gap-0.5 text-center text-[16px]/[20px] font-semibold text-ink" aria-hidden="true">
+                <span class="py-1">Пн</span><span class="py-1">Вт</span><span class="py-1">Ср</span><span class="py-1">Чт</span><span class="py-1">Пт</span><span class="py-1">Сб</span><span class="py-1">Вс</span>
+              </div>
+              <div class="grid grid-cols-7 gap-0.5" data-cert-cal-days></div>
+
+              <div class="flex flex-col gap-2">
+                <span class="text-[16px]/[22px] font-semibold text-ink" id="cert-slots-label">Время</span>
+                <div class="flex flex-wrap gap-2" role="group" aria-labelledby="cert-slots-label" data-cert-slots>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="09:00" aria-pressed="false">09:00</button>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="10:00" aria-pressed="false">10:00</button>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="11:00" aria-pressed="false">11:00</button>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="12:00" aria-pressed="false">12:00</button>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="14:00" aria-pressed="false">14:00</button>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="16:00" aria-pressed="false">16:00</button>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="18:00" aria-pressed="false">18:00</button>
+                  <button class="h-11 min-w-15.75 rounded-pill border border-chip-line bg-surface px-2 text-[16px]/[20px] font-semibold text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface" type="button" data-cert-slot="20:00" aria-pressed="false">20:00</button>
+                </div>
+              </div>
+
+              <p class="text-[16px]/[22px] text-muted">Время Екатеринбурга (UTC+5)</p>
+            </div>
+
+            <p class="text-[16px]/[22px] text-muted" data-cert-when-hint>Время Екатеринбурга</p>
+          </div>
+        </div>
+
+        <!-- Шаг 5. Ваши данные -->
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="sender">
+          <div class="flex items-center gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>5</span>
+            <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Ваши данные</h3>
+          </div>
+
+          <div class="grid gap-4 xl:grid-cols-3">
+            <label class="flex flex-col gap-2">
+              <span class="text-[16px]/[22px] font-semibold text-ink">Ваше имя</span>
+              <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-sender-name" name="sender-name" type="text" autocomplete="name" placeholder="Например, Анна" data-cert-sender-name aria-invalid="false">
+              <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="sender-name">Укажите имя</span>
+            </label>
+
+            <label class="flex flex-col gap-2">
+              <span class="text-[16px]/[22px] font-semibold text-ink">Ваш e-mail</span>
+              <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-sender-email" name="sender-email" type="email" autocomplete="email" placeholder="name@mail.ru" data-cert-sender-email aria-invalid="false">
+              <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="sender-email">Проверьте e-mail: нужен формат name@mail.ru</span>
+            </label>
+
+            <label class="flex flex-col gap-2">
+              <span class="text-[16px]/[22px] font-semibold text-ink">Телефон</span>
+              <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-sender-phone" name="sender-phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" data-cert-sender-phone aria-invalid="false">
+              <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="sender-phone">Введите телефон полностью</span>
+            </label>
+          </div>
+
+          <button class="group flex items-start gap-3 py-2.5 text-left" type="button" role="checkbox" aria-checked="false" data-cert-anonymous>
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#B9A3A8] bg-surface transition-colors group-aria-checked:border-accent group-aria-checked:bg-accent" aria-hidden="true">
+              <svg class="size-3 text-surface opacity-0 transition-opacity group-aria-checked:opacity-100"><use href="#i-cert-check-12"/></svg>
+            </span>
+            <span class="text-[16px]/[24px] text-ink">Отправить анонимно — получательница не увидит ваше имя</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Закреплённая колонка (десктоп) / «Итог» ───────────── -->
+      <aside class="flex flex-col gap-4 xl:sticky xl:top-40 xl:w-100 xl:shrink-0 xl:gap-5" aria-label="Итог заказа">
+        <!-- Превью на десктопе (на мобиле — своё, над шагами) -->
+        <div class="relative isolate hidden h-56.25 flex-col justify-between overflow-hidden rounded-3xl bg-(image:--gradient-cert-basic) px-6 pt-5 pb-4.5 text-surface xl:flex"
+          data-cert-preview data-cert-design="basic">
+          <img class="pointer-events-none absolute right-0 top-[-1%] -z-10 h-[112%] w-auto" src="assets/cert-pattern-basic.svg" alt="" loading="lazy" data-cert-pattern>
+          <div class="flex items-center justify-between gap-4">
+            <img class="h-7.5 w-auto" src="assets/gift-wordmark.svg" width="80" height="30" alt="" loading="lazy">
+            <span class="font-body text-[15.5px]/[21.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+          </div>
+          <p class="font-display text-[52.5px]/[57.3px]" data-cert-preview-amount>5 000 ₽</p>
+          <div class="flex flex-col gap-0.5">
+            <p class="text-[19.1px]/[26.3px] font-semibold" data-cert-preview-recipient>Для получательницы</p>
+            <p class="hidden text-[16.7px]/[22.7px] text-surface/90" data-cert-preview-greeting></p>
+            <p class="text-[14.3px]/[19.1px] text-surface/75">Действует 12 месяцев · на все услуги студии</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5 rounded-[22px] border border-line bg-surface p-5 pt-4 xl:rounded-3xl xl:p-6">
+          <p class="text-[16px]/[22px] font-semibold text-ink xl:text-[18px]/[26px]" data-cert-summary aria-live="polite">Выберите сумму — дальше покажем итог</p>
+
+          <button class="group flex items-start gap-3 py-2.5 text-left" type="button" role="checkbox" aria-checked="false" data-cert-consent>
+            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#B9A3A8] bg-surface transition-colors group-aria-checked:border-accent group-aria-checked:bg-accent" aria-hidden="true">
+              <svg class="size-3 text-surface opacity-0 transition-opacity group-aria-checked:opacity-100"><use href="#i-cert-check-12"/></svg>
+            </span>
+            <span class="text-[16px]/[24px] text-ink">Даю согласие на обработку персональных данных</span>
+          </button>
+          <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="consent">Отметьте согласие на обработку данных</span>
+
+          <p class="text-[16px]/[24px] font-semibold text-ink">Сертификат действует год и возврату не подлежит</p>
+
+          <a class="btn btn--primary btn--cta mt-1 w-full xl:[--btn-h:56px] xl:pl-6 xl:pr-1.5" href="#" data-cert-pay aria-disabled="true">
+            Перейти к оплате
+            <span class="btn__icon ms-auto xl:ms-0" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-card"/></svg></span>
+          </a>
+
+          <p class="text-[16px]/[24px] text-ink">Оплата картой или через СБП. Чек придёт на ваш e-mail</p>
+        </div>
+
+        <p class="text-[16px]/[24px] text-ink">Нужен сертификат в конверте? Его можно купить в студии</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Липкая панель оплаты (мобайл): только когда сумма выбрана -->
+  <aside class="fixed inset-x-0 bottom-0 z-45 xl:hidden" data-cert-paybar aria-label="Оплата сертификата" hidden>
+    <div class="border-t border-line bg-surface/92 shadow-float backdrop-blur-sheet">
+      <div class="container-page flex items-center justify-between gap-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5">
+        <span class="flex min-w-0 flex-col">
+          <span class="font-display text-[28px]/[29px] text-ink" data-cert-paybar-amount>5 000 ₽</span>
+          <span class="text-[16px]/[22px] text-muted">сертификат</span>
+        </span>
+        <a class="btn btn--primary btn--cta min-w-58 shrink-0 [--btn-h:55px]" href="#" data-cert-pay-bar aria-disabled="true">
+          Перейти к оплате
+          <span class="btn__icon" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-card"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </aside>
+</section>

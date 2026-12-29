@@ -1,0 +1,48 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Блок 2c. Breadcrumbs страницы «Подарочные сертификаты» —
+     desktop 318:2342 / mobile 313:155 (в макете на мобилке крошки лежат
+     внутри hero и всего в два уровня).
+     По решению заказчика — три уровня на всех ширинах:
+     Главная → Аппаратная косметология → Подарочные сертификаты.
+     Полоса 60 px на десктопе (min-h-header), на мобиле 44 px одной
+     строкой со скроллом (как блоки 2 / 2s). Текущая страница — не ссылка,
+     aria-current="page"; разделитель — svg-шеврон; микроразметка
+     BreadcrumbList. «Аппаратная косметология» — пока заглушка раздела
+     (ведёт на шаблон страницы раздела okrashivanie-volos.html).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<nav aria-label="Хлебные крошки">
+  <div class="container-page">
+    <ol
+      class="-mx-5 flex min-h-11 flex-nowrap items-center gap-1 overflow-x-auto px-4 whitespace-nowrap scrollbar-none [&::-webkit-scrollbar]:hidden lg:mx-0 lg:min-h-header lg:overflow-visible lg:gap-2.5 lg:px-0"
+      itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li class="flex shrink-0 items-center gap-1 lg:gap-2.5" itemprop="itemListElement" itemscope
+        itemtype="https://schema.org/ListItem">
+        <a class="font-normal text-muted transition-colors hover:text-accent-deep" href="index.html" itemprop="item">
+          <span itemprop="name">Главная</span>
+        </a>
+        <meta itemprop="position" content="1">
+      </li>
+
+      <li class="flex shrink-0 items-center gap-1 lg:gap-2.5" itemprop="itemListElement" itemscope
+        itemtype="https://schema.org/ListItem">
+        <svg class="size-3.5 shrink-0 text-chevron" aria-hidden="true">
+          <use href="#i-chevron-right" />
+        </svg>
+        <!-- раздел: пока заготовка страницы шаблона раздела (src/html/pages/okrashivanie-volos.html) -->
+        <a class="font-normal text-muted transition-colors hover:text-accent-deep" href="okrashivanie-volos.html" itemprop="item">
+          <span itemprop="name">Аппаратная косметология</span>
+        </a>
+        <meta itemprop="position" content="2">
+      </li>
+
+      <li class="flex shrink-0 items-center gap-1 lg:gap-2.5" itemprop="itemListElement" itemscope
+        itemtype="https://schema.org/ListItem">
+        <svg class="size-3.5 shrink-0 text-chevron" aria-hidden="true">
+          <use href="#i-chevron-right" />
+        </svg>
+        <span class="font-normal text-ink" itemprop="name" aria-current="page">Подарочные сертификаты</span>
+        <meta itemprop="position" content="3">
+      </li>
+    </ol>
+  </div>
+</nav>

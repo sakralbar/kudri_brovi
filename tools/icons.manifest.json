@@ -1,5 +1,5 @@
 {
-  "comment": "Иконки страницы HydraFacial: имя → узел макета maket_kudri-brovi.fig. Пересобрать: python3 tools/figma-icons.py",
+  "comment": "Иконки страниц проекта (HydraFacial, Окрашивание волос, Сертификаты): имя → узел макета maket_kudri-brovi.fig. Пересобрать: python3 tools/figma-icons.py",
   "icons": [
     {
       "name": "chevron-down",
@@ -510,6 +510,78 @@
       "node": "363:8268",
       "section": "hero-section",
       "note": "иконка палитры в строке «консультация и тест-прядь» стат-панели hero страницы раздела (22×22)"
+    },
+    {
+      "name": "cert-gift",
+      "node": "314:158",
+      "section": "cert-hero",
+      "note": "иконка-подарок в кнопке «Выбрать сертификат» на странице «Сертификаты» (18×18)"
+    },
+    {
+      "name": "cert-card",
+      "node": "318:2765",
+      "section": "cert-form",
+      "note": "иконка банковской карты в кнопке «Перейти к оплате» (18×18)"
+    },
+    {
+      "name": "cert-arrow-16",
+      "node": "336:2856",
+      "section": "cert-ideas",
+      "note": "стрелка в чипах направлений блока «На что хватит сертификата» (16×16)"
+    },
+    {
+      "name": "cert-gifts-30",
+      "node": "340:2815",
+      "section": "cert-companies",
+      "note": "иконка подарков в плашке «Сертификаты для компаний» (30×30, белая)"
+    },
+    {
+      "name": "cert-fact-sum",
+      "node": "318:2361",
+      "section": "cert-hero",
+      "note": "иконка факта «от 2 000 до 30 000 ₽» в hero страницы «Сертификаты» (22×22)"
+    },
+    {
+      "name": "cert-fact-year",
+      "node": "318:2365",
+      "section": "cert-hero",
+      "note": "иконка факта «действует год» в hero страницы «Сертификаты» (22×22)"
+    },
+    {
+      "name": "cert-fact-services",
+      "node": "318:2370",
+      "section": "cert-hero",
+      "note": "иконка факта «на все услуги» в hero страницы «Сертификаты» (22×22)"
+    },
+    {
+      "name": "cert-pin-22",
+      "node": "320:2659",
+      "section": "cert-about",
+      "note": "пин адреса в блоке «О студии Kudri Brovi» (22×22)"
+    },
+    {
+      "name": "cert-term-check",
+      "node": "320:2681",
+      "section": "cert-terms",
+      "note": "галочка пункта в блоке «Условия» (32×32)"
+    },
+    {
+      "name": "cert-check-12",
+      "node": "311:215",
+      "section": "cert-form",
+      "note": "галочка отмеченного чекбокса в форме оформления сертификата (12×9)"
+    },
+    {
+      "name": "cert-success-30",
+      "node": "322:2889",
+      "section": "cert-paid",
+      "note": "галочка в круге на странице «Сертификат оплачен» (30×30)"
+    },
+    {
+      "name": "cert-error-30",
+      "node": "322:3099",
+      "section": "cert-failed",
+      "note": "иконка ошибки на странице «Оплата не прошла» (30×30)"
     }
   ]
 }

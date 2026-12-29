@@ -712,7 +712,8 @@
             </div>
             <div class="flex items-center gap-3 py-2 xl:gap-2.5 xl:border-l xl:px-5 xl:py-4">
               <svg class="size-5.5 shrink-0 text-accent" aria-hidden="true"><use href="#i-cert-fact-services"/></svg>
-              <span class="text-[17px]/[24px] font-semibold whitespace-nowrap text-ink xl:text-[16px]/[22px]">на все услуги</span>
+              <!-- в макете на мобиле «на все услуги студии», на десктопе короче — в 616 px не влезает -->
+              <span class="text-[17px]/[24px] font-semibold whitespace-nowrap text-ink xl:text-[16px]/[22px]"><span class="xl:hidden">на все услуги студии</span><span class="hidden xl:inline">на все услуги</span></span>
             </div>
           </div>
 

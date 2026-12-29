@@ -56,6 +56,11 @@
     submitAttempted: false,
   };
 
+  // демо-текст превью, пока поля не заполнены — как в главном фрейме макета
+  // (314:161 / 318:2434): «Для Анны» и поздравление
+  const SAMPLE_RECIPIENT = 'Для Анны';
+  const SAMPLE_GREETING = 'С днём рождения! Пусть этот день будет только для тебя';
+
   const money = (value) => `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₽`;
   const digits = (value) => (value.match(/\d+/g) || []).join('');
   const formatDate = (date) => `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
@@ -401,12 +406,9 @@
       const amount = preview.querySelector('[data-cert-preview-amount]');
       if (amount) amount.textContent = hasAmount ? money(state.amount) : '5 000 ₽';
       const recipient = preview.querySelector('[data-cert-preview-recipient]');
-      if (recipient) recipient.textContent = recipientName ? `Для ${ofName(recipientName)}` : 'Для получателя';
+      if (recipient) recipient.textContent = recipientName ? `Для ${ofName(recipientName)}` : SAMPLE_RECIPIENT;
       const note = preview.querySelector('[data-cert-preview-greeting]');
-      if (note) {
-        note.textContent = state.greeting;
-        note.classList.toggle('hidden', state.greeting === '');
-      }
+      if (note) note.textContent = state.greeting || SAMPLE_GREETING;
     });
 
     if (paybarAmount) paybarAmount.textContent = money(state.amount || 0);

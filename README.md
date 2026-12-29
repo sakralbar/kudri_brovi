@@ -107,6 +107,20 @@ npm run classes:check   # node tools/check-classes.mjs: src/html → canonicaliz
 - пример: «Купить ещё один» (`btn btn--primary btn--cta w-full xl:flex-1`), «Перейти к оплате»
   (`btn btn--primary btn--cta w-full`), CTA в hero (`btn btn--primary btn--cta btn--lg w-full xl:w-auto`).
 
+### Кнопка на всю ширину на мобиле: текст слева
+
+В макетах вторичные кнопки на всю ширину (`--secondary`, `--outline`) на мобиле набраны
+**по левому краю** (`align=LEFT`, паддинг 24), а с `lg` — по центру. Поэтому у таких кнопок
+пишем `justify-start lg:justify-center`:
+
+```html
+<a class="btn btn--secondary justify-start lg:justify-center w-full xl:w-auto xl:px-7.5 xl:[--btn-h:60px]">Задать вопрос</a>
+```
+
+Так уже сделано в блоках 3, 16 (все три копии FAQ), 17 (карта) и 27 (hero сертификатов).
+Исключение — «На главную» на странице «Сертификат оплачен»: в макете `322:2656` она
+`align=CENT` и на мобиле, поэтому без `justify-start`.
+
 ## Быстрый старт
 
 ```bash

@@ -5856,8 +5856,10 @@
     font-weight: 400;
     font-size: 40px;
     line-height: 1.04;
-    letter-spacing: -0.035em;
     color: var(--color-ink);
+    @media (max-width: 1023.98px) {
+      letter-spacing: -0.035em;
+    }
     @media (min-width: 1024px) {
       font-size: 72px;
       line-height: 73.4px;

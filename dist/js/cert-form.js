@@ -85,7 +85,7 @@
     if (subtitle) {
       const words = ['', 'Один', 'Два', 'Три', 'Четыре', 'Пять', 'Шесть'];
       const word = words[steps.length] || String(steps.length);
-      subtitle.textContent = `${word} ${steps.length === 1 ? 'шаг' : 'шага'}, около двух минут. Картинка ниже меняется по мере заполнения — так её увидит получательница.`;
+      subtitle.textContent = `${word} ${steps.length === 1 ? 'шаг' : 'шага'}, около двух минут. Картинка ниже меняется по мере заполнения — так её увидит получатель.`;
     }
   };
   syncSteps();
@@ -401,7 +401,7 @@
       const amount = preview.querySelector('[data-cert-preview-amount]');
       if (amount) amount.textContent = hasAmount ? money(state.amount) : '5 000 ₽';
       const recipient = preview.querySelector('[data-cert-preview-recipient]');
-      if (recipient) recipient.textContent = recipientName ? `Для ${ofName(recipientName)}` : 'Для получательницы';
+      if (recipient) recipient.textContent = recipientName ? `Для ${ofName(recipientName)}` : 'Для получателя';
       const note = preview.querySelector('[data-cert-preview-greeting]');
       if (note) {
         note.textContent = state.greeting;

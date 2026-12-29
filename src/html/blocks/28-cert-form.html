@@ -13,7 +13,7 @@
   <div class="container-page">
     <h2 class="h2" id="cert-form-title">Оформление сертификата</h2>
 
-    <div class="mt-4 flex flex-col gap-4 xl:mt-6 xl:flex-row xl:items-start xl:gap-10">
+    <div class="mt-4 flex flex-col gap-4 xl:mt-10 xl:flex-row xl:items-start xl:gap-10">
       <!-- ── Шаги ─────────────────────────────────────────────── -->
       <div class="flex min-w-0 flex-1 flex-col gap-4 xl:gap-5">
         <p class="text-[16px]/[24px] text-ink xl:hidden" data-cert-subtitle>
@@ -26,24 +26,24 @@
           <img class="pointer-events-none absolute top-[-14%] right-0 -z-10 h-[94%] w-auto" src="assets/cert-pattern-basic.svg" alt="" loading="lazy" data-cert-pattern>
           <div class="flex items-center justify-between gap-4">
             <img class="h-6.25 w-auto" src="assets/gift-wordmark.svg" width="104" height="38" alt="" loading="lazy">
-            <span class="font-body text-[15.5px]/[21px] font-semibold text-surface/85">Подарочный сертификат</span>
+            <span class="font-body text-[13px]/[18px] font-semibold text-surface/85">Подарочный сертификат</span>
           </div>
           <p class="font-display text-[44px]/[48px]" data-cert-preview-amount>5 000 ₽</p>
-          <div class="flex flex-col gap-0.75">
-            <p class="text-[19px]/[26px] font-semibold" data-cert-preview-recipient>Для Анны</p>
-            <p class="hidden text-[16.7px]/[22.7px] text-surface/90" data-cert-preview-greeting>С днём рождения! Пусть этот день будет только для тебя</p>
-            <p class="text-[14.3px]/[19px] text-surface/75">Действует 12 месяцев · на все услуги студии</p>
+          <div class="flex flex-col gap-0.5">
+            <p class="text-[16px]/[22px] font-semibold" data-cert-preview-recipient>Для Анны</p>
+            <p class="hidden text-[14px]/[19px] text-surface/90" data-cert-preview-greeting>С днём рождения! Пусть этот день будет только для тебя</p>
+            <p class="text-[12px]/[16px] text-surface/75">Действует 12 месяцев · на все услуги студии</p>
           </div>
         </div>
 
         <!-- Шаг 1. Сумма -->
-        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="amount">
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line px-4 pt-5 pb-5 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="amount">
           <div class="flex items-center gap-3">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>1</span>
             <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Сумма</h3>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6 xl:gap-2.5" data-cert-amounts>
+          <div class="grid grid-cols-3 gap-2 md:grid-cols-4 xl:gap-2.5 min-[1440px]:grid-cols-6" data-cert-amounts>
             <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="2000" aria-pressed="false">2 000 ₽</button>
             <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="3000" aria-pressed="false">3 000 ₽</button>
             <button class="h-14 whitespace-nowrap rounded-2xl border border-chip-line bg-surface px-1 font-display text-[17px]/[20px] font-medium text-ink transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface xl:text-[19px]/[24px]" type="button" data-cert-amount="4000" aria-pressed="false">4 000 ₽</button>
@@ -69,13 +69,13 @@
         </div>
 
         <!-- Шаг 2. Оформление -->
-        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="design">
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line px-4 pt-5 pb-5 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="design">
           <div class="flex items-center gap-3">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>2</span>
             <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Оформление</h3>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4" data-cert-designs>
+          <div class="grid grid-cols-2 gap-3 md:grid-cols-3 min-[1440px]:grid-cols-4 min-[1440px]:gap-y-4" data-cert-designs>
             <button class="group flex flex-col gap-2 text-left" type="button" data-cert-design-btn="basic" aria-pressed="false">
               <span class="block rounded-2xl border border-line p-0.75 group-aria-pressed:border-2 group-aria-pressed:border-accent">
                 <span class="relative isolate flex aspect-158/100 flex-col justify-between overflow-hidden rounded-[9px] bg-(image:--gradient-cert-basic) p-2.5 text-surface">
@@ -169,7 +169,7 @@
         </div>
 
         <!-- Шаг 3. Кому дарим -->
-        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="recipient">
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line px-4 pt-5 pb-5 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="recipient">
           <div class="flex items-center gap-3">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>3</span>
             <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Кому дарим</h3>
@@ -224,7 +224,7 @@
               Текст поздравления <span class="font-normal text-muted">необязательно</span>
             </span>
             <span class="flex flex-col gap-2 rounded-[14px] border border-chip-line bg-surface px-4 pt-3.5 pb-3 focus-within:border-accent">
-              <textarea class="block w-full resize-none bg-transparent text-[16px]/[24px] text-ink placeholder:text-muted focus:outline-none" id="cert-greeting" name="greeting" rows="2" maxlength="200" placeholder="Несколько тёплых слов — их увидят на сертификате" data-cert-greeting></textarea>
+              <textarea class="block h-12 w-full resize-none bg-transparent xl:h-6 text-[16px]/[24px] text-ink placeholder:text-muted focus:outline-none" id="cert-greeting" name="greeting" rows="2" maxlength="200" placeholder="Несколько тёплых слов — их увидят на сертификате" data-cert-greeting></textarea>
               <span class="text-right text-[16px]/[22px] text-muted" data-cert-counter>0 / 200</span>
             </span>
             <span class="text-[16px]/[22px] text-muted" data-cert-greeting-hint>До 200 знаков</span>
@@ -232,7 +232,7 @@
         </div>
 
         <!-- Шаг 4. Когда отправить -->
-        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="when">
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line px-4 pt-5 pb-5 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="when">
           <div class="flex items-center gap-3">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>4</span>
             <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Когда отправить</h3>
@@ -255,8 +255,8 @@
           </div>
 
           <!-- Дата и время: при «Сейчас» скрываются -->
-          <div class="flex flex-col gap-4" data-cert-when-fields>
-            <div class="grid gap-4 xl:grid-cols-2">
+          <div class="flex flex-col gap-4 xl:gap-5" data-cert-when-fields>
+            <div class="grid grid-cols-[minmax(0,1fr)_96px] gap-3 xl:grid-cols-2 xl:gap-4">
               <label class="flex flex-col gap-2">
                 <span class="text-[16px]/[22px] font-semibold text-ink">Дата</span>
                 <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-date" name="date" type="text" autocomplete="off" placeholder="Выберите дату" data-cert-date aria-invalid="false" readonly>
@@ -265,7 +265,7 @@
 
               <label class="flex flex-col gap-2">
                 <span class="text-[16px]/[22px] font-semibold text-ink">Время</span>
-                <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-time" name="time" type="text" autocomplete="off" placeholder="Выберите время" data-cert-time aria-invalid="false" readonly>
+                <input class="h-13 w-full rounded-[14px] border border-chip-line bg-surface px-4 text-[16px]/[22px] text-ink placeholder:text-muted focus:border-accent aria-invalid:border-2 aria-invalid:border-yandex" id="cert-time" name="time" type="text" autocomplete="off" placeholder="чч:мм" data-cert-time aria-invalid="false" readonly>
                 <span class="hidden text-[16px]/[22px] text-yandex" data-cert-error="time">Выберите время отправки</span>
               </label>
             </div>
@@ -309,7 +309,7 @@
         </div>
 
         <!-- Шаг 5. Ваши данные -->
-        <div class="flex flex-col gap-4 rounded-[22px] border border-line p-5 pt-4 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="sender">
+        <div class="flex flex-col gap-4 rounded-[22px] border border-line px-4 pt-5 pb-5 xl:gap-5 xl:rounded-3xl xl:p-7" data-cert-step="sender">
           <div class="flex items-center gap-3">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-accent/14 text-[16px]/[22px] font-semibold text-accent-deep" aria-hidden="true" data-cert-step-number>5</span>
             <h3 class="font-display text-[24px]/[29px] font-medium text-ink" data-cert-step-title>Ваши данные</h3>
@@ -336,7 +336,7 @@
           </div>
 
           <button class="group flex items-start gap-3 py-2.5 text-left" type="button" role="checkbox" aria-checked="false" data-cert-anonymous>
-            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#B9A3A8] bg-surface transition-colors group-aria-checked:border-accent group-aria-checked:bg-accent" aria-hidden="true">
+            <span class="flex size-6 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#B9A3A8] bg-surface transition-colors group-aria-checked:border-accent group-aria-checked:bg-accent" aria-hidden="true">
               <svg class="size-3 text-surface opacity-0 transition-opacity group-aria-checked:opacity-100"><use href="#i-cert-check-12"/></svg>
             </span>
             <span class="text-[16px]/[24px] text-ink">Отправить анонимно — получатель не увидит ваше имя</span>
@@ -346,24 +346,24 @@
 
       <!-- ── Закреплённая колонка (десктоп) / «Итог» ───────────── -->
       <aside class="flex flex-col gap-4 xl:sticky xl:top-40 xl:w-100 xl:shrink-0 xl:gap-5" aria-label="Итог заказа">
-        <!-- Превью на десктопе (на мобиле — своё, над шагами) -->
-        <div class="relative isolate hidden h-56.25 flex-col justify-between overflow-hidden rounded-3xl bg-(image:--gradient-cert-basic) px-6 pt-5 pb-4.5 text-surface xl:flex"
+        <!-- Превью: на десктопе в закреплённой колонке, на мобиле — перед «Итогом» (как в макете 314:471) -->
+        <div class="relative isolate flex h-53 flex-col justify-between overflow-hidden rounded-lg bg-(image:--gradient-cert-basic) px-5 pt-5 pb-4.5 text-surface xl:h-56.25 xl:rounded-3xl xl:px-6"
           data-cert-preview data-cert-design="basic">
-          <img class="pointer-events-none absolute right-0 top-[-1%] -z-10 h-[112%] w-auto" src="assets/cert-pattern-basic.svg" alt="" loading="lazy" data-cert-pattern>
+          <img class="pointer-events-none absolute top-[-14%] right-0 -z-10 h-[94%] w-auto xl:top-[-1%] xl:h-[112%]" src="assets/cert-pattern-basic.svg" alt="" loading="lazy" data-cert-pattern>
           <div class="flex items-center justify-between gap-4">
-            <img class="h-7.5 w-auto" src="assets/gift-wordmark.svg" width="80" height="30" alt="" loading="lazy">
-            <span class="font-body text-[15.5px]/[21.5px] font-semibold text-surface/85">Подарочный сертификат</span>
+            <img class="h-6.25 w-auto xl:h-7.5" src="assets/gift-wordmark.svg" width="80" height="30" alt="" loading="lazy">
+            <span class="font-body text-[13px]/[18px] font-semibold text-surface/85 xl:text-[15.5px]/[21.5px]">Подарочный сертификат</span>
           </div>
-          <p class="font-display text-[52.5px]/[57.3px]" data-cert-preview-amount>5 000 ₽</p>
+          <p class="font-display text-[44px]/[48px] xl:text-[52.5px]/[57.3px]" data-cert-preview-amount>5 000 ₽</p>
           <div class="flex flex-col gap-0.5">
-            <p class="text-[19.1px]/[26.3px] font-semibold" data-cert-preview-recipient>Для получателя</p>
-            <p class="hidden text-[16.7px]/[22.7px] text-surface/90" data-cert-preview-greeting></p>
-            <p class="text-[14.3px]/[19.1px] text-surface/75">Действует 12 месяцев · на все услуги студии</p>
+            <p class="text-[16px]/[22px] font-semibold xl:text-[19.1px]/[26.3px]" data-cert-preview-recipient>Для получателя</p>
+            <p class="hidden text-[14px]/[19px] text-surface/90 xl:text-[16.7px]/[22.7px]" data-cert-preview-greeting></p>
+            <p class="text-[12px]/[16px] text-surface/75 xl:text-[14.3px]/[19.1px]">Действует 12 месяцев · на все услуги студии</p>
           </div>
         </div>
 
-        <div class="flex flex-col gap-2.5 rounded-[22px] border border-line bg-surface p-5 pt-4 xl:rounded-3xl xl:p-6">
-          <p class="text-[16px]/[22px] font-semibold text-ink xl:text-[18px]/[26px]" data-cert-summary aria-live="polite">Выберите сумму — дальше покажем итог</p>
+        <div class="flex flex-col gap-3.5 rounded-[22px] border border-line bg-surface px-4 pt-5 pb-5 xl:gap-2.5 xl:rounded-3xl xl:p-6">
+          <p class="text-[18px]/[26px] font-semibold text-ink" data-cert-summary aria-live="polite">Выберите сумму — дальше покажем итог</p>
 
           <button class="group flex items-start gap-3 py-2.5 text-left" type="button" role="checkbox" aria-checked="false" data-cert-consent>
             <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-[1.5px] border-[#B9A3A8] bg-surface transition-colors group-aria-checked:border-accent group-aria-checked:bg-accent" aria-hidden="true">
@@ -375,7 +375,7 @@
 
           <p class="text-[16px]/[24px] font-semibold text-ink">Сертификат действует год и возврату не подлежит</p>
 
-          <a class="btn btn--primary btn--cta mt-1 w-full xl:[--btn-h:56px] xl:pl-6 xl:pr-1.5" href="#" data-cert-pay aria-disabled="true">
+          <a class="btn btn--primary btn--cta w-full xl:[--btn-h:56px] xl:pl-6 xl:pr-1.5" href="#" data-cert-pay aria-disabled="true">
             Перейти к оплате
             <span class="btn__icon ms-auto xl:ms-0" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-card"/></svg></span>
           </a>
@@ -383,7 +383,7 @@
           <p class="text-[16px]/[24px] text-ink">Оплата картой или через СБП. Чек придёт на ваш e-mail</p>
         </div>
 
-        <p class="text-[16px]/[24px] text-ink">Нужен сертификат в конверте? Его можно купить в студии</p>
+        <p class="text-[16px]/[24px] text-ink xl:text-center">Нужен сертификат в конверте? Его можно купить в студии</p>
       </aside>
     </div>
   </div>
@@ -391,12 +391,12 @@
   <!-- Липкая панель оплаты (мобайл): только когда сумма выбрана -->
   <aside class="fixed inset-x-0 bottom-0 z-45 xl:hidden" data-cert-paybar aria-label="Оплата сертификата" hidden>
     <div class="border-t border-line bg-surface/92 shadow-float backdrop-blur-sheet">
-      <div class="container-page flex items-center justify-between gap-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5">
+      <div class="container-page flex items-center justify-between gap-3 pt-3.5 pb-[max(26px,env(safe-area-inset-bottom))]">
         <span class="flex min-w-0 flex-col">
-          <span class="font-display text-[28px]/[29px] text-ink" data-cert-paybar-amount>5 000 ₽</span>
+          <span class="font-display text-[24px]/[29px] font-medium whitespace-nowrap text-ink" data-cert-paybar-amount>5 000 ₽</span>
           <span class="text-[16px]/[22px] text-muted">сертификат</span>
         </span>
-        <a class="btn btn--primary btn--cta min-w-58 shrink-0 [--btn-h:55px]" href="#" data-cert-pay-bar aria-disabled="true">
+        <a class="btn btn--primary btn--cta w-58 shrink-0 [--btn-h:55px]" href="#" data-cert-pay-bar aria-disabled="true">
           Перейти к оплате
           <span class="btn__icon" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-card"/></svg></span>
         </a>

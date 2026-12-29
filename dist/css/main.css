@@ -2703,12 +2703,6 @@
   .pr-1 {
     padding-right: var(--spacing);
   }
-  .pr-1\.5 {
-    padding-right: calc(var(--spacing) * 1.5);
-  }
-  .pr-1\.25 {
-    padding-right: calc(var(--spacing) * 1.25);
-  }
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
   }
@@ -2784,8 +2778,8 @@
   .pb-\[max\(12px\,env\(safe-area-inset-bottom\)\)\] {
     padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
-  .pb-\[max\(26px\,env\(safe-area-inset-bottom\)\)\] {
-    padding-bottom: max(26px, env(safe-area-inset-bottom));
+  .pb-\[max\(25px\,env\(safe-area-inset-bottom\)\)\] {
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
   }
   .pl-2\.5 {
     padding-left: calc(var(--spacing) * 2.5);
@@ -2798,9 +2792,6 @@
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
-  }
-  .pl-6 {
-    padding-left: calc(var(--spacing) * 6);
   }
   .text-center {
     text-align: center;
@@ -3445,12 +3436,6 @@
   .\[--btn-h\:52px\] {
     --btn-h: 52px;
   }
-  .\[--btn-h\:55px\] {
-    --btn-h: 55px;
-  }
-  .\[--btn-h\:56px\] {
-    --btn-h: 56px;
-  }
   .\[--btn-icon\:40px\] {
     --btn-icon: 40px;
   }
@@ -3916,9 +3901,6 @@
     }
     .xl\:my-0 {
       margin-block: 0px;
-    }
-    .xl\:ms-0 {
-      margin-inline-start: 0px;
     }
     .xl\:ms-auto {
       margin-inline-start: auto;
@@ -5013,9 +4995,6 @@
     .xl\:pr-0 {
       padding-right: 0px;
     }
-    .xl\:pr-1\.5 {
-      padding-right: calc(var(--spacing) * 1.5);
-    }
     .xl\:pr-2 {
       padding-right: calc(var(--spacing) * 2);
     }
@@ -5106,14 +5085,8 @@
     .xl\:pl-5 {
       padding-left: calc(var(--spacing) * 5);
     }
-    .xl\:pl-6 {
-      padding-left: calc(var(--spacing) * 6);
-    }
     .xl\:pl-7 {
       padding-left: calc(var(--spacing) * 7);
-    }
-    .xl\:pl-7\.5 {
-      padding-left: calc(var(--spacing) * 7.5);
     }
     .xl\:pl-9\.25 {
       padding-left: calc(var(--spacing) * 9.25);
@@ -5573,9 +5546,6 @@
     .xl\:\[--btn-h\:60px\] {
       --btn-h: 60px;
     }
-    .xl\:\[--btn-icon\:40px\] {
-      --btn-icon: 40px;
-    }
     .xl\:\[--btn-icon\:44px\] {
       --btn-icon: 44px;
     }
@@ -5666,9 +5636,6 @@
     .min-\[1440px\]\:justify-between {
       justify-content: space-between;
     }
-    .min-\[1440px\]\:gap-4 {
-      gap: calc(var(--spacing) * 4);
-    }
     .min-\[1440px\]\:gap-14 {
       gap: calc(var(--spacing) * 14);
     }
@@ -5699,9 +5666,6 @@
     }
     .min-\[1440px\]\:pt-0 {
       padding-top: 0px;
-    }
-    .min-\[1440px\]\:pr-2 {
-      padding-right: calc(var(--spacing) * 2);
     }
     .min-\[1440px\]\:pr-10 {
       padding-right: calc(var(--spacing) * 10);
@@ -6024,11 +5988,25 @@
       --btn-px: 32px;
     }
     &.btn--cta {
-      padding-inline: 24px 6px;
+      --btn-px: 24px;
+      --btn-pr: 6px;
+      padding-inline: var(--btn-px) var(--btn-pr);
       gap: 16px;
+      & .btn__icon {
+        margin-inline-start: auto;
+      }
       &.btn--sm {
-        padding-inline: 22px 5px;
+        --btn-px: 22px;
+        --btn-pr: 5px;
         gap: 10px;
+      }
+      &.btn--lg {
+        --btn-h: 56px;
+        @media (min-width: 1280px) {
+          --btn-h: 60px;
+          --btn-px: 30px;
+          --btn-pr: 8px;
+        }
       }
     }
     &.btn--primary {

@@ -375,9 +375,9 @@
 
           <p class="text-[16px]/[24px] font-semibold text-ink">Сертификат действует год и возврату не подлежит</p>
 
-          <a class="btn btn--primary btn--cta w-full xl:[--btn-h:56px] xl:pl-6 xl:pr-1.5" href="#" data-cert-pay aria-disabled="true">
+          <a class="btn btn--primary btn--cta w-full" href="#" data-cert-pay aria-disabled="true">
             Перейти к оплате
-            <span class="btn__icon ms-auto xl:ms-0" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-card"/></svg></span>
+            <span class="btn__icon" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-card"/></svg></span>
           </a>
 
           <p class="text-[16px]/[24px] text-ink">Оплата картой или через СБП. Чек придёт на ваш e-mail</p>
@@ -391,12 +391,12 @@
   <!-- Липкая панель оплаты (мобайл): только когда сумма выбрана -->
   <aside class="fixed inset-x-0 bottom-0 z-45 xl:hidden" data-cert-paybar aria-label="Оплата сертификата" hidden>
     <div class="border-t border-line bg-surface/92 shadow-float backdrop-blur-sheet">
-      <div class="container-page flex items-center justify-between gap-3 pt-3.5 pb-[max(26px,env(safe-area-inset-bottom))]">
+      <div class="container-page flex items-center justify-between gap-3 pt-3.5 pb-[max(25px,env(safe-area-inset-bottom))]">
         <span class="flex min-w-0 flex-col">
           <span class="font-display text-[24px]/[29px] font-medium whitespace-nowrap text-ink" data-cert-paybar-amount>5 000 ₽</span>
           <span class="text-[16px]/[22px] text-muted">сертификат</span>
         </span>
-        <a class="btn btn--primary btn--cta w-58 shrink-0 [--btn-h:55px]" href="#" data-cert-pay-bar aria-disabled="true">
+        <a class="btn btn--primary btn--cta w-58 shrink-0" href="#" data-cert-pay-bar aria-disabled="true">
           Перейти к оплате
           <span class="btn__icon" aria-hidden="true"><svg width="18" height="18"><use href="#i-cert-card"/></svg></span>
         </a>

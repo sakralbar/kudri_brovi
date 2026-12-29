@@ -982,14 +982,36 @@
     }
 
     /* кнопка с иконкой в белом круге справа (хедер, CTA-строки) */
-    /* по макету: 56 px — отступы 24/6 и gap 16; 48 px (--sm) — 22/5 и gap 10 */
+    /* по макету: 56 px — отступы 24/6 и gap 16; 48 px (--sm) — 22/5 и gap 10;
+       60 px (--lg) — 30/8. Иконка всегда прижата к правому краю:
+       `margin-inline-start: auto` забирает свободное место у кнопки на всю
+       ширину, а у кнопки по контенту свободного места нет и работает gap.
+       В разметке ничего доклеивать не нужно — ни justify-between, ни ms-auto. */
     &.btn--cta {
-      padding-inline: 24px 6px;
+      --btn-px: 24px;
+      --btn-pr: 6px;
+      padding-inline: var(--btn-px) var(--btn-pr);
       gap: 16px;
 
+      & .btn__icon {
+        margin-inline-start: auto;
+      }
+
       &.btn--sm {
-        padding-inline: 22px 5px;
+        --btn-px: 22px;
+        --btn-pr: 5px;
         gap: 10px;
+      }
+
+      /* высокая CTA: в макете hero — 60 px с 1280, на мобиле та же 56 */
+      &.btn--lg {
+        --btn-h: 56px;
+
+        @media (min-width: 1280px) {
+          --btn-h: 60px;
+          --btn-px: 30px;
+          --btn-pr: 8px;
+        }
       }
     }
 

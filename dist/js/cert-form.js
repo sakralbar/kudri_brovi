@@ -411,6 +411,16 @@
       if (note) note.textContent = state.greeting || SAMPLE_GREETING;
     });
 
+    // миниатюры в шаге «Оформление»: та же сумма, имя и поздравление, что в превью
+    designTiles.forEach((tile) => {
+      const thumbAmount = tile.querySelector('[data-cert-thumb-amount]');
+      if (thumbAmount) thumbAmount.textContent = hasAmount ? money(state.amount) : '5 000 ₽';
+      const thumbRecipient = tile.querySelector('[data-cert-thumb-recipient]');
+      if (thumbRecipient) thumbRecipient.textContent = recipientName ? `Для ${ofName(recipientName)}` : SAMPLE_RECIPIENT;
+      const thumbGreeting = tile.querySelector('[data-cert-thumb-greeting]');
+      if (thumbGreeting) thumbGreeting.textContent = state.greeting || SAMPLE_GREETING;
+    });
+
     if (paybarAmount) paybarAmount.textContent = money(state.amount || 0);
     if (paybar) paybar.hidden = !hasAmount;
 

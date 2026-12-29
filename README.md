@@ -61,6 +61,28 @@ npm run classes:check   # node tools/check-classes.mjs: src/html → canonicaliz
 свойства (`sm:grid-cols-4` ломает `xl:grid-cols-6`). Пишем `md:` / `lg:` / `xl:`, а
 если нужно ровно 1440 — `min-[1440px]:` (как в блоках 22 / 23).
 
+### Радиусы: своя шкала, она сдвинута относительно Tailwind по умолчанию
+
+В `@theme` переопределены все радиусы, поэтому имя утилиты ≠ привычный px из документации
+Tailwind:
+
+| Класс | Значение в проекте | В Tailwind по умолчанию |
+|---|---|---|
+| `rounded-xs` | 6 px | 2 px |
+| `rounded-sm` | 12 px | 4 px |
+| `rounded-md` | **16 px** | 6 px |
+| `rounded-lg` | 20 px | 8 px |
+| `rounded-xl` | 24 px | 12 px |
+| `rounded-2xl` | **28 px** | 16 px |
+| `rounded-3xl` | 36 px | 24 px |
+| `rounded-pill` | 999 px | — |
+
+Отсюда типовая ошибка: `rounded-2xl` там, где по макету 16 px (плитки сумм, варианты выбора,
+миниатюры оформления — в макете `r=16`), и `rounded-3xl` там, где 24 или 28. Сверяйтесь с
+макетом (`cornerRadius` узла через `figlens nodes`) и пишите по шкале выше: 16 → `rounded-md`,
+24 → `rounded-xl`, 28 → `rounded-2xl`. Для промежуточных значений — `rounded-[Npx]`
+(например, `rounded-[14px]` у полей, `rounded-[22px]` у карточек шагов на мобиле).
+
 ## Кнопки: один тип — одни состояния
 
 Все кнопки проекта — это `.btn` с модификатором типа (`--primary`, `--secondary`, `--ghost`,

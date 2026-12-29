@@ -4545,9 +4545,6 @@
     .xl\:rounded-2xl {
       border-radius: var(--radius-2xl);
     }
-    .xl\:rounded-3xl {
-      border-radius: var(--radius-3xl);
-    }
     .xl\:rounded-\[31px\] {
       border-radius: 31px;
     }
@@ -4556,6 +4553,9 @@
     }
     .xl\:rounded-none {
       border-radius: 0;
+    }
+    .xl\:rounded-xl {
+      border-radius: var(--radius-xl);
     }
     .xl\:rounded-ss-lg {
       border-start-start-radius: var(--radius-lg);

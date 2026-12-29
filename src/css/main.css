@@ -654,6 +654,7 @@
   --shadow-glass: 0 18px 36px -26px rgb(90 60 70 / 0.45), 0 0 0 1px rgb(125 95 101 / 0.14);
   --shadow-ring:  inset 0 0 0 1px rgb(125 95 101 / 0.20);
   --shadow-avatar: 0 10px 24px -12px rgb(125 95 101 / 0.45); /* аватар FAQ (360:1307) */
+  --shadow-lift:   0 18px 36px -12px rgb(90 60 70 / 0.18); /* Shadow/Card макета (190:895): календарь в форме сертификата, карточки «На что хватит» на мобиле */
 
   /* ── Стекло / блюр → backdrop-blur-glass|panel|sheet ─────── */
   --blur-glass: 20px;  /* header    */

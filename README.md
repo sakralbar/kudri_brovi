@@ -16,6 +16,12 @@
 - **Без дублей:** если свойство выражается утилитой, в `main.css` его быть не должно. Подробнее — п. 3 и п. 7 плана.
 - **Классы — в канонической форме Tailwind:** если значение совпадает с токеном или шкалой, пишем именованную/числовую утилиту (`rounded-2xl`, а не `rounded-[28px]`; `w-75`, а не `w-[300px]`). Проверка — `npm run classes:check` (`canonicalizeCandidates` из `tailwindcss` с `rem: 16` — та же логика, что у Tailwind IntelliSense).
 - **Вложенность в CSS — нативная (CSS Nesting),** без Sass: `&`, вложенные `@media`, модификаторы через `&.class`.
+- **`cursor: pointer` у кастомных контролов** — общее правило в `@layer base`: Tailwind v4 в preflight
+  вернул кнопкам браузерный курсор, поэтому в `main.css` один раз задано `cursor: pointer` для
+  `button:not(:disabled)`, `[role="checkbox"|"radio"|"button"|"tab"]`, `summary`, `label[for]`,
+  `select`. `cursor` наследуется, так что текст внутри плиток сумм, карточек оформлений и чекбоксов
+  тоже получает указатель. В разметке `cursor-pointer` не дописываем; выключенные состояния
+  (`:disabled`, `aria-disabled="true"`, `disabled:cursor-not-allowed`) остаются как объявлены.
 
 ## Канонические имена классов Tailwind
 

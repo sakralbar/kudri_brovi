@@ -739,6 +739,24 @@
     text-decoration: none;
   }
 
+  /* Tailwind v4 в preflight не даёт кнопкам cursor:pointer (вернул браузерный
+     default), а на <button> у нас собраны плитки сумм и оформлений, радио,
+     чекбоксы, календарь и аккордеон FAQ. Возвращаем указатель всем
+     интерактивным элементам один раз здесь; `cursor` наследуется, поэтому
+     текст внутри плиток и чекбоксов тоже получает pointer. Выключенные
+     (`.btn[aria-disabled="true"]`, `:disabled`, `disabled:cursor-not-allowed`)
+     объявлены в components/utilities и остаются как были.               */
+  button:not(:disabled),
+  summary,
+  label[for],
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   img, svg, video, iframe {
     display: block;
     max-width: 100%;

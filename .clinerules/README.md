@@ -1,1 +1,8 @@
-/home/eugene/sites/Fortune/kudri_brovi/README.md
+# Правила вёрстки Kudri Brovi
+
+Правила, соглашения и команды проекта — в корневом [README.md](../README.md).
+
+Здесь раньше был симлинк на README, но он не переносится в репозиторий: git хранит
+в симлинке абсолютный путь с машины разработчика, и `actions/upload-pages-artifact`
+падает на шаге «Upload artifact» (tar с `--dereference` не читает битую ссылку) —
+публикация на GitHub Pages перестаёт обновляться. Поэтому это обычный файл-указатель.

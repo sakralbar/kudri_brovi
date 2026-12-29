@@ -450,12 +450,15 @@
      / Masters, / Map. Блики — в px от верхней или нижней кромки
      секции, чтобы шов не зависел от высоты формы и числа карточек. */
 
-  /* 27. Hero (144…744): розовый блик справа сверху (центр на 98 px
-     от верха), фиолетовый слева (центр на 115 px выше нижней кромки). */
+  /* 27. Hero: блок фонa — крошки + hero (на 1440 это 84…744, высота 660).
+     В макете слой Background / Hero начинается от верха страницы, поэтому
+     розовый блик отсчитывается от верха крошек: центр на 158 px (в макете
+     y = 242), фиолетовый — на 115 px выше нижней кромки блока (y = 629).
+     Мобайл: верх блока — верх крошек (60), блик привязан к низу.        */
   --gradient-cert-hero: radial-gradient(117.33% 604px at 100% calc(100% - 530px),
                         color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                         transparent 72%);
-  --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 98px,
+  --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 158px,
                                 color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                                 transparent 72%),
                                 radial-gradient(54.17% 289px at 6% calc(100% - 115px),
@@ -514,35 +517,43 @@
                                  color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                                  transparent 72%);
 
-  /* 31. О студии (4266…4778): персиковый блик справа (центр на 84 px выше
-     низа), голубой слева выходит из «Условий» (центр на 334 px ниже низа). */
+  /* 31. О студии (4266…4778): на мобиле розовый блик справа (центр на 109 px
+     от верха) и фиолетовый у низа; на десктопе только голубой слева — он
+     выходит из «Условий» (центр на 334 px ниже низа). Персикового блика
+     здесь нет: в макете его рисует слой Background / FAQ, а он начинается
+     ниже (y = 4928), см. --gradient-cert-terms-blush.                     */
   --gradient-cert-about: radial-gradient(117.33% 419px at 100% 109px,
                          color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                          transparent 72%),
                          radial-gradient(117.33% 2023px at 0% calc(100% + 1381px),
                          color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                          transparent 72%);
-  --gradient-cert-about-desktop: radial-gradient(54.17% 660px at 95% calc(100% - 84px),
-                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
-                                 transparent 72%),
-                                 radial-gradient(54.17% 620px at 5% calc(100% + 334px),
+  --gradient-cert-about-desktop: radial-gradient(54.17% 620px at 5% calc(100% + 334px),
                                  color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                  transparent 72%);
 
-  /* 32. Условия (4778…5212): персиковый хвост сверху справа (центр на
-     84 px выше кромки), голубой слева (100 px от низа). */
+  /* 32. Условия (4778…5212): персиковый блик справа и голубой слева
+     (100 px от низа). На десктопе персиковый блик (326: персик, центр
+     4694) принадлежит слою Background / FAQ, который начинается на
+     150 px ниже верха секции (y = 4928) — в макете всё, что выше, им не
+     закрашено. Поэтому на десктопе он вынесен в отдельный токен
+     --gradient-cert-terms-blush и рисуется псевдоэлементом секции,
+     верх которого совпадает с кромкой слоя (жёсткая граница — как в макете). */
   --gradient-cert-terms: radial-gradient(117.33% 419px at 0% calc(100% + 164px),
                          color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
                          transparent 72%),
                          radial-gradient(117.33% 2023px at 0% calc(100% + 891px),
                          color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                          transparent 72%);
-  --gradient-cert-terms-desktop: radial-gradient(54.17% 660px at 95% -84px,
-                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
-                                 transparent 72%),
-                                 radial-gradient(54.17% 620px at 5% calc(100% - 100px),
+  --gradient-cert-terms-desktop: radial-gradient(54.17% 620px at 5% calc(100% - 100px),
                                  color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                  transparent 72%);
+  /* персиковый блик «Условий» (десктоп): бокс псевдоэлемента начинается
+     на 150 px ниже верха секции (y = 4928), центр блика — на 234 px выше
+     его верха (4694), радиусы как у слоя: 54.17% × 660 px */
+  --gradient-cert-terms-blush: radial-gradient(54.17% 660px at 95% -234px,
+                               color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                               transparent 72%);
 
   /* 33. Сертификаты для компаний (5212…5562): в короткой плашке сходятся
      три блика — персиковый и голубой сверху, персиковый снизу (250 px). */

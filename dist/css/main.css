@@ -639,14 +639,14 @@
                         color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                         transparent 72%);
     }
-    --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 98px,
+    --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 158px,
                                 color-mix(in srgb, #E2BCC5 40%, transparent) 0%,
                                 transparent 72%),
                                 radial-gradient(54.17% 289px at 6% calc(100% - 115px),
                                 color-mix(in srgb, #D8CCEA 32%, transparent) 0%,
                                 transparent 72%);
     @supports (color: color-mix(in lab, red, red)) {
-      --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 98px,
+      --gradient-cert-hero-desktop: radial-gradient(56.94% 298px at 86% 158px,
                                 color-mix(in srgb, var(--color-glow-rose) 40%, transparent) 0%,
                                 transparent 72%),
                                 radial-gradient(54.17% 289px at 6% calc(100% - 115px),
@@ -769,17 +769,11 @@
                          color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                          transparent 72%);
     }
-    --gradient-cert-about-desktop: radial-gradient(54.17% 660px at 95% calc(100% - 84px),
-                                 color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
-                                 transparent 72%),
-                                 radial-gradient(54.17% 620px at 5% calc(100% + 334px),
+    --gradient-cert-about-desktop: radial-gradient(54.17% 620px at 5% calc(100% + 334px),
                                  color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
                                  transparent 72%);
     @supports (color: color-mix(in lab, red, red)) {
-      --gradient-cert-about-desktop: radial-gradient(54.17% 660px at 95% calc(100% - 84px),
-                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
-                                 transparent 72%),
-                                 radial-gradient(54.17% 620px at 5% calc(100% + 334px),
+      --gradient-cert-about-desktop: radial-gradient(54.17% 620px at 5% calc(100% + 334px),
                                  color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                  transparent 72%);
     }
@@ -797,19 +791,21 @@
                          color-mix(in srgb, var(--color-glow-violet) 32%, transparent) 0%,
                          transparent 72%);
     }
-    --gradient-cert-terms-desktop: radial-gradient(54.17% 660px at 95% -84px,
-                                 color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
-                                 transparent 72%),
-                                 radial-gradient(54.17% 620px at 5% calc(100% - 100px),
+    --gradient-cert-terms-desktop: radial-gradient(54.17% 620px at 5% calc(100% - 100px),
                                  color-mix(in srgb, #BEDEEA 38%, transparent) 0%,
                                  transparent 72%);
     @supports (color: color-mix(in lab, red, red)) {
-      --gradient-cert-terms-desktop: radial-gradient(54.17% 660px at 95% -84px,
-                                 color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
-                                 transparent 72%),
-                                 radial-gradient(54.17% 620px at 5% calc(100% - 100px),
+      --gradient-cert-terms-desktop: radial-gradient(54.17% 620px at 5% calc(100% - 100px),
                                  color-mix(in srgb, var(--color-glow-azure) 38%, transparent) 0%,
                                  transparent 72%);
+    }
+    --gradient-cert-terms-blush: radial-gradient(54.17% 660px at 95% -234px,
+                               color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
+                               transparent 72%);
+    @supports (color: color-mix(in lab, red, red)) {
+      --gradient-cert-terms-blush: radial-gradient(54.17% 660px at 95% -234px,
+                               color-mix(in srgb, var(--color-glow-peach) 38%, transparent) 0%,
+                               transparent 72%);
     }
     --gradient-cert-companies: radial-gradient(117.33% 419px at 0% 164px,
                              color-mix(in srgb, #F6D8C6 38%, transparent) 0%,
@@ -2385,6 +2381,9 @@
   }
   .bg-\(image\:--gradient-cert-form\) {
     background-image: var(--gradient-cert-form);
+  }
+  .bg-\(image\:--gradient-cert-hero\) {
+    background-image: var(--gradient-cert-hero);
   }
   .bg-\(image\:--gradient-cert-ideas\) {
     background-image: var(--gradient-cert-ideas);
@@ -4730,6 +4729,9 @@
     .xl\:bg-\(image\:--gradient-cert-form-desktop\) {
       background-image: var(--gradient-cert-form-desktop);
     }
+    .xl\:bg-\(image\:--gradient-cert-hero-desktop\) {
+      background-image: var(--gradient-cert-hero-desktop);
+    }
     .xl\:bg-\(image\:--gradient-cert-ideas-desktop\) {
       background-image: var(--gradient-cert-ideas-desktop);
     }
@@ -5566,6 +5568,34 @@
     }
     .xl\:\[--btn-px\:30px\] {
       --btn-px: 30px;
+    }
+    .xl\:before\:pointer-events-none::before {
+      content: var(--tw-content);
+      pointer-events: none;
+    }
+    .xl\:before\:absolute::before {
+      content: var(--tw-content);
+      position: absolute;
+    }
+    .xl\:before\:inset-x-0::before {
+      content: var(--tw-content);
+      inset-inline: 0px;
+    }
+    .xl\:before\:top-37\.5::before {
+      content: var(--tw-content);
+      top: calc(var(--spacing) * 37.5);
+    }
+    .xl\:before\:bottom-0::before {
+      content: var(--tw-content);
+      bottom: 0px;
+    }
+    .xl\:before\:-z-10::before {
+      content: var(--tw-content);
+      z-index: calc(10 * -1);
+    }
+    .xl\:before\:bg-\(image\:--gradient-cert-terms-blush\)::before {
+      content: var(--tw-content);
+      background-image: var(--gradient-cert-terms-blush);
     }
   }
   @media (width >= 1366px) {

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="dist/css/main.css">
 </head>
 
-<body data-current-section="sertifikaty">
+<body class="bg-surface" data-current-section="sertifikaty">
   <!-- Спрайт иконок из макета (tools/figma-icons.py): инлайн, чтобы <use href="#i-…"> работал и по file:// -->
   <!-- include: ../includes/icons-sprite.svg -->
   <a class="absolute left-3 top-3 z-100 translate-y-[-200%] rounded-pill bg-ink px-5 py-3 text-small font-semibold text-surface transition-transform focus-visible:translate-y-0 focus-visible:outline-surface"
@@ -36,9 +36,15 @@
       Фоны секций — срезы общих слоёв макета (--gradient-cert-* в main.css).
     -->
     <!-- Блок 2c. Breadcrumbs — 318:2342 / 313:155 (три уровня на всех ширинах) -->
-    <!-- include: ../blocks/02-breadcrumbs-sertifikaty.html -->
     <!-- Блок 27. Hero — 318:2354 / 313:154 -->
-    <!-- include: ../blocks/27-cert-hero.html -->
+    <!-- Фон hero — срез слоя Background / Hero; в макете он начинается от верха
+         страницы (за шапкой), поэтому крошки и hero обёрнуты в один блок:
+         его верх = верх крошек, низ = низ hero, блики позиционируются в px от
+         этих кромок (--gradient-cert-hero* в main.css). -->
+    <div class="bg-(image:--gradient-cert-hero) xl:bg-(image:--gradient-cert-hero-desktop)">
+      <!-- include: ../blocks/02-breadcrumbs-sertifikaty.html -->
+      <!-- include: ../blocks/27-cert-hero.html -->
+    </div>
     <!-- Блок 28. Оформление сертификата — 318:2434 / 314:161 -->
     <!-- include: ../blocks/28-cert-form.html -->
     <!-- Блок 29. Как это работает — 320:2570 / 315:445 -->
